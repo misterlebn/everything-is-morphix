@@ -1,35 +1,17 @@
 {
   "name": "Everything is PokeCrab",
   "short_name": "PokeCrab",
-  "description": "Mange, transforme-toi et survis avec les créatures de PokeCrab.",
+  "description": "Roguelite en vue isométrique : mange des créatures, prends leurs capacités, transforme-toi, élève des slimes ou lève une armée de morts.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ],
-  "background_color": "#1d5fa8",
-  "theme_color": "#1d5fa8",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#140f2a",
+  "theme_color": "#140f2a",
   "icons": [
-    {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }

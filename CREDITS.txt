@@ -1,0 +1,13 @@
+Everything is PokeCrab · NEW 01.05.00
+Vue isométrique, transformation en créatures mangées, couleurs par élément.
+
+Ressources graphiques :
+- [8x8] Isometric TRPG Asset Pack, Gustavo Vituri
+- 2D Pixel Art Isometric Blocks, Ajay Karat / Devil's Work.shop
+- isometric tileset (spritesheet 32x32)
+- Effect and Bullet 16x16
+- Free Characters Animations Asset Pack (slime, chevalier)
+- Tiny RPG Character Asset Pack 01 et 02 (orc, soldat, Blood Monster, démon)
+- Tiny Swords (Pixel Frog) : unités, mouton, arbres
+Recolorations par élément, slime compagnon et code : Everything is PokeCrab.
+Les images du dossier assets servent uniquement au jeu : elles ne doivent pas être reprises ou revendues séparément.

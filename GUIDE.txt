@@ -1,25 +1,29 @@
-EVERYTHING IS POKECRAB - GUIDE RAPIDE (V02.00.00)
+EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.05.00)
 
 1. TESTER SUR TON ORDI
-   Ouvre le dossier dans VS Code (gratuit), installe l'extension "Live Server",
-   clic droit sur index.html > "Open with Live Server". Le jeu se recharge à chaque sauvegarde.
+   Double-clique sur index.html, ou ouvre le dossier dans VS Code avec l'extension
+   "Live Server" (clic droit sur index.html > "Open with Live Server").
 
 2. CONTENU DU DOSSIER
-   index.html               le jeu complet (un seul fichier)
-   sprites/Graphics/        planches de décor : Tilesets, Autotiles, Weather, Fogs
-   Les créatures, les icônes et les badges sont dessinés par le jeu : aucune image à fournir.
+   index.html               le jeu complet (code et textes)
+   assets/                  images : tuiles, décors, effets, monstres (m_*.png)
+   icons/                   icônes de l'appli installable
+   manifest.webmanifest     réglages de l'appli installable
+   sw.js                    permet d'installer le jeu comme une appli
+   CREDITS.txt              packs graphiques utilisés
 
-3. OÙ MODIFIER QUOI (dans index.html, Ctrl+F pour chercher)
-   const PC_NAMES=   noms français et anglais des 33 créatures
-   const TXT=        tous les textes français et anglais
-   const NEWS=       le journal des mises à jour (courrier)
-   FB_CONFIG         projet Firebase (connexion, sauvegarde en ligne, avis)
-   MP_DB_URL         base de données du multijoueur
+3. MODES DE JEU
+   Tutoriel (niveau 20), Partie rapide (niveau 30), Partie longue (niveau 50),
+   Élevage de slimes, Nécromancie. Difficulté : facile, moyen, difficile.
 
-4. MULTIJOUEUR
-   Le multijoueur utilise la Realtime Database du projet Firebase everything-is-pokecrab
-   (région europe-west1). Sans cette base, le jeu affiche « Serveur multijoueur indisponible ».
+4. OÙ MODIFIER QUOI (dans index.html, Ctrl+F pour chercher)
+   const VERSION=    numéro de version affiché
+   const TXT=        textes français et anglais
+   SPECIES_DEF       créatures (base et élément)
+   const FOODS=      nourriture de l'Élevage
+   const PET_COLORS= couleurs du slime compagnon
 
 5. METTRE EN LIGNE
    GitHub Pages : envoie les fichiers avec GitHub Desktop (Commit puis Push origin).
    Le site se met à jour en une à deux minutes.
+   La sauvegarde est dans le navigateur (pas de compte ni de multijoueur dans cette version).
