@@ -1,4 +1,4 @@
-Everything is PokeCrab · NEW 01.20.00
+Everything is Morphix · V01.00.00
 Vue isométrique, transformation en créatures mangées, couleurs par élément.
 
 Ressources graphiques :
@@ -10,9 +10,9 @@ Ressources graphiques :
 - Tiny RPG Character Asset Pack 01 et 02 (orc, soldat, Blood Monster, démon)
 - FreeEnvironment (Free Pack) : cactus, agaves, sapins (3 tailles, versions automne et claire), sapin enneigé, arbre mort (et brûlé), coraux, gros rochers, rocher de glace, légumes et raisin des champs (auteur probable : ToffeeCraft, à confirmer).
 - Tiny Swords (Pixel Frog) : unités en 5 couleurs (guerrier, archer, lancier, moine, paysan), mouton, arbres, souches, rochers, rochers dans l'eau, buissons, pierres d'or, bâtiments en 5 couleurs, nuages, effets (poussière, explosion, éclaboussure), écume et ombre du tileset, éléments d'interface (bois, papier, bannière, rubans, boutons, barres, curseurs). Licence : usage personnel et commercial autorisé, pas de redistribution des fichiers seuls.
-Recolorations par élément, slime compagnon, cactus, bambous, nénuphars, petits champignons, cerisiers, ponts et code : Everything is PokeCrab (créations originales).
+Recolorations par élément, slime compagnon, cactus, bambous, nénuphars, petits champignons, cerisiers, ponts et code : Everything is Morphix (créations originales).
 Les images du dossier assets servent uniquement au jeu : elles ne doivent pas être reprises ou revendues séparément.
-- Animaux (lapin, renard, cerf, loup, ours, hibou, aigle, baleine) : dessins originaux créés par le code pour PokeCrab.
-- Temple, colonnes, chemins, lave, dunes, ossements, grands bambous (01.17.00) : dessins originaux créés par le code pour PokeCrab.
+- Animaux (lapin, renard, cerf, loup, ours, hibou, aigle, baleine) : dessins originaux créés par le code pour Morphix.
+- Temple, colonnes, chemins, lave, dunes, ossements, grands bambous (01.17.00) : dessins originaux créés par le code pour Morphix.
 - TerribleJared (deviantart.com/terriblejared) : Mixed Forest Trees, Swamp Stuff, Ruin Maniac Stuff, Graveyard and Mausoleum, Campground, Desert Town. Arbres, saules, plantes, champignons, cactus, roches rouges, ruines, tombes, lanternes, feux ; recolorés et contours refaits. Certaines tuiles du cimetière viennent de travaux d'Ekat99, Tobalcr et Anarlaurendil. Aucun élément Pokémon repris.
-- Temple, épave et bateau (01.19.00) : modèles originaux créés par le code pour PokeCrab.
+- Temple, épave et bateau (01.19.00) : modèles originaux créés par le code pour Morphix.

@@ -1,4 +1,4 @@
-EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.26.00)
+EVERYTHING IS MORPHIX - GUIDE RAPIDE (V01.00.00)
 
 1. TESTER SUR TON ORDI
    Double-clique sur index.html, ou ouvre le dossier dans VS Code avec l'extension
@@ -16,14 +16,14 @@ EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.26.00)
 
 3. MODES DE JEU
    Tutoriel (niveau 20), Partie rapide (niveau 30), Partie longue (niveau 50),
-   Élevage de slimes, Nécromancie. Difficulté : facile, moyen, difficile.
+   Élevage de slimes, Nécromancie. Difficulté : voir plus bas.
    Partie rapide : une seule île (niveau 30), gagnée en battant Néantis. Partie longue : première île
    jusqu'au niveau 50, puis île après île jusqu'à la mort. Néantis vaincu, un portail s'ouvre au temple,
    au centre de la carte, et téléporte sur l'île suivante ; chaque île monte le niveau max de 10 et
    a son propre mélange de biomes, parfois des royaumes et des villages. « Sauvegarder et quitter »
    dans la pause, « Continuer » sur l'écran titre (sauvegarde auto toutes les minutes).
    Tous les modes sont ouverts dès le départ. Le bouton « Comment jouer » explique chaque mode
-   avec des captures. Le bouton « Réglages » : langue, son, volume, difficulté, zoom,
+   avec des captures. Le bouton « Réglages » : langue, son, volume, zoom,
    tremblement de l'écran, chiffres de dégâts, mini-carte, météo, plein écran, effacer la progression.
    L'île fait 200 × 200 cases. Chaque grand biome a son royaume d'une couleur (château, bâtiments,
    soldats). Des batailles éclatent entre deux royaumes, ou entre un royaume et des monstres.
@@ -135,3 +135,15 @@ MENU ET VITESSE (01.26.00)
    Chargement : images en WebP sans perte, sol dessiné par morceaux, île gardée en mémoire pour Rejouer.
    Les anciens fichiers .png de assets/ (hors dossier ui) ne sont plus utilisés.
    Si le jeu ralentit : shaders plus légers, puis sans shaders, puis moins de points calculés.
+
+DIFFICULTÉ (01.27.00)
+   Elle se choisit après avoir cliqué sur Partie rapide, Partie longue ou Nécromancie. Record affiché pour chacune.
+   Aventure : force et vie des ennemis, expérience gagnée, distance à laquelle ils attaquent.
+   Nécromancie : vie, attaque et nombre des ennemis ; une vague toutes les 95, 75 ou 58 secondes.
+   Éclats gagnés : × 0,8 en Facile, × 1 en Moyen, × 1,3 en Difficile.
+   Île du jour : toujours en Moyen, pour comparer les scores. Tutoriel et élevage : pas de difficulté.
+   Les variantes se choisissent au même endroit, dans Partie rapide.
+
+NOM ET VERSION (V01.00.00, 22/12/2026)
+   Le jeu s'appelait Everything is PokeCrab (versions NEW 01.00.00 à 01.27.00). Il devient Everything is Morphix, V1.
+   L'adresse du site, la connexion Google et les sauvegardes ne changent pas.
