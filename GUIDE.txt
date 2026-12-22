@@ -1,4 +1,4 @@
-EVERYTHING IS MORPHIX - GUIDE RAPIDE (V01.00.00)
+EVERYTHING IS MORPHIX - GUIDE RAPIDE (V01.00.01)
 
 1. TESTER SUR TON ORDI
    Double-clique sur index.html, ou ouvre le dossier dans VS Code avec l'extension
@@ -146,4 +146,6 @@ DIFFICULTÉ (01.27.00)
 
 NOM ET VERSION (V01.00.00, 22/12/2026)
    Le jeu s'appelait Everything is PokeCrab (versions NEW 01.00.00 à 01.27.00). Il devient Everything is Morphix, V1.
-   L'adresse du site, la connexion Google et les sauvegardes ne changent pas.
+   Nouvelle adresse (V01.00.01) : https://misterlebn.github.io/everything-is-morphix/
+   L'ancienne adresse redirige vers la nouvelle. La connexion Google et les sauvegardes ne changent pas.
+   Logo du jeu fourni par Nolan : assets/logo.webp.

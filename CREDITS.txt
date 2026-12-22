@@ -1,4 +1,4 @@
-Everything is Morphix · V01.00.00
+Everything is Morphix · V01.00.01
 Vue isométrique, transformation en créatures mangées, couleurs par élément.
 
 Ressources graphiques :
@@ -16,3 +16,4 @@ Les images du dossier assets servent uniquement au jeu : elles ne doivent pas ê
 - Temple, colonnes, chemins, lave, dunes, ossements, grands bambous (01.17.00) : dessins originaux créés par le code pour Morphix.
 - TerribleJared (deviantart.com/terriblejared) : Mixed Forest Trees, Swamp Stuff, Ruin Maniac Stuff, Graveyard and Mausoleum, Campground, Desert Town. Arbres, saules, plantes, champignons, cactus, roches rouges, ruines, tombes, lanternes, feux ; recolorés et contours refaits. Certaines tuiles du cimetière viennent de travaux d'Ekat99, Tobalcr et Anarlaurendil. Aucun élément Pokémon repris.
 - Temple, épave et bateau (01.19.00) : modèles originaux créés par le code pour Morphix.
+- Logo « Everything is Morphix » : fourni par Nolan Bayon (LE-BN).
