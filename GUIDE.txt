@@ -1,4 +1,4 @@
-EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.05.00)
+EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.06.00)
 
 1. TESTER SUR TON ORDI
    Double-clique sur index.html, ou ouvre le dossier dans VS Code avec l'extension
@@ -22,8 +22,12 @@ EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.05.00)
    SPECIES_DEF       créatures (base et élément)
    const FOODS=      nourriture de l'Élevage
    const PET_COLORS= couleurs du slime compagnon
+   const SEASONS=    décor du pâturage selon la saison
+   FB_CONFIG         projet Firebase (connexion Google)
 
 5. METTRE EN LIGNE
    GitHub Pages : envoie les fichiers avec GitHub Desktop (Commit puis Push origin).
    Le site se met à jour en une à deux minutes.
-   La sauvegarde est dans le navigateur (pas de compte ni de multijoueur dans cette version).
+   La sauvegarde est dans le navigateur. Sur le site en ligne, le bouton « Se connecter avec Google »
+   de l'écran titre envoie aussi la partie en ligne (Firebase everything-is-pokecrab, document saves/<uid>,
+   champ pcnew) pour la retrouver sur tous les appareils. Pas de multijoueur dans cette version.

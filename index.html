@@ -59,7 +59,9 @@ h2{margin:6px 0 2px;font-size:clamp(22px,3.5vw,34px);text-align:center}
 .rbtn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px;padding:8px 12px;margin:4px 0;border-radius:10px;background:#2a2050;box-shadow:0 3px 0 #160f30;font-weight:800;text-align:left}
 .rbtn small{opacity:.85;font-weight:700}.rbtn:disabled{opacity:.45;cursor:default}.rbtn.gold{background:linear-gradient(#e8b030,#b07a10);color:#1a1020}.rbtn.quit{justify-content:center;background:#3a2a50}
 #rColors{display:flex;flex-wrap:wrap;gap:6px}.rcol{width:30px;height:30px;border-radius:50%;border:2px solid #0b0818;padding:0;font-size:12px;box-shadow:none}.rcol.on{outline:3px solid #ffd84a;outline-offset:1px}.rcol.lock{filter:grayscale(.85) brightness(.55);cursor:default}
-#rStock{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}.rjel{display:flex;align-items:center;gap:5px;background:#1e1840;padding:3px 8px;border-radius:8px;font-size:13px;font-weight:700}.rjel i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid #000}.dim{opacity:.6;font-size:13px}
+#rStock{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}.rjel{display:flex;align-items:center;gap:5px;background:#1e1840;padding:3px 8px;border-radius:8px;font-size:13px;font-weight:700}.rcoins{display:flex;justify-content:center;align-items:center;gap:10px}.rseason{font-size:14px;font-weight:800;color:#f4f0ff;background:rgba(11,8,24,.55);border:1px solid var(--edge);border-radius:999px;padding:3px 10px}
+.rjel.q1{border-color:#e6eef9}.rjel.q2{border-color:#ffd84a;box-shadow:0 0 6px rgba(255,216,74,.5)}.rjel.q3{border-color:#ff9af0;box-shadow:0 0 8px rgba(255,154,240,.6)}.qs{font-weight:800;padding:0 5px;border-radius:6px;background:rgba(11,8,24,.6)}.qs.q1{color:#e6eef9}.qs.q2{color:#ffd84a}.qs.q3{background:linear-gradient(90deg,#ff5a5a,#ffd84a,#5ce08a,#5ad0ff,#b07aff);color:#1a1020}
+.rjel i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid #000}.dim{opacity:.6;font-size:13px}
 @media (max-width:900px){#ranchUI{left:6px;right:6px;top:auto;width:auto;height:42vh;bottom:6px;flex-direction:row;flex-wrap:wrap}#ranchUI .rcard{flex:1 1 240px}#ranchUI .rcoins{flex:1 1 100%;font-size:18px;padding:4px}}
 
 /* ===== Thème unifié (01.05.00) : un seul style de panneau et de bouton ===== */
@@ -93,6 +95,7 @@ h2{text-shadow:0 3px 0 var(--sh)}
 #rnInput{border-radius:12px;border-color:var(--edgeL)}
 .rlabel{color:var(--dim)}.rsmall{color:#d8d0f0}
 .link{color:var(--dim)}
+.cloud{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:6px}.gbtn{display:flex;align-items:center;gap:8px;padding:8px 16px}.glogo{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#4285f4;font-weight:900;font-size:13px;text-shadow:none}.gdot{width:10px;height:10px;border-radius:50%;background:#5ce08a;box-shadow:0 0 6px #5ce08a}#cloudState{color:var(--dim);font-size:12px;font-weight:700}#cloudState.err{color:#ff8a8a}
 </style></head><body>
 <canvas id="game"></canvas>
 <div id="hud" hidden><div id="joy" class="touchui"></div><div id="knob"></div>
@@ -112,13 +115,14 @@ h2{text-shadow:0 3px 0 var(--sh)}
  <div id="diff"><button data-d="easy" data-t="easy"></button><button data-d="medium" data-t="medium"></button><button data-d="hard" data-t="hard"></button></div>
  <div id="herit"></div>
  <div class="row"><button class="btn" id="bBest" data-t="bestiary"></button><button class="btn" id="bOpt" data-t="options"></button></div>
+ <div class="cloud"><button class="btn gbtn" id="bCloud"></button><small id="cloudState"></small></div>
  <button class="link" id="skipTuto" data-t="skipTuto"></button>
  <div id="ver"></div>
  <div class="credits">Tuiles : Gustavo Vituri (Isometric TRPG), Devil's Work.shop (Isometric Blocks), isometric tileset · Effets : Effect and Bullet 16x16 · Créatures : Free Characters Animations, Tiny RPG Character Packs, Tiny Swords (Pixel Frog) · Code : Everything is PokeCrab</div>
 </div>
 <div id="ranchName" class="ov" hidden><h2 data-t="ranchNameQ"></h2><input id="rnInput" maxlength="14" autocomplete="off"><div class="row"><button class="btn primary" id="rnOk" data-t="play"></button><button class="btn" id="rnBack" data-t="menu"></button></div></div>
 <div id="ranchUI" hidden>
- <div class="rcoins">🪙 <b id="rCoins">0</b></div>
+ <div class="rcoins">🪙 <b id="rCoins">0</b><span id="rSeason" class="rseason"></span></div>
  <div class="rcard"><div class="rpet"><b id="rPetName"></b><span id="rPetLvl"></span></div><div class="rxp"><i id="rPetXp"></i></div><div id="rPetBonus" class="rsmall"></div><div class="rlabel" data-t="ranchColor"></div><div id="rColors"></div><div class="rlabel" data-t="ranchFeed"></div><div id="rFoods"></div></div>
  <div class="rcard"><div class="rlabel" data-t="ranchStock"></div><div id="rStock"></div><button class="rbtn gold" id="rSell"></button><div id="rProd" class="rsmall"></div></div>
  <div class="rcard"><div class="rlabel" data-t="ranchShop"></div><button class="rbtn" id="rBuy"></button><button class="rbtn" id="rCap"></button><div class="rsmall" data-t="ranchTip"></div><div id="rBest" class="rsmall"></div></div>
@@ -143,7 +147,7 @@ const GUARD_DEF=[{"id":"g_prairie","base":"archer","biome":"prairie","fr":"Capit
 
 'use strict';
 /* ===== Outils ===== */
-const VERSION='NEW 01.05.00';
+const VERSION='NEW 01.06.00';
 const TAU=Math.PI*2;
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let RNG=mulberry(Date.now()&0xffffff);
@@ -177,7 +181,7 @@ function monSpr(base,el,s){const m=MONMETA[base];let row=m.vars.indexOf(el);if(r
 /* image n° i d'une animation (repli sur idle) */
 function monFrame(spr,anim,t,once){const A=spr.m.anims[anim]||spr.m.anims.idle;const n=A[1];let i=once?Math.min(n-1,Math.floor(t*n)):Math.floor(t)%n;return A[0]+i}
 function drawMon(c,spr,fi,dx,dy,flip,alpha){const m=spr.m;if(!spr.img)return;if(alpha!==undefined)c.globalAlpha=alpha;
- if(flip){c.save();c.translate(dx+spr.w,dy);c.scale(-1,1);c.drawImage(spr.img,fi*m.w,spr.row*m.h,m.w,m.h,0,0,spr.w,spr.h);c.restore()}
+ if(flip){/* miroir autour des pieds (ax), pas autour du cadre : l'ombre reste sous le monstre */const a=spr.ax*(spr.k||1);c.save();c.translate(dx+a,dy);c.scale(-1,1);c.drawImage(spr.img,fi*m.w,spr.row*m.h,m.w,m.h,-a,0,spr.w,spr.h);c.restore()}
  else c.drawImage(spr.img,fi*m.w,spr.row*m.h,m.w,m.h,dx,dy,spr.w,spr.h);if(alpha!==undefined)c.globalAlpha=1}
 /* vignette d'une espèce dans un canevas */
 function monCanvas(base,el,s,anim,frame,tight){const spr=monSpr(base,el,s);const cv=document.createElement('canvas');const c0=cv.getContext('2d');
@@ -268,7 +272,7 @@ const GUARDIANS=GUARD_DEF;
 const BOSS={id:'neantis',fr:'Néantis',en:'Neantis',base:'demon',el:'shadow',parts:['oeil_psy','tentacules','ailes_chauve']};
 /* textes */
 const TXT={
- fr:{tuto:'Tutoriel',ranch:'Élevage',ranchSub:'Nourrir et fusionner des slimes',ranchNameQ:'Comment s\'appelle votre slime ?',ranchFeed:'Nourrir',ranchColor:'Couleur',ranchStock:'Gelées',ranchShop:'Boutique',ranchTip:'Glissez un slime sur un autre du même rang pour les fusionner. Cliquez sur les gelées pour les ramasser.',necro:'Nécromancie',necroSub:'Relevez une armée de cadavres',tutoSub:'Apprendre à jouer · niveau 20',quick:'Partie rapide',quickSub:'Jusqu\'au niveau 30',long:'Partie longue',longSub:'Jusqu\'au niveau 50',
+ fr:{tuto:'Tutoriel',cloudIn:'Se connecter avec Google',cloudOut:'Se déconnecter',cloudOk:'Connecté : {n} · partie sauvegardée en ligne',cloudBusy:'Synchronisation…',cloudErr:'Connexion impossible pour le moment',cloudHint:'Connectez-vous pour retrouver votre partie sur tous vos appareils',cloudLocal:'Connexion Google disponible sur le site en ligne',cloudLoaded:'Partie en ligne récupérée',ranch:'Élevage',ranchSub:'Nourrir et fusionner des slimes',ranchNameQ:'Comment s\'appelle votre slime ?',ranchFeed:'Nourrir',ranchColor:'Couleur',ranchStock:'Gelées',ranchShop:'Boutique',ranchTip:'Cliquez sur un slime : il pond plus vite et donne un morceau de gelée vendu aussitôt. Glissez-le sur un autre du même rang pour les fusionner. Cliquez sur les gelées pour les ramasser.',necro:'Nécromancie',necroSub:'Guidez une armée et relevez les vaincus',tutoSub:'Apprendre à jouer · niveau 20',quick:'Partie rapide',quickSub:'Jusqu\'au niveau 30',long:'Partie longue',longSub:'Jusqu\'au niveau 50',
   easy:'Facile',medium:'Moyen',hard:'Difficile',bestiary:'Bestiaire',options:'Options',play:'Jouer',lockTuto:'Terminez le tutoriel pour débloquer ce mode.',skipTuto:'Passer le tutoriel',
   lvl:'Niv.',levelUp:'Niveau supérieur !',chooseMut:'Choisissez une mutation',active:'Active',passive:'Passive',newPart:'Nouvelle',upgrade:'Amélioration',
   replace:'Remplacer quelle mutation ?',cancel:'Annuler',resume:'Reprendre',quitRun:'Abandonner la partie',pause:'Pause',
@@ -282,7 +286,7 @@ const TXT={
   t7:'Un nom rouge veut dire danger. Grandissez avant d\'affronter les gros.',t8:'Les gardiens (couronne) donnent un gène rare.',t9:'Atteignez le niveau 20 pour réveiller Néantis au centre de l\'île.',tDone:'Tutoriel terminé ! Les parties rapides et longues sont débloquées.',
   synergyGot:'Synergie activée :',mutGot:'Mutation :',slotsFull:'Emplacements pleins',noDna:'Mangez des créatures pour obtenir leur ADN.',
  },
- en:{tuto:'Tutorial',ranch:'Ranch',ranchSub:'Feed and merge slimes',ranchNameQ:'What is your slime called?',ranchFeed:'Feed',ranchColor:'Color',ranchStock:'Jellies',ranchShop:'Shop',ranchTip:'Drag a slime onto another of the same rank to merge them. Click jellies to collect them.',necro:'Necromancy',necroSub:'Raise an army of the dead',tutoSub:'Learn to play · level 20',quick:'Quick game',quickSub:'Up to level 30',long:'Long game',longSub:'Up to level 50',
+ en:{tuto:'Tutorial',cloudIn:'Sign in with Google',cloudOut:'Sign out',cloudOk:'Signed in: {n} · game saved online',cloudBusy:'Syncing…',cloudErr:'Cannot connect right now',cloudHint:'Sign in to get your game on all your devices',cloudLocal:'Google sign-in is available on the online site',cloudLoaded:'Online game loaded',ranch:'Ranch',ranchSub:'Feed and merge slimes',ranchNameQ:'What is your slime called?',ranchFeed:'Feed',ranchColor:'Color',ranchStock:'Jellies',ranchShop:'Shop',ranchTip:'Click a slime: it lays faster and drops a bit of jelly sold at once. Drag it onto another of the same rank to merge them. Click jellies to collect them.',necro:'Necromancy',necroSub:'Lead an army and raise the fallen',tutoSub:'Learn to play · level 20',quick:'Quick game',quickSub:'Up to level 30',long:'Long game',longSub:'Up to level 50',
   easy:'Easy',medium:'Medium',hard:'Hard',bestiary:'Bestiary',options:'Options',play:'Play',lockTuto:'Finish the tutorial to unlock this mode.',skipTuto:'Skip tutorial',
   lvl:'Lv.',levelUp:'Level up!',chooseMut:'Choose a mutation',active:'Active',passive:'Passive',newPart:'New',upgrade:'Upgrade',
   replace:'Replace which mutation?',cancel:'Cancel',resume:'Resume',quitRun:'Quit run',pause:'Pause',
@@ -372,10 +376,15 @@ function genWorld(seed){
   volcano:[['charred',.045,1],['rockb',.03,1],['rockbig',.015,1],['pebble',.03,0],['deadbush',.02,0]],
   ruins:[['pillar',.035,1],['crystalp',.015,1],['rockg',.012,1],['pebble',.02,0]],
  };
+ /* règle : chaque arbre pousse sur son sol, et pas au bord de l'eau ou de la lave */
+ const TNAME={};for(const n in ATLAS.tiles)for(const t of ATLAS.tiles[n])TNAME[t]=n;
+ const TREE_GROUND={tree:['grass','lush','darkgrass'],pine:['grass','lush','darkgrass'],treeautumn:['autumn'],pinesnow:['snow','trsnow','tundra'],palm:['sand'],deadtree:['swampg','mud'],charred:['ash','cracked'],mushroom:['swampg','mud','darkgrass']};
+ W.treeOk=(name,i,j)=>{const g=TREE_GROUND[name];if(!g)return true;const id=j*N+i;if(W.kind[id]!==K_LAND||!g.includes(TNAME[W.tile[id]]))return false;
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=W.kind[(j+dy)*N+i+dx];if(k!==K_LAND)return false}return true};
  for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const id=j*N+i;if(W.solid[id])continue;const b=BIDS[W.biome[id]],k=W.kind[id];if(k===K_DEEP||k===K_LAVA)continue;
   let tab=TAB[b];if(b==='beach'&&k===K_SHALLOW)tab=TAB.beachW;else if(b==='marsh'&&k!==K_LAND)tab=TAB.marshW;else if(b==='forest'&&ATLAS.tiles.autumn.includes(W.tile[id]))tab=TAB.forestA;else if(b==='beach'&&k===K_BOG)continue;
   if(!tab)continue;const rr=H(i,j,9);let acc=0;
-  for(const [name,p,sol] of tab){acc+=p;if(rr<acc){if(sol&&nearLair(i,j,3.2))break;const L=ATLAS.decor[name];const di=L[Math.floor(H(i,j,10)*L.length)];
+  for(const [name,p,sol] of tab){acc+=p;if(rr<acc){if(sol&&nearLair(i,j,3.2))break;if(!W.treeOk(name,i,j))break;const L=ATLAS.decor[name];const di=L[Math.floor(H(i,j,10)*L.length)];
     const ob={i,j,d:di,x:i+.5+(sol?0:(H(i,j,11)-.5)*.3),y:j+.5+(sol?0:(H(i,j,12)-.5)*.3)};if(sol){W.solid[id]=1;W.tall.push(ob)}else W.flat.push(ob);break}}}
  for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(W.hgt[j*N+i])W.tall.push({i,j,block:W.htile[j*N+i],h:W.hgt[j*N+i],x:i+.5,y:j+.5});
  for(const ob of W.tall)ob.depth=ob.x+ob.y;
@@ -708,7 +717,7 @@ const scrAng=(ax,ay)=>Math.atan2((ax+ay)/2,ax-ay);
 function entFrame(e){const spr=e.spr;if(e.hitT>0&&spr.m.anims.hurt&&!(e.atkA>0))return monFrame(spr,'hurt',(.18-e.hitT)/.18,true);
  if(e.atkA>0){const an=e.shootA&&spr.m.anims.shoot?'shoot':'atk';return monFrame(spr,an,1-e.atkA/.5,true)}
  return monFrame(spr,e.moving?'walk':'idle',e.anim*(e.moving?1.4:1))}
-function drawEnt(c,e){
+function drawEnt(c,e){if(e.isP&&G.mode==='necro'){drawBanner(c);return}
  const sx=wsx(e.x,e.y),sy=wsy(e.x,e.y);const spr=e.spr;
  if(e.st.burrow>0){drawSheetCell(c,'fx_fire',30+(Math.floor(G.time*10)%4),1,16,16,sx,sy-2,1,0);return}
  const id=cellAt(e.x,e.y);const k=id>=0?W.kind[id]:0;const fl=e.flying||e.st.fly>0;
@@ -721,7 +730,7 @@ function drawEnt(c,e){
  const sc=e.st.puff>0?1.3:1;const W2=spr.w*sc,H2=spr.h*sc;const dx=Math.round(sx-spr.ax*sc+lx),dy=Math.round(sy-spr.ay*sc-z+ly);
  const fi=entFrame(e);const flip=e.face<0;
  c.save();if(sub){c.beginPath();c.rect(dx-6,dy-6,W2+12,(sy-z-spr.top*sub*sc)-(dy-6));c.clip()}
- const S2=sc===1?spr:Object.assign({},spr,{w:W2,h:H2});
+ const S2=sc===1?spr:Object.assign({},spr,{w:W2,h:H2,k:sc});
  drawMon(c,S2,fi,dx,dy,flip,al);
  if(e.hitT>0||e.st.freeze>0){c.globalCompositeOperation='lighter';drawMon(c,S2,fi,dx,dy,flip,e.st.freeze>0?.35:.55);c.globalCompositeOperation='source-over'}
  c.restore();c.globalAlpha=1;
@@ -759,14 +768,14 @@ function render(){
  L.sort((a,b)=>a.d-b.d);
  for(const it of L){if(it.o)drawTall(c,it.o);else if(it.e)drawEnt(c,it.e);else if(it.p)drawProj(c,it.p);else if(it.o2)drawCorpse(c,it.o2);else if(it.body)drawBody(c,it.body);else drawFx(c,it.f)}
  /* Morphix visible derrière les décors */
- if(!P.dead&&!(P.st.burrow>0)){const spr=P.spr,sx=wsx(P.x,P.y),sy=wsy(P.x,P.y);drawMon(c,spr,entFrame(P),Math.round(sx-spr.ax),Math.round(sy-spr.ay-P.z*16),P.face<0,.42)}
+ if(G.mode!=='necro'&&!P.dead&&!(P.st.burrow>0)){const spr=P.spr,sx=wsx(P.x,P.y),sy=wsy(P.x,P.y);drawMon(c,spr,entFrame(P),Math.round(sx-spr.ax),Math.round(sy-spr.ay-P.z*16),P.face<0,.42)}
  /* éclairs */
  for(const b of G.beams){c.strokeStyle='#fff6a0';c.lineWidth=2;c.beginPath();const ax=wsx(b.a.x,b.a.y),ay=wsy(b.a.x,b.a.y)-8,bx=wsx(b.b.x,b.b.y),by=wsy(b.b.x,b.b.y)-8;c.moveTo(ax,ay);for(let i=1;i<6;i++){c.lineTo(lerp(ax,bx,i/6)+rnd(-4,4),lerp(ay,by,i/6)+rnd(-4,4))}c.lineTo(bx,by);c.stroke();c.strokeStyle='#4ab8ff';c.lineWidth=1;c.stroke()}
  /* étiquettes */
  c.font='bold 6px sans-serif';c.textAlign='center';
- for(const e of G.ents){if(e.dead||e.isP||e.minion)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d>5.5&&!e.guardian&&!(e.hp<e.maxhp))continue;if(d>14)continue;const sx=wsx(e.x,e.y),sy=wsy(e.x,e.y)-e.spr.top-e.z*16-6;
+ for(const e of G.ents){if(e.dead||e.isP||e.minion)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d>5.5&&!e.guardian&&!e.colossus&&!(e.hp<e.maxhp))continue;if(d>14)continue;const sx=wsx(e.x,e.y),sy=wsy(e.x,e.y)-e.spr.top-e.z*16-6;
   const lvD=e.lvl-P.lvl;const col=e.guardian||e.boss?'#ffd84a':lvD<=-5?'#9aa4b0':lvD<0?'#8fe08a':lvD<=2?'#fff38a':lvD<=6?'#ffaa5a':'#ff5a5a';
-  const label=(e.guardian?'♛ ':'')+(e.guardian||e.boss||d<3?e.name+' ':'')+t('lvl')+' '+e.lvl;c.fillStyle='rgba(0,0,0,.55)';const w=c.measureText(label).width;c.fillRect(Math.round(sx-w/2-2),Math.round(sy-6),Math.round(w+4),8);c.fillStyle=col;c.fillText(label,Math.round(sx),Math.round(sy));
+  const label=(e.guardian?'♛ ':e.colossus?'☠ ':'')+(e.guardian||e.boss||e.colossus||d<3?e.name+' ':'')+t('lvl')+' '+e.lvl;c.fillStyle='rgba(0,0,0,.55)';const w=c.measureText(label).width;c.fillRect(Math.round(sx-w/2-2),Math.round(sy-6),Math.round(w+4),8);c.fillStyle=col;c.fillText(label,Math.round(sx),Math.round(sy));
   if(e.hp<e.maxhp){c.fillStyle='#200';c.fillRect(Math.round(sx-10),Math.round(sy+3),20,2);c.fillStyle=lvD>2?'#f55':'#6f6';c.fillRect(Math.round(sx-10),Math.round(sy+3),Math.round(20*Math.max(0,e.hp/e.maxhp)),2)}}
  for(const tx of G.texts){const a=1-tx.t/1;c.globalAlpha=clamp(a*1.5,0,1);c.font=(tx.big?'bold 9px':'bold 7px')+' sans-serif';c.fillStyle='#000';const sx=wsx(tx.x,tx.y),sy=wsy(tx.x,tx.y)-tx.z-tx.t*14;c.fillText(tx.txt,Math.round(sx)+1,Math.round(sy)+1);c.fillStyle=tx.col;c.fillText(tx.txt,Math.round(sx),Math.round(sy))}c.globalAlpha=1;
  c.setTransform(1,0,0,1,0,0);
@@ -885,7 +894,7 @@ function startGame(mode){
   genWorld(mode==='tuto'?2026:(Date.now()&0xffffff));makePlayer();if(mode==='necro'){P.parts=[];G.guards={};necroStart();P.spr=monSpr('slime','psy',2);P.el='psy';P.R=P.spr.top*.5}else spawnGuardians();
   if(mode==='tuto'){const near=[['moussin',2],['galet',3],['crabouille',3.5],['moutonnet',4],['gloubi',5]];near.forEach(([id,r],i)=>{const a=W.startAng+Math.PI+(i-2)*.5;let x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(!walkable(x,y,{}))return;spawnCreature(SPECIES[id],x,y,1)})}
   if(mode!=='necro')populate(0,true);G.cam=null;camTo();$('loading').hidden=true;$('hud').hidden=false;i18n();
-  $('tBite').textContent=mode==='necro'?(L_()==='en'?'Raise':'Nécro'):t('bite');
+  $('tBite').textContent=mode==='necro'?'ARISE':t('bite');
   if(P.parts.length)toast(t('heritStart')+' '+nm(PARTS[P.parts[0].id]));
   if(mode==='tuto')hint(t('t1'));
  },30)}
@@ -970,7 +979,7 @@ function pie(c,cx,cy,r,f){c.fillStyle='rgba(6,4,14,.68)';c.beginPath();c.moveTo(
 function drawHUD(c){
  const Wd=CV.width,Hd=CV.height,touch=document.body.classList.contains('touch');const u=clamp(Math.min(Wd/1280,Hd/720),.7,2.2)*(touch?.9:1);c.imageSmoothingEnabled=false;
  const pad=14*u,ec=(ELEM[P.el]||ELEM.natural).col;
- if(G.mode==='necro'){drawNecroHUD(c,u,pad);if(!touch&&G.time<40){c.globalAlpha=clamp((40-G.time)/5,0,1)*.85;txt(c,L_()==='en'?'Hold left click / WASD: move   ·   Right click / Space / E: necromance':'Clic gauche maintenu / ZQSD : avancer   ·   Clic droit / Espace / E : nécromancie',Wd/2,Hd-24*u,13*u,'#fff','center',true,u);c.globalAlpha=1}}
+ if(G.mode==='necro'){drawNecroHUD(c,u,pad);if(!touch&&G.time<40){c.globalAlpha=clamp((40-G.time)/5,0,1)*.85;txt(c,L_()==='en'?'Mouse or WASD: guide the army   ·   Right click / Space / E: ARISE (whole group defeated)':'Souris ou ZQSD : guidez l\'armée   ·   Clic droit / Espace / E : ARISE (groupe entier vaincu)',Wd/2,Hd-24*u,13*u,'#fff','center',true,u);c.globalAlpha=1}}
  else{
  /* portrait */
  const PS=78*u;panel(c,pad,pad,PS,PS,14*u,u,ec);
@@ -1043,7 +1052,7 @@ function drawMini(c,cx,cy,s,u){c.save();c.translate(cx,cy);
  c.scale(1,.5);c.rotate(Math.PI/4);const k=s/N;c.imageSmoothingEnabled=false;c.drawImage(W.mini,-s/2,-s/2,s,s);
  const dot=(x,y,col,r)=>{c.fillStyle='#0b0818';c.beginPath();c.arc(-s/2+x*k,-s/2+y*k,(r+1.5)*u,0,TAU);c.fill();c.fillStyle=col;c.beginPath();c.arc(-s/2+x*k,-s/2+y*k,r*u,0,TAU);c.fill()};
  for(const kk in G.guards){const g=G.guards[kk];if(g&&g!=='dead'&&!g.dead)dot(g.x,g.y,'#ffd84a',4)}
- if(G.boss&&!G.boss.dead)dot(G.boss.x,G.boss.y,'#d07aff',5);const pulse=4+Math.sin(G.time*5)*1;dot(P.x,P.y,(ELEM[P.el]||ELEM.natural).col,pulse);c.restore()}
+ if(G.colossus&&!G.colossus.dead&&!G.colossus.minion)dot(G.colossus.x,G.colossus.y,'#ff4a4a',4.5); if(G.boss&&!G.boss.dead)dot(G.boss.x,G.boss.y,'#d07aff',5);const pulse=4+Math.sin(G.time*5)*1;dot(P.x,P.y,(ELEM[P.el]||ELEM.natural).col,pulse);c.restore()}
 /* ---- boucle ---- */
 function update(dt){
  G.time+=dt;G.day+=dt/240;G.dt=dt;G.mouseIdle+=dt;
@@ -1088,48 +1097,62 @@ addEventListener('load',boot);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ===== Mode Nécromancie (inspiré de Right Click to Necromance) =====
- Morphix commande une armée. On bat des groupes ennemis, puis clic droit pour relever leurs cadavres dans son armée. */
-const NECRO={raiseR:6.5,cap:160};
+ On dirige toute une armée de soldats avec la souris. Un groupe ennemi vaincu en entier peut être relevé (ARISE) dans l'armée.
+ La partie continue tant qu'au moins un soldat est en vie. Tous les monstres vont à la même vitesse. */
+const NECRO={raiseR:10,cap:150,spd:3.1};
 function necroStart(){
- G.bodies=[];G.groups=[];G.armyMax=0;G.raised=0;G.wave=0;G.waveT=90;
- P.maxhp=220;P.hp=220;P.atk=0;P.spd=3.6;P.armor=0;P.r=.35;
- const near=SPECIES.gardecote;for(let i=0;i<5;i++){const a=i/5*TAU;addMinion(near,P.x+Math.cos(a)*1.2,P.y+Math.sin(a)*1.2,2)}
- /* groupes ennemis sur toute l'île */
- for(let n=0;n<38;n++)spawnGroup(null);
- for(const k in W.lairs){if(k==='ruins'||!W.lairs[k])continue;spawnGuardArmy(k)}
- hint(L_()==='en'?'Left click (hold) or WASD: move · Right click, Space or E: necromance':'Clic gauche maintenu ou ZQSD : avancer · Clic droit, Espace ou E : nécromancie');setTimeout(()=>{if(G&&G.mode==='necro')hint('')},9000)}
-function groupLevel(x,y){const id=cellAt(x,y);const r=id>=0?W.r[id]:.9;const dep=clamp((.95-r)/.8,0,1);return 1+Math.round(dep*14+G.wave*1.5)}
+ G.bodies=[];G.groups=[];G.armyMax=0;G.raised=0;G.wave=0;G.waveT=75;G.cleared=0;G.start={x:P.x,y:P.y};
+ /* P n'est plus un personnage : c'est le point de ralliement invisible de l'armée */
+ P.maxhp=1;P.hp=1;P.atk=0;P.spd=NECRO.spd;P.armor=0;P.r=.2;P.st.invul=1e9;P.team=0;P.banner=true;
+ const start=[['gardecote',4],['archervert',2]];let k=0;
+ for(const [id,n] of start)for(let i=0;i<n;i++){const a=k++/6*TAU;addMinion(SPECIES[id],P.x+Math.cos(a)*1.1,P.y+Math.sin(a)*1.1,3)}
+ /* beaucoup de petits groupes près du départ, de plus en plus gros en s'éloignant */
+ for(let n=0;n<56;n++)spawnGroup(null);
+ for(const k2 in W.lairs){if(k2==='ruins'||!W.lairs[k2])continue;spawnGuardArmy(k2)}
+ spawnColossus();
+ hint(L_()==='en'?'Move the mouse: your army follows · Right click, Space or E on a defeated group: ARISE':'Déplacez la souris : l\'armée suit · Clic droit, Espace ou E sur un groupe vaincu : ARISE');setTimeout(()=>{if(G&&G.mode==='necro')hint('')},9000)}
+function groupLevel(x,y){/* niveau selon la distance au point de départ et les vagues */const far=G.start?Math.hypot(x-G.start.x,y-G.start.y):30;return Math.max(1,Math.round(1+far/7.5+G.wave*1.7))}
 function unitStats(e,lvl){e.maxhp=e.sp.hp*(1+.12*(lvl-1))*1.1;e.hp=e.maxhp;e.atk=e.sp.atk*.9*(1+.09*(lvl-1));e.lvl=lvl}
-function addMinion(sp,x,y,lvl,el){const e=spawnCreature(sp,x,y,lvl,{el:el||sp.el});e.team=0;e.minion=true;unitStats(e,lvl);e.ranged=sp.beh==='ranged';e.parts=[];e.armor=0;e.regen=0;return e}
+function addMinion(sp,x,y,lvl,el){const e=spawnCreature(sp,x,y,lvl,{el:el||sp.el});e.team=0;e.minion=true;unitStats(e,lvl);e.ranged=sp.beh==='ranged';e.parts=[];e.armor=0;e.regen=0;e.spd=NECRO.spd;return e}
 function spawnGroup(at,big){
- let x,y,tries=0;do{const a=rnd(TAU),r=at?rnd(18,26):rnd(8,55);x=(at?at.x:N/2)+Math.cos(a)*r;y=(at?at.y:N/2)+Math.sin(a)*r;tries++}
- while(tries<60&&(!walkable(x,y,{})||Math.hypot(x-P.x,y-P.y)<12||W.kind[cellAt(x,y)]!==K_LAND));if(tries>=60)return;
- const b=biomeAt(x,y);const L=Object.values(SPECIES).filter(s=>s.biome===b&&!s.water);if(!L.length)return;const sp=pick(L);
- const lvl=groupLevel(x,y);const n=clamp(Math.round((big?8:3)+rnd(0,4)+G.wave*.8+(4-sp.tier)*1.2),2,22);const g={id:UID++,x,y,units:[],sp};
- for(let i=0;i<n;i++){const a=rnd(TAU),r=rnd(0,1.4+n*.08);const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;if(!walkable(px,py,{}))continue;const e=spawnCreature(sp,px,py,lvl);unitStats(e,lvl);e.group=g;e.parts=[];e.home={x,y};g.units.push(e)}
- G.groups.push(g)}
+ let x,y,tries=0;const ax=at?at.x:P.x,ay=at?at.y:P.y;do{const a=rnd(TAU),r=at?rnd(16,24):rnd(7,58);x=(at?ax:N/2)+Math.cos(a)*r;y=(at?ay:N/2)+Math.sin(a)*r;tries++}
+ while(tries<60&&(!walkable(x,y,{})||Math.hypot(x-ax,y-ay)<9||W.kind[cellAt(x,y)]!==K_LAND));if(tries>=60)return;
+ const b=biomeAt(x,y);const L=Object.values(SPECIES).filter(s=>s.biome===b&&!s.water);if(!L.length)return;
+ /* une seule espèce (50 %), ou 2 (35 %) ou 3 (15 %) espèces du même biome */
+ const u0=Math.random(),ns=Math.min(L.length,u0<.5?1:u0<.85?2:3);const pool=L.slice().sort(()=>Math.random()-.5).slice(0,ns);const sp=pool[0];
+ const far=Math.hypot(x-G.start.x,y-G.start.y);
+ const lvl=groupLevel(x,y);const n=clamp(Math.round(2+far/12+G.wave*1.5+rnd(0,1.5)+(big?5:0)),Math.max(2,ns),34);const g={id:UID++,x,y,units:[],sp,n,mix:pool.map(p=>p.id)};
+ for(let i=0;i<n;i++){const a=rnd(TAU),r=rnd(0,1.2+n*.07);const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;if(!walkable(px,py,{}))continue;const e=spawnCreature(pool[i%ns],px,py,lvl);unitStats(e,lvl);e.group=g;e.parts=[];e.home={x,y};e.spd=NECRO.spd;g.units.push(e)}
+ g.all=g.units.slice();G.groups.push(g)}
 function spawnGuardArmy(k){const l=W.lairs[k];const gd=GUARDIANS.find(g=>g.biome===k);if(!gd)return;const sp0=Object.values(SPECIES).find(s=>s.biome===k&&s.tier>=2&&!s.water)||SPECIES.orclave;
  const g={id:UID++,x:l.x,y:l.y,units:[],sp:sp0,guard:true};const lvl=groupLevel(l.x,l.y)+4;
- const boss=spawnCreature(Object.assign({},sp0,{id:gd.id,base:gd.base,el:'natural',tier:4}),l.x,l.y,lvl,{base:gd.base,el:'natural',sc:1.5,name:nm(gd),guardian:true});unitStats(boss,lvl);boss.maxhp*=6;boss.hp=boss.maxhp;boss.atk*=1.6;boss.group=g;boss.parts=[];boss.home={x:l.x,y:l.y};boss.gb=k;G.guards[k]=boss;g.units.push(boss);
- for(let i=0;i<10;i++){const a=i/10*TAU;const e=spawnCreature(sp0,l.x+Math.cos(a)*2,l.y+Math.sin(a)*2,lvl);unitStats(e,lvl);e.group=g;e.parts=[];e.home={x:l.x,y:l.y};g.units.push(e)}
- G.groups.push(g)}
+ const boss=spawnCreature(Object.assign({},sp0,{id:gd.id,base:gd.base,el:'natural',tier:4}),l.x,l.y,lvl,{base:gd.base,el:'natural',sc:1.5,name:nm(gd),guardian:true});unitStats(boss,lvl);boss.maxhp*=6;boss.hp=boss.maxhp;boss.atk*=1.6;boss.group=g;boss.parts=[];boss.home={x:l.x,y:l.y};boss.spd=NECRO.spd;boss.gb=k;G.guards[k]=boss;g.units.push(boss);
+ for(let i=0;i<10;i++){const a=i/10*TAU;const e=spawnCreature(sp0,l.x+Math.cos(a)*2,l.y+Math.sin(a)*2,lvl);unitStats(e,lvl);e.group=g;e.parts=[];e.home={x:l.x,y:l.y};e.spd=NECRO.spd;g.units.push(e)}
+ g.all=g.units.slice();G.groups.push(g)}
+/* Colosse : un seul monstre très fort, dans le coin de terre le plus loin du départ ; trop fort pour être relevé en début de partie */
+function spawnColossus(){let best=null,bd=-1;for(let j=3;j<N-3;j+=2)for(let i=3;i<N-3;i+=2){const id=j*N+i;if(W.kind[id]!==K_LAND||W.solid[id])continue;const b=BIDS[W.biome[id]];if(b==='ruins')continue;
+  let near=false;for(const k in W.lairs){const l=W.lairs[k];if(l&&Math.hypot(l.x-i,l.y-j)<10){near=true;break}}if(near)continue;const d=Math.hypot(i-G.start.x,j-G.start.y);if(d>bd){bd=d;best={x:i+.5,y:j+.5}}}
+ if(!best)return;const sp=SPECIES.chevnoir;const g={id:UID++,x:best.x,y:best.y,units:[],sp,guard:true,colossus:true};const lvl=28;
+ const e=spawnCreature(sp,best.x,best.y,lvl,{sc:2.5,name:L_()==='en'?'Colossus':'Colosse'});unitStats(e,lvl);e.maxhp*=14;e.hp=e.maxhp;e.atk*=2.6;e.r=.7;e.group=g;e.parts=[];e.home={x:best.x,y:best.y};e.spd=NECRO.spd;e.colossus=true;
+ g.units.push(e);g.all=[e];G.groups.push(g);G.colossus=e}
+function addColossusMinion(o){const e=spawnCreature(o.sp,o.x,o.y,o.lvl,{sc:2.5,name:L_()==='en'?'Colossus':'Colosse'});e.team=0;e.minion=true;unitStats(e,o.lvl);e.maxhp*=8;e.hp=e.maxhp;e.atk*=2;e.r=.7;e.parts=[];e.armor=0;e.regen=0;e.spd=NECRO.spd;e.colossus=true;return e}
 /* grille spatiale pour trouver vite l'ennemi le plus proche */
 let GRID=new Map();
 function buildGrid(){GRID=new Map();for(const e of G.ents){if(e.dead)continue;const k=((e.x/3)|0)*1000+((e.y/3)|0);let L=GRID.get(k);if(!L)GRID.set(k,L=[]);L.push(e)}}
 function nearestFoe(e,range){let best=null,bd=range;const cx=(e.x/3)|0,cy=(e.y/3)|0,R=Math.ceil(range/3);
- for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){const L=GRID.get((cx+i)*1000+cy+j);if(!L)continue;for(const f of L){if(f.dead||f.team===e.team)continue;const d=Math.hypot(f.x-e.x,f.y-e.y)-f.r;if(d<bd){bd=d;best=f}}}return best}
+ for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){const L=GRID.get((cx+i)*1000+cy+j);if(!L)continue;for(const f of L){if(f.dead||f.team===e.team||f.isP)continue;const d=Math.hypot(f.x-e.x,f.y-e.y)-f.r;if(d<bd){bd=d;best=f}}}return best}
 function necroUnit(e,dt,army){
- updateEnt(e,dt);if(e.dead)return;if(e.st.stun>0||e.st.freeze>0||e.dashT>0){e.moving=false;return}
+ updateEnt(e,dt);e.spd=NECRO.spd;e.spdM=1;if(e.dead)return;if(e.st.stun>0||e.st.freeze>0||e.dashT>0){e.moving=false;return}
  let tgt=null,mx=0,my=0;
  if(e.minion){
   tgt=nearestFoe(e,e.ranged?6:4.2);const dP=Math.hypot(P.x-e.x,P.y-e.y);
   if(tgt&&dP>11+Math.sqrt(army)*.6)tgt=null;
   if(!tgt){const k=e.slot;const rad=Math.sqrt(army)*.42+.9;const a=k*2.399;const fx=P.x+Math.cos(a)*rad*Math.sqrt((k%army+1)/army),fy=P.y+Math.sin(a)*rad*Math.sqrt((k%army+1)/army);
-   const dx=fx-e.x,dy=fy-e.y,d=Math.hypot(dx,dy);if(d>.4){const sp=d>3?1.25:d/3+.35;mx=dx/d*sp;my=dy/d*sp}}
+   const dx=fx-e.x,dy=fy-e.y,d=Math.hypot(dx,dy);if(d>.4){const sp=d>1.2?1:d/1.2+.2;mx=dx/d*sp;my=dy/d*sp}}
  }else{
-  const g=e.group;tgt=g&&g.alert>0?nearestFoe(e,9):nearestFoe(e,e.guardian?5:4.5);
+  const g=e.group;const gd=g&&g.guard;/* les armées de gardiens restent dans leur tanière tant qu'on ne vient pas les chercher */tgt=g&&g.alert>0?nearestFoe(e,gd?6:9):nearestFoe(e,gd?3:4.5);
   if(tgt&&g)g.alert=6;
-  if(!tgt){if(Math.hypot(e.x-e.home.x,e.y-e.home.y)>3.5){const dx=e.home.x-e.x,dy=e.home.y-e.y,d=Math.hypot(dx,dy);mx=dx/d*.6;my=dy/d*.6}
+  if(!tgt){if(Math.hypot(e.x-e.home.x,e.y-e.home.y)>3.5){const dx=e.home.x-e.x,dy=e.home.y-e.y,d=Math.hypot(dx,dy);mx=dx/d;my=dy/d}
    else{e.wander.t-=dt;if(e.wander.t<=0){e.wander.t=rnd(2,5);const a=rnd(TAU);e.wander.x=e.home.x+Math.cos(a)*2;e.wander.y=e.home.y+Math.sin(a)*2}
     const wx=e.wander.x-e.x,wy=e.wander.y-e.y,wd=Math.hypot(wx,wy);if(wd>.3){mx=wx/wd*.4;my=wy/wd*.4}}}}
  if(tgt){const dx=tgt.x-e.x,dy=tgt.y-e.y,d=Math.hypot(dx,dy)||1;e.ax=dx/d;e.ay=dy/d;const reach=e.r+tgt.r+.35;
@@ -1137,117 +1160,171 @@ function necroUnit(e,dt,army){
   else{if(d>reach){mx=dx/d;my=dy/d}else if(!(e.atkT>0)){e.atkT=e.minion?1.05:1.2;e.atkA=.45;e.shootA=false;e.lunge=.15;damage(e,tgt,e.atk,{melee:true,knock:.15})}}}
  /* séparation douce */
  const cx=(e.x/3)|0,cy=(e.y/3)|0,L=GRID.get(cx*1000+cy);if(L){let sx=0,sy=0;for(const o of L){if(o===e||o.dead)continue;const dx=e.x-o.x,dy=e.y-o.y,d=Math.hypot(dx,dy),m=e.r+o.r;if(d<m&&d>.001){sx+=dx/d*(m-d);sy+=dy/d*(m-d)}}if(sx||sy)tryMove(e,e.x+sx*.5,e.y+sy*.5)}
- if(mx||my){const b=[e.x,e.y];moveEnt(e,mx,my,dt);e.moving=Math.hypot(e.x-b[0],e.y-b[1])>.001}else e.moving=false;
+ /* contournement : bloqué contre un rocher ou un arbre, on glisse sur le côté un moment */
+ if(e.sideT>0){e.sideT-=dt;const k=e.side*1.2,c0=Math.cos(k),s0=Math.sin(k);const nx=mx*c0-my*s0,ny=mx*s0+my*c0;mx=nx;my=ny}
+ if(mx||my){const b=[e.x,e.y];moveEnt(e,mx,my,dt);const mv=Math.hypot(e.x-b[0],e.y-b[1]);e.moving=mv>.001;
+  const want=e.spd*Math.hypot(mx,my)*dt;if(want>0&&mv<want*.25){e.stuckT=(e.stuckT||0)+dt;if(e.stuckT>.5&&!(e.sideT>0)){e.sideT=rnd(.7,1.3);e.side=Math.random()<.5?-1:1;e.stuckT=0}}else e.stuckT=0}else e.moving=false;
  const s=e.ax-e.ay;if(Math.abs(s)>.1)e.face=s>0?1:-1;e.anim+=dt*(e.moving?7:2)}
 function necroUpdate(dt){
  buildGrid();
- /* Morphix : clavier, manette ou clic gauche maintenu */
- updateEnt(P,dt);let mx=0,my=0;const I=INPUT;if(I.up)my-=1;if(I.down)my+=1;if(I.left)mx-=1;if(I.right)mx+=1;if(I.jx||I.jy){mx=I.jx;my=I.jy}
- let wx=mx+my,wy=-mx+my;if(I.mouseL&&G.mouseAim){const dx=G.mw.x-P.x,dy=G.mw.y-P.y,d=Math.hypot(dx,dy);if(d>.4){wx=dx/d*Math.SQRT2;wy=dy/d*Math.SQRT2}}
- const d=Math.hypot(wx,wy);if(d>.15&&!(P.st.stun>0)){wx/=Math.max(1,d/Math.SQRT2);wy/=Math.max(1,d/Math.SQRT2);moveEnt(P,wx/Math.SQRT2,wy/Math.SQRT2,dt);P.ax=wx/Math.hypot(wx,wy);P.ay=wy/Math.hypot(wx,wy);P.moving=true}else P.moving=false;
- const s=P.ax-P.ay;if(Math.abs(s)>.1)P.face=s>0?1:-1;P.anim+=dt*(P.moving?8:2.5);
+ /* point de ralliement : suit la souris (ou ZQSD, joystick) à la vitesse de l'armée */
+ updateEnt(P,dt);P.st.invul=1e9;P.hp=P.maxhp;let mx=0,my=0;const I=INPUT;if(I.up)my-=1;if(I.down)my+=1;if(I.left)mx-=1;if(I.right)mx+=1;if(I.jx||I.jy){mx=I.jx;my=I.jy}
+ let wx=mx+my,wy=-mx+my;const kb=Math.hypot(wx,wy)>.15;
+ if(!kb&&G.mouseAim&&G.mw&&(G.mouseIdle||0)<1e9){const dx=G.mw.x-P.x,dy=G.mw.y-P.y,d=Math.hypot(dx,dy);if(d>.6){wx=dx/d*Math.SQRT2;wy=dy/d*Math.SQRT2}}
+ const d=Math.hypot(wx,wy);if(d>.15){wx/=Math.max(1,d/Math.SQRT2);wy/=Math.max(1,d/Math.SQRT2);let ux=wx/Math.SQRT2,uy=wy/Math.SQRT2;if(P.sideT>0){P.sideT-=dt;const k=P.side*1.1;[ux,uy]=[ux*Math.cos(k)-uy*Math.sin(k),ux*Math.sin(k)+uy*Math.cos(k)]}
+  const b0=[P.x,P.y];moveEnt(P,ux,uy,dt);const mv=Math.hypot(P.x-b0[0],P.y-b0[1]);if(mv<P.spd*dt*.25){P.stuckT=(P.stuckT||0)+dt;if(P.stuckT>.4&&!(P.sideT>0)){P.sideT=.9;P.side=Math.random()<.5?-1:1;P.stuckT=0}}else P.stuckT=0;P.moving=true}else P.moving=false;
+ /* le point ne s'éloigne pas trop de l'armée */
+ const live=G.ents.filter(e=>e.minion&&!e.dead);if(live.length){let cx=0,cy=0;for(const e of live){cx+=e.x;cy+=e.y}cx/=live.length;cy/=live.length;G.armyC={x:cx,y:cy};const dd=Math.hypot(P.x-cx,P.y-cy),lim=2.5+Math.sqrt(live.length)*.5;if(dd>lim){P.x=cx+(P.x-cx)/dd*lim;P.y=cy+(P.y-cy)/dd*lim}}
  if(I.a0||I.necro){I.a0=false;I.necro=false;necromance()}
  const b=biomeAt(P.x,P.y);if(b!==G.biome){G.biome=b;toastBiome(b)}
+ for(const g of G.groups)if(!g.done&&g.all&&g.all.every(u=>u.dead)){g.done=true;G.cleared++;const c=g.all[0];fxText(c,L_()==='en'?'Defeated!':'Vaincu !','#d8a0ff',true)}
  /* armée */
  let k=0;const army=G.ents.filter(e=>e.minion&&!e.dead);for(const e of army)e.slot=k++;
  G.army=army.length;G.armyMax=Math.max(G.armyMax,G.army);
  for(const e of G.ents){if(e.isP||e.dead)continue;if(!e.minion&&Math.abs(e.x-P.x)+Math.abs(e.y-P.y)>40)continue;necroUnit(e,dt,army.length)}
  for(const g of G.groups){if(g.alert>0)g.alert-=dt;g.units=g.units.filter(u=>!u.dead)}
- G.groups=G.groups.filter(g=>g.units.length);
- for(const o of G.bodies)o.t+=dt;G.bodies=G.bodies.filter(o=>o.t<30);
+ G.groups=G.groups.filter(g=>g.units.length||G.bodies.some(o=>o.g===g&&o.t<40));
+ for(const o of G.bodies)o.t+=dt;G.bodies=G.bodies.filter(o=>o.t<40);
  /* nouvelles vagues */
- G.waveT-=dt;if(G.waveT<=0){G.wave++;G.waveT=90;for(let i=0;i<2+Math.floor(G.wave/2);i++)spawnGroup(P,i===0);announce((L_()==='en'?'Wave ':'Vague ')+G.wave);sfx('boss')}
- if(G.groups.length<30)spawnGroup(null);
- if(!G.bossSpawned&&Object.values(G.guards).filter(g=>g==='dead').length>=4){spawnBoss();const B=G.boss;unitStats(B,20+G.wave*2);B.maxhp*=20;B.hp=B.maxhp;B.atk*=2;B.group={units:[B],alert:0};B.home={x:B.x,y:B.y};B.parts=[]}
- if(P.hp<=0&&!P.dead)kill(P,null)}
+ G.waveT-=dt;if(G.waveT<=0){G.wave++;G.waveT=75;for(let i=0;i<2+Math.floor(G.wave/2);i++)spawnGroup(P,i===0);announce((L_()==='en'?'Wave ':'Vague ')+G.wave);sfx('boss')}
+ if(G.groups.filter(g=>g.units.length).length<44)spawnGroup(null);
+ if(!G.bossSpawned&&Object.values(G.guards).filter(g=>g==='dead').length>=4){spawnBoss();const B=G.boss;unitStats(B,20+G.wave*2);B.maxhp*=20;B.hp=B.maxhp;B.atk*=2;B.group={units:[B],all:[B],alert:0};B.home={x:B.x,y:B.y};B.parts=[];B.spd=NECRO.spd;B.spdM=1}
+ /* défaite quand plus aucun soldat n'est en vie */
+ if(!G.army&&!G.overT){G.overT=1;announce(L_()==='en'?'Your army has fallen':'Votre armée est tombée');setTimeout(()=>{if(G&&G.mode==='necro')gameOver(false)},1600)}}
 function necroKill(e,src){
  if(e.minion){G.lost=(G.lost||0)+1;return}
  G.kills++;if(e.guardian){G.guards[e.gb]='dead';announce((L_()==='en'?'Guardian defeated: ':'Gardien vaincu : ')+e.name)}
  if(e.boss){setTimeout(()=>gameOver(true),1400);return}
- if(e.sp&&SPECIES[e.sp.id]){G.bodies.push({sp:e.sp,lvl:e.lvl,x:e.x,y:e.y,face:e.face,t:0});SAVE.bestiary[e.sp.id]=SAVE.bestiary[e.sp.id]||0}}
-function necromance(){let n=0;const room=NECRO.cap-(G.army||0);
- G.bodies.sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y));
- for(const o of G.bodies){if(n>=room)break;if(Math.hypot(o.x-P.x,o.y-P.y)>NECRO.raiseR)continue;
-  if(G.ents.some(e=>!e.dead&&!e.minion&&!e.isP&&Math.hypot(e.x-o.x,e.y-o.y)<3.5))continue; /* il faut d'abord vaincre ceux qui l'entourent */
-  const m=addMinion(o.sp,o.x,o.y,o.lvl);m.face=o.face;fxAt(o,'warp',1.2,'purple');o.t=99;n++;G.raised++;SAVE.bestiary[o.sp.id]=(SAVE.bestiary[o.sp.id]||0)+1}
- fxAt(P,'ring',NECRO.raiseR/1.5,'purple');sfx(n?'purple':'whiff');if(n){fxText(P,'+'+n,'#d8a0ff',true);G.flash=.08}}
+ if(e.sp&&SPECIES[e.sp.id]){G.bodies.push({sp:e.sp,lvl:e.lvl,x:e.x,y:e.y,face:e.face,t:0,g:e.group,colossus:e.colossus});if(e.colossus)announce(L_()==='en'?'The Colossus has fallen!':'Le Colosse est tombé !');SAVE.bestiary[e.sp.id]=SAVE.bestiary[e.sp.id]||0}}
+function bodyReady(o){return o.t<39&&o.g&&o.g.done}
+function necromance(){let n=0;const room=NECRO.cap-(G.army||0);const C=G.armyC||P;
+ const L=G.bodies.filter(o=>bodyReady(o)&&Math.hypot(o.x-C.x,o.y-C.y)<NECRO.raiseR).sort((a,b)=>Math.hypot(a.x-C.x,a.y-C.y)-Math.hypot(b.x-C.x,b.y-C.y));
+ for(const o of L){if(n>=room)break;const m=o.colossus?addColossusMinion(o):addMinion(o.sp,o.x,o.y,o.lvl);m.face=o.face;fxAt(o,'warp',1.2,'purple');o.t=99;n++;G.raised++;SAVE.bestiary[o.sp.id]=(SAVE.bestiary[o.sp.id]||0)+1}
+ fxAt(C,'ring',NECRO.raiseR/1.5,'purple');
+ if(n){sfx('purple');announce('ARISE ! +'+n);G.flash=.1;G.shake=.25}
+ else{sfx('whiff');const wait=G.bodies.some(o=>o.t<39&&o.g&&!o.g.done&&Math.hypot(o.x-C.x,o.y-C.y)<NECRO.raiseR);hint(wait?(L_()==='en'?'Defeat the whole group first':'Battez d\'abord tout le groupe'):(L_()==='en'?'No defeated group nearby':'Aucun groupe vaincu à proximité'));setTimeout(()=>{if(G&&G.mode==='necro')hint('')},1800)}}
 function drawBodies(c,L){for(const o of G.bodies){if(o.t>29)continue;L.push({d:o.x+o.y-.1,body:o})}}
-function drawBody(c,o){const spr=monSpr(o.sp.base,o.sp.el,TIER_SC[o.sp.tier]);const A=spr.m.anims.death||spr.m.anims.hurt||spr.m.anims.idle;const fi=A[0]+A[1]-1;const sx=wsx(o.x,o.y),sy=wsy(o.x,o.y);
- const near=Math.hypot(o.x-P.x,o.y-P.y)<NECRO.raiseR;drawMon(c,spr,fi,Math.round(sx-spr.ax),Math.round(sy-spr.ay),o.face<0,clamp((30-o.t)/5,0,1)*.9);
- if(near){c.globalAlpha=.5+.3*Math.sin(G.time*6);c.fillStyle='#c07aff';c.fillRect(Math.round(sx)-1,Math.round(sy-spr.top-6),2,2);c.globalAlpha=1}}
-function drawNecroHUD(c,u,pad){const Wd=CV.width;const x=pad,y=pad;panel(c,x,y,250*u,92*u,14*u,u,'#a04ae0');
- txt(c,(L_()==='en'?'Army ':'Armée ')+G.army,x+14*u,y+30*u,24*u,'#e0b0ff','left',true,u);txt(c,(L_()==='en'?'record ':'record ')+G.armyMax,x+236*u,y+30*u,12*u,HC.dim,'right',true,u);
- fancyBar(c,x+14*u,y+42*u,222*u,14*u,P.hp/P.maxhp,'#5cf07a','#1f9a4a',u);txt(c,'Morphix '+Math.ceil(Math.max(0,P.hp)),x+125*u,y+54*u,11*u,'#fff','center',true,u);
- const nb=G.bodies.filter(o=>o.t<29&&Math.hypot(o.x-P.x,o.y-P.y)<NECRO.raiseR).length;
- txt(c,(L_()==='en'?'Corpses in range: ':'Cadavres à portée : ')+nb,x+14*u,y+78*u,12*u,nb?'#d8a0ff':HC.dim,'left',true,u);
- txt(c,(L_()==='en'?'Wave ':'Vague ')+G.wave,x+236*u,y+78*u,12*u,HC.gold,'right',true,u)}
+function drawBody(c,o){const spr=monSpr(o.sp.base,o.sp.el,o.colossus?2.5:TIER_SC[o.sp.tier]);const A=spr.m.anims.death||spr.m.anims.hurt||spr.m.anims.idle;const fi=A[0]+A[1]-1;const sx=wsx(o.x,o.y),sy=wsy(o.x,o.y);
+ const C=G.armyC||P;const near=bodyReady(o)&&Math.hypot(o.x-C.x,o.y-C.y)<NECRO.raiseR;drawMon(c,spr,fi,Math.round(sx-spr.ax),Math.round(sy-spr.ay),o.face<0,clamp((40-o.t)/5,0,1)*.9);
+ if(near){c.globalAlpha=.45+.3*Math.sin(G.time*6);c.strokeStyle='#c07aff';c.lineWidth=1;c.beginPath();c.ellipse(sx,sy,6,2.6,0,0,TAU);c.stroke();c.fillStyle='#d8a0ff';c.fillRect(Math.round(sx)-1,Math.round(sy-spr.top-6),2,2);c.globalAlpha=1}}
+/* point de ralliement de l'armée (à la place de Morphix) */
+function drawBanner(c){const sx=wsx(P.x,P.y),sy=wsy(P.x,P.y),t=G.time;c.globalAlpha=.75;c.strokeStyle='#d8a0ff';c.lineWidth=1;c.beginPath();c.ellipse(sx,sy,8+Math.sin(t*4),3.4+Math.sin(t*4)*.4,0,0,TAU);c.stroke();
+ c.fillStyle='#3a1f5c';c.fillRect(Math.round(sx),Math.round(sy-16),1,16);c.fillStyle='#b06aff';c.beginPath();c.moveTo(sx+1,sy-16);c.lineTo(sx+9+Math.sin(t*6),sy-13);c.lineTo(sx+1,sy-10);c.closePath();c.fill();c.globalAlpha=1}
+function drawNecroHUD(c,u,pad){const x=pad,y=pad;const en=L_()==='en';panel(c,x,y,260*u,96*u,14*u,u,'#a04ae0');
+ txt(c,(en?'Army ':'Armée ')+G.army,x+14*u,y+30*u,24*u,'#e0b0ff','left',true,u);txt(c,(en?'record ':'record ')+G.armyMax,x+246*u,y+30*u,12*u,HC.dim,'right',true,u);
+ fancyBar(c,x+14*u,y+42*u,232*u,12*u,Math.min(1,G.army/NECRO.cap),'#c07aff','#6a2aa0',u);
+ const C=G.armyC||P;const nb=G.bodies.filter(o=>bodyReady(o)&&Math.hypot(o.x-C.x,o.y-C.y)<NECRO.raiseR).length;
+ txt(c,nb?(en?'ARISE ready: ':'ARISE prêt : ')+nb:(en?'Defeat a whole group to raise it':'Battez un groupe entier pour le relever'),x+14*u,y+72*u,12*u,nb?'#e0b0ff':HC.dim,'left',true,u);
+ txt(c,(en?'Groups defeated ':'Groupes vaincus ')+G.cleared,x+14*u,y+88*u,11*u,HC.dim,'left',true,u);
+ txt(c,(en?'Wave ':'Vague ')+G.wave,x+246*u,y+88*u,12*u,HC.gold,'right',true,u)}
 
 /* ===== Mode Élevage de slimes (fusion + gelée, façon Platypus Evolution) ===== */
 const RANKS=['natural','water','plant','thunder','fire','ice','poison','rock','psy','shadow'];
 const RANK_FR=['Slime vert','Slime d\'eau','Slime feuille','Slime éclair','Slime braise','Slime givre','Slime toxique','Slime roc','Slime psy','Slime ombre'];
 const RANK_EN=['Green slime','Water slime','Leaf slime','Spark slime','Ember slime','Frost slime','Toxic slime','Rock slime','Psy slime','Shadow slime'];
-const PROD_T=900;/* une gelée toutes les 15 min */
-const FOODS=[{id:'pomme',fr:'Pomme',en:'Apple',ic:'🍎',cost:15,xp:10},{id:'gateau',fr:'Gâteau',en:'Cake',ic:'🍰',cost:90,xp:75},{id:'potion',fr:'Potion de croissance',en:'Growth potion',ic:'🧪',cost:600,xp:600}];
-const PEN=11;
+const PROD_T=120;/* une gelée toutes les 2 min ; chaque clic sur un slime avance sa ponte */
+const CLICK_BOOST=.06;
+/* clic sur un slime : un morceau de gelée vendu tout de suite (10 % d'une gelée normale de son rang) */
+function bitValue(rank){return Math.max(1,Math.round(jellyPrice(rank,0)*.1))}
+function clickBit(b,rank){const r=RS(),v=bitValue(rank);r.coins+=v;r.bits=(r.bits||0)+v;G.bits=G.bits||[];
+ G.bits.push({x:b.x,y:b.y,t:0,col:ELEM[RANKS[(rank-1)%RANKS.length]].col,vx:rnd(-.6,.6)});G.texts.push({x:b.x,y:b.y,txt:'+'+fmt(v)+' 🪙',col:'#ffd84a',t:0});
+ $('rCoins').textContent=fmt(r.coins);G.uiT=(G.uiT||0)+1}
+/* qualité des gelées : couleur et multiplicateur de prix ; le niveau du compagnon augmente les chances */
+const QUAL=[{fr:'normale',en:'regular',m:1},{fr:'argentée',en:'silver',m:2,col:'#e6eef9'},{fr:'dorée',en:'golden',m:5,col:'#ffd84a'},{fr:'arc-en-ciel',en:'rainbow',m:15,col:'rainbow'}];
+function qChances(){const l=RS().petLvl-1;return[0,Math.min(.35,.12+.01*l),Math.min(.15,.03+.005*l),Math.min(.06,.005+.0015*l)]}
+function rollQ(){const c=qChances(),u=Math.random();if(u<c[3])return 3;if(u<c[3]+c[2])return 2;if(u<c[3]+c[2]+c[1])return 1;return 0}
+function qCol(d){const q=d.q||0;return q===3?`hsl(${(G?G.time*160:0)+(d.x||0)*60|0},95%,65%)`:q?QUAL[q].col:ELEM[RANKS[(d.rank-1)%RANKS.length]].col}
+function addStock(rank,q,n){const r=RS(),k=rank+':'+q;r.stock[k]=(r.stock[k]||0)+n}
+const FOODS=[{id:'pomme',fr:'Pomme',en:'Apple',ic:'🍎',cost:90,xp:10},{id:'gateau',fr:'Gâteau',en:'Cake',ic:'🍰',cost:550,xp:75},{id:'potion',fr:'Potion de croissance',en:'Growth potion',ic:'🧪',cost:3600,xp:600}];
+let PEN=8;const CAP_MAX=16,CAP_START=4;
+function penSize(){return 8+Math.floor((penCap()-CAP_START)/3)}/* 4-6 places : 8 cases ... 16 places : 12 cases */
 function rName(r){return (L_()==='en'?RANK_EN:RANK_FR)[Math.min(r,RANKS.length)-1]+(r>RANKS.length?' +'+(r-RANKS.length):'')}
 function RS(){return SAVE.ranch}
 function petNeed(l){return Math.round(40*Math.pow(l,1.55))}
-function jellyPrice(rank){const r=RS();return Math.round(10*Math.pow(2.3,rank-1)*(1+.1*(r.petLvl-1)))}
+function jellyPrice(rank,q){return Math.round(10*Math.pow(2.3,rank-1)*QUAL[q||0].m)}
 function prodTime(){return PROD_T*Math.max(.5,1-.03*(RS().petLvl-1))}
-function penCap(){return 6+Math.floor((RS().petLvl-1)/3)+RS().capUp}
-function slimeCost(){return Math.round(20*Math.pow(1.15,RS().bought))}
-function capCost(){return Math.round(250*Math.pow(2,RS().capUp))}
+function penCap(){return Math.min(CAP_MAX,CAP_START+RS().capUp)}
+function slimeCost(){return Math.round(120*Math.pow(1.15,RS().bought))}
+function capCost(){return Math.round(1500*Math.pow(1.6,RS().capUp))}
 function petRank(){return 1+Math.floor((RS().petLvl-1)/4)}
-function ranchInit(){if(!SAVE.ranch){SAVE.ranch={name:'',coins:30,petLvl:1,petXp:0,slimes:[],stock:{},bought:0,capUp:0,last:Date.now(),seq:1};newSlime(1);newSlime(1)}const r=SAVE.ranch;r.slimes.forEach(s=>s.t=s.t||0);return r}
+function ranchInit(){if(!SAVE.ranch){SAVE.ranch={name:'',coins:150,petLvl:1,petXp:0,slimes:[],stock:{},bought:0,capUp:0,capV2:1,last:Date.now(),seq:1};newSlime(1);newSlime(1)}const r=SAVE.ranch;r.slimes.forEach(s=>s.t=s.t||0);if(!r.capV2){const old=6+Math.floor((r.petLvl-1)/3)+(r.capUp||0);r.capUp=Math.max(0,Math.min(CAP_MAX-CAP_START,Math.max(r.slimes.length,old)-CAP_START));r.capV2=1}for(const k of Object.keys(r.stock))if(!k.includes(':')){r.stock[k+':0']=(r.stock[k+':0']||0)+r.stock[k];delete r.stock[k]}return r}
 function newSlime(rank,x,y){const r=RS();const s={id:r.seq++,rank,t:Math.random()*.3};r.slimes.push(s);return s}
 /* production hors ligne */
-function ranchOffline(){const r=RS();const dt=Math.min(8*3600,(Date.now()-(r.last||Date.now()))/1000);r.last=Date.now();if(dt<5)return;let got=0;
- const pt=prodTime();for(const s of r.slimes){const tot=s.t*pt+dt;const n=Math.floor(tot/pt);s.t=(tot%pt)/pt;if(n){r.stock[s.rank]=(r.stock[s.rank]||0)+n;got+=n}}
- const pr=petRank();const tot=(r.petT||0)*pt+dt;const n=Math.floor(tot/pt);r.petT=(tot%pt)/pt;if(n){r.stock[pr]=(r.stock[pr]||0)+n;got+=n}
+function ranchOffline(){const r=RS();const dt=Math.min(4*3600,(Date.now()-(r.last||Date.now()))/1000);r.last=Date.now();if(dt<5)return;let got=0;
+ const pt=prodTime();for(const s of r.slimes){const tot=s.t*pt+dt;const n=Math.floor(tot/pt);s.t=(tot%pt)/pt;if(n){for(let i=0;i<n;i++)addStock(s.rank,rollQ(),1);got+=n}}
+ const pr=petRank();const tot=(r.petT||0)*pt+dt;const n=Math.floor(tot/pt);r.petT=(tot%pt)/pt;if(n){for(let i=0;i<n;i++)addStock(pr,rollQ(),1);got+=n}
  ranchUI();if(got)setTimeout(()=>toast((L_()==='en'?'While you were away: +':'Pendant votre absence : +')+got+(L_()==='en'?' jellies':' gelées')),600)}
 /* ---- démarrage ---- */
 function ranchStart(){const r=ranchInit();hideAll();$('hud').hidden=true;
  if(!r.name){show('ranchName');$('rnInput').value='';setTimeout(()=>$('rnInput').focus(),50);return}
  G={mode:'ranch',time:0,dt:0,fx:[],texts:[],ents:[],projs:[],clouds:[],beams:[],corpses:[],phase:'play',shake:0,flash:0,guards:{},dna:{},cam:null,day:.2,biome:'prairie',mouseIdle:9,mw:{x:0,y:0}};
- G.pen=buildPen();G.blobs=[];G.drops=[];for(const s of r.slimes)spawnBlob(s);G.pet={x:PEN/2,y:PEN/2,anim:0,face:1,tx:PEN/2,ty:PEN/2,wt:0};
+ G.season=seasonId();PEN=penSize();G.pen=buildPen();G.blobs=[];G.drops=[];for(const s of r.slimes)spawnBlob(s);G.pet={x:PEN/2,y:PEN/2,anim:0,face:1,tx:PEN/2,ty:PEN/2,wt:0};
  ranchOffline();save();P={x:PEN/2,y:PEN/2,R:8,spr:monSpr('slime','psy',1),st:{},anim:0,face:1,z:0,dead:false,el:'psy'};G.cam={x:wsx(PEN/2,PEN/2),y:wsy(PEN/2,PEN/2)-10};
  $('ranchUI').hidden=false;ranchUI()}
-function buildPen(){const T=(n,i,j)=>{const L=ATLAS.tiles[n];return L[Math.floor(hash2(i,j,9)*L.length)]};const t=[];
- for(let j=-2;j<PEN+2;j++)for(let i=-2;i<PEN+2;i++){const edge=i<0||j<0||i>=PEN||j>=PEN;const pond=(i-8)*(i-8)+(j-2.5)*(j-2.5)<3.2;
-  t.push({i,j,tile:edge?T('sand',i,j):pond?T('lagoon',i,j):hash2(i,j,4)<.15?T('lush',i,j):T('grass',i,j),pond,edge})}
- const deco=[];for(let k=0;k<26;k++){const i=Math.floor(hash2(k,1,3)*PEN),j=Math.floor(hash2(k,2,3)*PEN);if((i-8)*(i-8)+(j-2.5)*(j-2.5)<5)continue;const L=ATLAS.decor[hash2(k,3,3)<.75?'flowers':'fern'];deco.push({x:i+.5,y:j+.5,d:L[k%L.length]})}
- const trees=[[-1.5,-1.5],[PEN+.5,-1.5],[-1.5,PEN+.5],[3,-1.6],[-1.6,6],[PEN+.6,5]].map(([x,y],k)=>({x,y,d:ATLAS.decor[k%2?'tree':'pine'][k%3]}));return{t,deco,trees}}
+/* ---- saisons du pâturage (date réelle) ---- */
+const SEASONS={
+ hiver:{fr:'Hiver',en:'Winter',ic:'❄️',ground:['snow'],path:'tundra',out:['snow'],pond:'lagoon',frozen:1,trees:['pinesnow'],flat:[['pebble',.5],['deadbush',.5]],dens:.08,sky:['#9cb8d8','#e4eef8'],part:{n:28,cols:['#ffffff','#e8f0ff'],size:[2,4],vy:[30,60],vx:[-12,12],kind:'snow'}},
+ printemps:{fr:'Printemps',en:'Spring',ic:'🌸',ground:['grass','grass','lush'],path:'path',out:['grass','lush'],pond:'lagoon',trees:['tree','tree','pine'],flat:[['flowers',.8],['sprout',.2]],dens:.3,sky:['#7cc4f0','#c8ecff'],part:{n:7,cols:['#ffb8d8','#ffd0e8','#ffffff'],size:[3,4],vy:[18,34],vx:[10,30],kind:'petal'}},
+ ete:{fr:'Été',en:'Summer',ic:'☀️',ground:['lush','grass','lush'],path:'sand',out:['lush','grass'],pond:'lagoon',trees:['tree'],flat:[['flowers',.55],['berry',.2],['bush',.15],['fern',.1]],dens:.26,sky:['#4aa8f0','#a8e0ff'],part:{n:5,cols:['#fff6a0','#ffe066'],size:[2,3],vy:[-8,8],vx:[-8,8],kind:'spark'}},
+ automne:{fr:'Automne',en:'Autumn',ic:'🍂',ground:['autumn','grass','autumn'],path:'dirt',out:['autumn','autumn','darkgrass'],pond:'lagoon',trees:['treeautumn','treeautumn','pine'],flat:[['mushbush',.4],['fern',.3],['deadbush',.3]],dens:.16,sky:['#e8a868','#f8dcb0'],part:{n:10,cols:['#e8742a','#c8501a','#f0b030','#a83a1a'],size:[3,5],vy:[20,40],vx:[-20,20],kind:'leaf'}}};
+const SEASON_OF_MONTH=['hiver','hiver','printemps','printemps','printemps','ete','ete','ete','automne','automne','automne','hiver'];
+function seasonId(){const q=(location.search.match(/saison=(\w+)/)||[])[1];return SEASONS[q]?q:SEASON_OF_MONTH[new Date().getMonth()]}
+function SEA(){return SEASONS[G&&G.season||seasonId()]}
+/* sol autorisé pour chaque arbre (même règle que sur l'île) */
+const PEN_TREE_GROUND={tree:['grass','lush','darkgrass'],pine:['grass','lush','darkgrass','autumn'],treeautumn:['autumn'],pinesnow:['snow']};
+function buildPen(){const S=SEA();const T=(n,i,j)=>{const L=ATLAS.tiles[n];return L[Math.floor(hash2(i,j,9)*L.length)]};const pick=(L,i,j,s)=>L[Math.floor(hash2(i,j,s)*L.length)];const t=[],tmap={};
+ const PX=PEN-3,PY=2.5;
+ for(let j=-4;j<PEN+4;j++)for(let i=-4;i<PEN+4;i++){const d=Math.max(-i,-j,i-PEN+1,j-PEN+1,0);const pond=!d&&(i-PX)*(i-PX)+(j-PY)*(j-PY)<3.2;
+  const name=d===1?S.path:d>1?pick(S.out,i,j,5):pond?S.pond:pick(S.ground,i,j,4);const o={i,j,name,tile:T(name,i,j),pond,edge:d>0,d};t.push(o);tmap[i+','+j]=o}
+ const deco=[];for(let k=0;k<Math.round(PEN*PEN*S.dens);k++){const i=Math.floor(hash2(k,1,3)*PEN),j=Math.floor(hash2(k,2,3)*PEN);if((i-PX)*(i-PX)+(j-PY)*(j-PY)<5)continue;
+  let u=hash2(k,3,3),nm=S.flat[0][0];for(const [n,p] of S.flat){if(u<p){nm=n;break}u-=p}const L=ATLAS.decor[nm];deco.push({x:i+.5,y:j+.5,d:L[k%L.length]})}
+ const trees=[];for(const o of t){if(o.d<2||o.d>3||(o.i>=0&&o.j>=0))continue;/* arbres seulement derrière le pâturage : ils ne cachent jamais les slimes */if((o.i*7+o.j*3)%4||hash2(o.i,o.j,21)>.55)continue;const nm=pick(S.trees,o.i,o.j,22);
+  if(!PEN_TREE_GROUND[nm].includes(o.name)){o.name=PEN_TREE_GROUND[nm][0];o.tile=T(o.name,o.i,o.j)}/* le sol sous l'arbre est toujours le bon */
+  const L=ATLAS.decor[nm];trees.push({x:o.i+.5,y:o.j+.5,d:L[Math.floor(hash2(o.i,o.j,23)*L.length)]})}
+ return{t,deco,trees}}
+function seasonParts(dt,Wd,Hd){const S=SEA(),P0=S.part;G.parts=G.parts||[];G.partAcc=(G.partAcc||0)+dt*P0.n;const k=devicePixelRatio;
+ while(G.partAcc>=1){G.partAcc--;if(G.parts.length>220)break;const sp=P0.kind==='spark';G.parts.push({x:Math.random()*Wd,y:sp?Math.random()*Hd:-10,vx:rnd(P0.vx[0],P0.vx[1])*k,vy:rnd(P0.vy[0],P0.vy[1])*k,s:rnd(P0.size[0],P0.size[1])*k,c:P0.cols[Math.random()*P0.cols.length|0],ph:Math.random()*6,life:sp?rnd(2,4):99,t:0})}
+ for(const p of G.parts){p.t+=dt;p.ph+=dt*3;p.x+=(p.vx+Math.sin(p.ph)*14*k)*dt;p.y+=p.vy*dt}G.parts=G.parts.filter(p=>p.y<Hd+20&&p.t<p.life)}
+function drawSeasonParts(c){const K=SEA().part.kind;for(const p of G.parts||[]){c.fillStyle=p.c;
+ if(K==='snow'){c.globalAlpha=.85;c.fillRect(Math.round(p.x),Math.round(p.y),Math.ceil(p.s),Math.ceil(p.s))}
+ else if(K==='spark'){c.globalAlpha=Math.sin(p.t/p.life*Math.PI)*.9;c.fillRect(Math.round(p.x),Math.round(p.y),Math.ceil(p.s),Math.ceil(p.s));c.globalAlpha*=.35;c.fillRect(Math.round(p.x-p.s),Math.round(p.y-p.s),Math.ceil(p.s*3),Math.ceil(p.s*3))}
+ else{c.globalAlpha=.95;const w=Math.ceil(p.s*(.6+.4*Math.abs(Math.sin(p.ph)))),h=Math.ceil(p.s*.7);c.fillRect(Math.round(p.x),Math.round(p.y),w,h)}}c.globalAlpha=1}
 function spawnBlob(s){const b={s,x:1+Math.random()*(PEN-2),y:1+Math.random()*(PEN-2),anim:Math.random()*4,face:1,wt:0,tx:0,ty:0,hop:0};b.tx=b.x;b.ty=b.y;G.blobs.push(b);return b}
 function blobSpr(rank,big){return monSpr('slime',RANKS[(rank-1)%RANKS.length],(big?2:1)+(rank>RANKS.length?.5:0)+Math.min(1,(rank-1)*.1|0))}
 /* ---- boucle ---- */
-function ranchUpdate(dt){const r=RS();G.time+=dt;r.last=Date.now();const pt=prodTime();
- const move=b=>{b.wt-=dt;if(b.wt<=0){b.wt=rnd(2,6);b.tx=clamp(b.x+rnd(-2.5,2.5),.6,PEN-.6);b.ty=clamp(b.y+rnd(-2.5,2.5),.6,PEN-.6);if((b.tx-8)**2+(b.ty-2.5)**2<4)b.tx=b.x,b.ty=b.y}
+function ranchUpdate(dt){const r=RS();G.time+=dt;seasonParts(dt,CV.width,CV.height);G.seaT=(G.seaT||0)+dt;if(G.seaT>60){G.seaT=0;if(seasonId()!==G.season){G.season=seasonId();G.pen=buildPen();ranchUI()}}r.last=Date.now();const pt=prodTime();
+ const move=b=>{b.wt-=dt;if(b.wt<=0){b.wt=rnd(2,6);b.tx=clamp(b.x+rnd(-2.5,2.5),.6,PEN-.6);b.ty=clamp(b.y+rnd(-2.5,2.5),.6,PEN-.6);if((b.tx-PEN+3)**2+(b.ty-2.5)**2<4)b.tx=b.x,b.ty=b.y}
   const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy);b.moving=d>.1&&!b.drag;if(b.moving){b.x+=dx/d*dt*.9;b.y+=dy/d*dt*.9;const s=dx-dy;if(Math.abs(s)>.05)b.face=s>0?1:-1}b.anim+=dt*(b.moving?10:6)};
- for(const b of G.blobs){if(!b.drag)move(b);b.s.t+=dt/pt;if(b.s.t>=1){b.s.t-=1;G.drops.push({x:b.x+rnd(-.3,.3),y:b.y+rnd(-.3,.3),rank:b.s.rank,t:0});sfx('green')}}
- move(G.pet);if(G.pet.joy>0)G.pet.joy-=dt;r.petT=(r.petT||0)+dt/pt;if(r.petT>=1){r.petT-=1;G.drops.push({x:G.pet.x,y:G.pet.y+.3,rank:petRank(),t:0})}
- for(const d of G.drops){d.t+=dt;if(d.t>20){collect(d)}}G.drops=G.drops.filter(d=>!d.got);
+ for(const b of G.blobs){if(!b.drag)move(b);b.s.t+=dt/pt;if(b.s.t>=1){b.s.t-=1;const q=rollQ();G.drops.push({x:b.x+rnd(-.3,.3),y:b.y+rnd(-.3,.3),rank:b.s.rank,q,t:0});if(q>=2)fxAt(b,'sparkle',.8,q===3?'purple':'fire');sfx('green')}}
+ move(G.pet);if(G.pet.joy>0)G.pet.joy-=dt;r.petT=(r.petT||0)+dt/pt;if(r.petT>=1){r.petT-=1;G.drops.push({x:G.pet.x,y:G.pet.y+.3,rank:petRank(),q:rollQ(),t:0})}
+ for(const d of G.drops){d.t+=dt;if(d.t>20){collect(d)}}if(G.bits){for(const q of G.bits)q.t+=dt;G.bits=G.bits.filter(q=>q.t<.7)}if(G.uiT&&(G.uiTT=(G.uiTT||0)+dt)>.5){G.uiTT=0;G.uiT=0;ranchUI()}G.drops=G.drops.filter(d=>!d.got);
  for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<f.dur);for(const x of G.texts)x.t+=dt;G.texts=G.texts.filter(x=>x.t<1);
  G.saveT=(G.saveT||0)-dt;if(G.saveT<=0){G.saveT=5;save();ranchUI()}}
-function collect(d){if(d.got)return;d.got=true;const r=RS();r.stock[d.rank]=(r.stock[d.rank]||0)+1;fxText(d,'+1 '+(L_()==='en'?'jelly':'gelée'),'#9fffb0');sfx('eat');ranchUI()}
-function ranchRender(){const c=CX,Wd=CV.width,Hd=CV.height;const narrow=Wd<900*devicePixelRatio;const Z=narrow?Math.max(2,Math.round(Math.min(Wd/420,Hd*.58/240))):Math.max(2,ZOOM+1);G.cy=narrow?-Hd*.21:20*devicePixelRatio;c.setTransform(1,0,0,1,0,0);
- const gr=c.createLinearGradient(0,0,0,Hd);gr.addColorStop(0,'#6ab8e8');gr.addColorStop(1,'#a8e0ff');c.fillStyle=gr;c.fillRect(0,0,Wd,Hd);
+function collect(d){if(d.got)return;d.got=true;const q=d.q||0;addStock(d.rank,q,1);const en=L_()==='en';fxText(d,'+1 '+(en?(q?QUAL[q].en+' ':'')+'jelly':'gelée'+(q?' '+QUAL[q].fr:''))+(q?' ×'+QUAL[q].m:''),q?(q===3?'#ff9af0':QUAL[q].col):'#9fffb0');sfx('eat');ranchUI()}
+function ranchRender(){const c=CX,Wd=CV.width,Hd=CV.height;const narrow=Wd<900*devicePixelRatio;const Z=narrow?Math.max(2,Math.round(Math.min(Wd/(PEN*32+70),Hd*.58/(PEN*16+64)))):Math.max(2,Math.min(ZOOM+1,Math.floor((Wd-340*devicePixelRatio)/(PEN*32))));G.cy=narrow?-Hd*.21:20*devicePixelRatio;c.setTransform(1,0,0,1,0,0);
+ const SK=SEA().sky;const gr=c.createLinearGradient(0,0,0,Hd);gr.addColorStop(0,SK[0]);gr.addColorStop(1,SK[1]);c.fillStyle=gr;c.fillRect(0,0,Wd,Hd);
  const side=narrow?0:170*devicePixelRatio;
  c.setTransform(Z,0,0,Z,Math.round(Wd/2-side-G.cam.x*Z),Math.round(Hd/2+G.cy-G.cam.y*Z));c.imageSmoothingEnabled=false;G.Z=Z;G.side=side;
- for(const t of G.pen.t){const [tx,ty]=tileRect(t.tile);c.drawImage(IMG.tiles,tx,ty,32,32,wsx(t.i+.5,t.j+.5)-16,wsy(t.i+.5,t.j+.5)-16,32,32)}
+ const FZ=SEA().frozen;for(const t of G.pen.t){const [tx,ty]=tileRect(t.tile);const X=wsx(t.i+.5,t.j+.5),Y=wsy(t.i+.5,t.j+.5);c.drawImage(IMG.tiles,tx,ty,32,32,X-16,Y-16,32,32);
+  if(FZ&&t.pond){c.fillStyle='rgba(232,242,255,.62)';c.beginPath();c.moveTo(X,Y-8);c.lineTo(X+16,Y);c.lineTo(X,Y+8);c.lineTo(X-16,Y);c.closePath();c.fill();if(hash2(t.i,t.j,7)<.5){c.fillStyle='rgba(255,255,255,.9)';c.fillRect(X-4,Y-2,5,1);c.fillRect(X+1,Y+1,3,1)}}}
  for(const o of G.pen.deco){const r=ATLAS.drect[o.d];c.drawImage(IMG.decor,r[0],r[1],r[2],r[3],Math.round(wsx(o.x,o.y)-r[4]),Math.round(wsy(o.x,o.y)-r[5]),r[2],r[3])}
  const L=[];for(const o of G.pen.trees)L.push({d:o.x+o.y,tree:o});for(const b of G.blobs)L.push({d:b.x+b.y,b});L.push({d:G.pet.x+G.pet.y,pet:1});for(const d of G.drops)L.push({d:d.x+d.y-.1,drop:d});
  L.sort((a,b)=>a.d-b.d);
  for(const it of L){if(it.tree){const r=ATLAS.drect[it.tree.d];c.drawImage(IMG.decor,r[0],r[1],r[2],r[3],Math.round(wsx(it.tree.x,it.tree.y)-r[4]),Math.round(wsy(it.tree.x,it.tree.y)-r[5]),r[2],r[3])}
-  else if(it.drop){const d=it.drop;const spr=blobSpr(d.rank);const sx=wsx(d.x,d.y),sy=wsy(d.x,d.y)-Math.abs(Math.sin(G.time*4+d.x))*2;c.fillStyle=ELEM[RANKS[(d.rank-1)%RANKS.length]].col;c.strokeStyle='#1a1020';c.lineWidth=1;c.beginPath();c.ellipse(sx,sy-3,4,3,0,0,TAU);c.fill();c.stroke();c.fillStyle='rgba(255,255,255,.7)';c.fillRect(Math.round(sx-2),Math.round(sy-5),2,1)}
+  else if(it.drop){const d=it.drop;const q=d.q||0;const sx=wsx(d.x,d.y),sy=wsy(d.x,d.y)-Math.abs(Math.sin(G.time*4+d.x))*2;const rx=q>=2?5:4,ry=q>=2?4:3;
+   if(q){c.globalAlpha=.35+.2*Math.sin(G.time*6+d.x*3);c.fillStyle=qCol(d);c.beginPath();c.ellipse(sx,sy-3,rx+3,ry+2.5,0,0,TAU);c.fill();c.globalAlpha=1}
+   c.fillStyle=qCol(d);c.strokeStyle='#1a1020';c.lineWidth=1;c.beginPath();c.ellipse(sx,sy-3,rx,ry,0,0,TAU);c.fill();c.stroke();c.fillStyle='rgba(255,255,255,.8)';c.fillRect(Math.round(sx-2),Math.round(sy-5),2,1);
+   if(q){const tw=(G.time*3+d.x)%1;if(tw<.5){c.fillStyle='#fff';const px=Math.round(sx+rx-1),py=Math.round(sy-3-ry-1);c.fillRect(px,py-1,1,3);c.fillRect(px-1,py,3,1)}}}
   else{const b=it.pet?G.pet:it.b;const spr=it.pet?blobSpr(petRank(),true):blobSpr(b.s.rank);const sx=wsx(b.x,b.y),sy=wsy(b.x,b.y)-(b.drag?6:0);
-   if(!it.pet){c.globalAlpha=.25;c.fillStyle='#000';c.beginPath();c.ellipse(sx,sy,spr.w*.22,spr.w*.08,0,0,TAU);c.fill();c.globalAlpha=1;
-   if(G.hover===b||b.drag){c.strokeStyle=b.drag?'#ffd84a':'#fff';c.lineWidth=1;c.beginPath();c.ellipse(sx,sy,spr.w*.26,spr.w*.1,0,0,TAU);c.stroke()}}
+   if(!it.pet){c.globalAlpha=.25;c.fillStyle='#000';c.beginPath();c.ellipse(sx,sy+(b.drag?6:0),spr.w*.22,spr.w*.08,0,0,TAU);c.fill();c.globalAlpha=1;
+   if(G.hover===b||b.drag){c.strokeStyle=b.drag?'#ffd84a':'#fff';c.lineWidth=1;c.beginPath();c.ellipse(sx,sy+(b.drag?6:0),spr.w*.26,spr.w*.1,0,0,TAU);c.stroke()}}
    let top;if(it.pet)top=drawPet(c,b)-4;else{drawMon(c,spr,monFrame(spr,b.moving?'walk':'idle',b.anim),Math.round(sx-spr.ax),Math.round(sy-spr.ay),b.face<0);top=sy-spr.top-4}if(it.pet){c.font='bold 7px sans-serif';c.textAlign='center';c.fillStyle='rgba(0,0,0,.55)';const nmw=c.measureText(RS().name).width;c.fillRect(Math.round(sx-nmw/2-3),Math.round(top-8),Math.round(nmw+6),9);c.fillStyle='#ffd84a';c.fillText('♛ '+RS().name,Math.round(sx),Math.round(top))}
    else{const f=b.s.t;c.fillStyle='rgba(0,0,0,.5)';c.fillRect(Math.round(sx-6),Math.round(top),12,2);c.fillStyle='#9fffb0';c.fillRect(Math.round(sx-6),Math.round(top),Math.round(12*f),2);
     c.font='bold 6px sans-serif';c.textAlign='center';c.fillStyle='#fff';c.fillText(String(b.s.rank),Math.round(sx),Math.round(top-2))}}}
  for(const f of G.fx)drawFx(c,f);
+ for(const q of G.bits||[]){const k=q.t/.7;const X=wsx(q.x,q.y)+q.vx*k*14,Y=wsy(q.x,q.y)-10-k*22+k*k*14;c.globalAlpha=1-k*k;c.fillStyle=q.col;c.strokeStyle='#1a1020';c.lineWidth=1;c.beginPath();c.ellipse(X,Y,2.5,2,0,0,TAU);c.fill();c.stroke();c.globalAlpha=1}
  for(const tx of G.texts){c.globalAlpha=1-tx.t;c.font='bold 7px sans-serif';c.fillStyle='#000';const sx=wsx(tx.x,tx.y),sy=wsy(tx.x,tx.y)-14-tx.t*14;c.textAlign='center';c.fillText(tx.txt,sx+1,sy+1);c.fillStyle=tx.col;c.fillText(tx.txt,sx,sy)}c.globalAlpha=1;
- c.setTransform(1,0,0,1,0,0)}
+ c.setTransform(1,0,0,1,0,0);drawSeasonParts(c)}
 /* ---- souris / tactile : ramasser, glisser, fusionner ---- */
 function ranchPick(px,py){const Z=G.Z,Wd=CV.width,Hd=CV.height;const sx=(px-(Wd/2-G.side-G.cam.x*Z))/Z,sy=(py-(Hd/2+G.cy-G.cam.y*Z))/Z;
  let best=null,bd=14;for(const d of G.drops){const dd=Math.hypot(wsx(d.x,d.y)-sx,wsy(d.x,d.y)-4-sy);if(dd<8&&dd<bd){bd=dd;best={drop:d}}}
@@ -1256,7 +1333,7 @@ function ranchPick(px,py){const Z=G.Z,Wd=CV.width,Hd=CV.height;const sx=(px-(Wd/
 function setupRanchInput(){const pos=e=>{const t0=e.touches?e.touches[0]||e.changedTouches[0]:e;return[t0.clientX*devicePixelRatio,t0.clientY*devicePixelRatio]};
  const down=e=>{if(!G||G.mode!=='ranch'||!$('ranchName').hidden)return;const [x,y]=pos(e);const p=ranchPick(x,y);
   if(p.hit&&p.hit.drop){collect(p.hit.drop);return}
-  if(p.hit&&p.hit.b){const b=p.hit.b;if(b===G.pet){fxText(b,'♥','#ff7ab0');sfx('heal');b.joy=.9;return}G.dragging=b;b.drag=true;b.ox=b.x;b.oy=b.y;b.s.t=Math.min(.999,b.s.t+2/prodTime());}
+  if(p.hit&&p.hit.b){const b=p.hit.b;if(b===G.pet){fxText(b,'♥','#ff7ab0');sfx('heal');b.joy=.9;RS().petT=(RS().petT||0)+CLICK_BOOST;clickBit(b,petRank());return}G.dragging=b;b.drag=true;b.ox=b.x;b.oy=b.y;b.s.t+=CLICK_BOOST;clickBit(b,b.s.rank);b.joy=.25;G.texts.push({x:b.x,y:b.y,txt:'+',col:'#9fffb0',t:.3});sfx('card');}
   e.preventDefault&&e.cancelable&&e.preventDefault()};
  const move=e=>{if(!G||G.mode!=='ranch')return;const [x,y]=pos(e);const p=ranchPick(x,y);G.hover=p.hit&&p.hit.b;const b=G.dragging;if(b){b.x=clamp(p.w.x,.3,PEN-.3);b.y=clamp(p.w.y,.3,PEN-.3)}};
  const up=e=>{const b=G&&G.dragging;if(!b)return;G.dragging=null;b.drag=false;b.tx=b.x;b.ty=b.y;
@@ -1268,24 +1345,29 @@ function merge(a,b){const r=RS();const rank=a.s.rank+1;r.slimes=r.slimes.filter(
  r.best=Math.max(r.best||1,rank);if(rank>=(r.bestShown||1)+0&&!(r.seen||{})[rank]){r.seen=r.seen||{};r.seen[rank]=1;announce((L_()==='en'?'New slime: ':'Nouveau slime : ')+rName(rank))}save();ranchUI()}
 /* ---- interface ---- */
 function ranchUI(){const r=RS();if(!r||$('ranchUI').hidden)return;const en=L_()==='en';
- $('rCoins').textContent=fmt(r.coins);$('rPetName').textContent=r.name;$('rPetLvl').textContent=(en?'Level ':'Niveau ')+r.petLvl;const nx=[4,8,14,20].find(v=>v>r.petLvl);$('rPetBonus').dataset.n='';
+ $('rCoins').textContent=fmt(r.coins);{const S=SEA();$('rSeason').textContent=S.ic+' '+(en?S.en:S.fr)}$('rPetName').textContent=r.name;$('rPetLvl').textContent=(en?'Level ':'Niveau ')+r.petLvl;const nx=[4,8,14,20].find(v=>v>r.petLvl);$('rPetBonus').dataset.n='';
  {const pc=$('rColors');pc.innerHTML='';const cur=petColor().id;for(const C of PET_COLORS){const b=document.createElement('button');const ok=C.lvl<=r.petLvl;b.className='rcol'+(C.id===cur?' on':'')+(ok?'':' lock');b.style.background=`linear-gradient(${C.l},${C.b} 55%,${C.d})`;b.title=(en?C.en:C.fr)+(ok?'':(en?' (level ':' (niveau ')+C.lvl+')');b.textContent=ok?'':'🔒';b.disabled=!ok;b.onclick=()=>{r.petColor=C.id;save();ranchUI();if(G&&G.pet)G.pet.joy=.6;sfx('card')};pc.appendChild(b)}}
  $('rPetXp').style.width=Math.min(100,r.petXp/petNeed(r.petLvl)*100)+'%';
- $('rPetBonus').innerHTML=(en?'Jelly price ':'Prix de la gelée ')+`<b>+${(r.petLvl-1)*10}%</b> · `+(en?'Speed ':'Vitesse ')+`<b>+${Math.min(50,(r.petLvl-1)*3)}%</b> · `+(en?'Pen ':'Enclos ')+`<b>${r.slimes.length}/${penCap()}</b>`+(nx?`<br>${en?'Next look at level ':'Nouvelle apparence au niveau '}<b>${nx}</b>`:'');
- const m=Math.floor(prodTime()/60),s=Math.round(prodTime()%60);$('rProd').textContent=(en?'One jelly every ':'Une gelée toutes les ')+m+' min'+(s?' '+s+' s':'');
+ {const ch=qChances(),pc=v=>(v*100).toFixed(v<.1?1:0)+'%';$('rPetBonus').innerHTML=(en?'Boosted jelly: ':'Gelée boostée : ')+`<span class="qs q1">${pc(ch[1])} ×2</span> <span class="qs q2">${pc(ch[2])} ×5</span> <span class="qs q3">${pc(ch[3])} ×15</span><br>`+(en?'Speed ':'Vitesse ')+`<b>+${Math.min(50,(r.petLvl-1)*3)}%</b> · `+(en?'Pasture ':'Pâturage ')+`<b>${r.slimes.length}/${penCap()}</b>`+(nx?`<br>${en?'Next look at level ':'Nouvelle apparence au niveau '}<b>${nx}</b>`:'')}
+ const m=Math.floor(prodTime()/60),s=Math.round(prodTime()%60);$('rProd').textContent=(en?'One jelly every ':'Une gelée toutes les ')+(m?m+' min':'')+(s?' '+s+' s':'')+(en?' · click a slime: faster laying and a bit of jelly sold at once':' · clic sur un slime : ponte plus rapide et un morceau de gelée vendu aussitôt');
  const fb=$('rFoods');fb.innerHTML='';for(const f of FOODS){const b=document.createElement('button');b.className='rbtn';b.disabled=r.coins<f.cost;b.innerHTML=`${f.ic} ${en?f.en:f.fr}<small>+${f.xp} xp · ${fmt(f.cost)} 🪙</small>`;b.onclick=()=>feed(f);fb.appendChild(b)}
- let tot=0,cnt=0;const st=$('rStock');st.innerHTML='';for(const k of Object.keys(r.stock).sort((a,b)=>a-b)){const n=r.stock[k];if(!n)continue;cnt+=n;tot+=n*jellyPrice(+k);const d=document.createElement('div');d.className='rjel';d.innerHTML=`<i style="background:${ELEM[RANKS[(k-1)%RANKS.length]].col}"></i>${n} × ${fmt(jellyPrice(+k))}`;st.appendChild(d)}
+ let tot=0,cnt=0;const st=$('rStock');st.innerHTML='';const keys=Object.keys(r.stock).filter(k=>r.stock[k]).sort((a,b)=>{const [ra,qa]=a.split(':').map(Number),[rb,qb]=b.split(':').map(Number);return jellyPrice(ra,qa)-jellyPrice(rb,qb)});
+ for(const k of keys){const [rk,q]=k.split(':').map(Number);const n=r.stock[k];cnt+=n;tot+=n*jellyPrice(rk,q);const d=document.createElement('div');d.className='rjel'+(q?' q'+q:'');d.title=rName(rk)+(q?' · '+(en?QUAL[q].en:QUAL[q].fr)+' ×'+QUAL[q].m:'');
+  const col=q===3?'conic-gradient(#ff5a5a,#ffd84a,#5ce08a,#5ad0ff,#b07aff,#ff5a5a)':q?QUAL[q].col:ELEM[RANKS[(rk-1)%RANKS.length]].col;d.innerHTML=`<i style="background:${col}"></i>${n} × ${fmt(jellyPrice(rk,q))}`;st.appendChild(d)}
  if(!cnt)st.innerHTML='<span class="dim">'+(en?'No jelly yet':'Pas encore de gelée')+'</span>';
  $('rSell').disabled=!cnt;$('rSell').innerHTML=(en?'Sell all':'Tout vendre')+`<small>+${fmt(tot)} 🪙</small>`;
  $('rBuy').disabled=r.coins<slimeCost()||r.slimes.length>=penCap();$('rBuy').innerHTML=(en?'Buy a slime':'Acheter un slime')+`<small>${fmt(slimeCost())} 🪙</small>`;
- $('rCap').disabled=r.coins<capCost();$('rCap').innerHTML=(en?'Bigger pen (+1)':'Agrandir l\'enclos (+1)')+`<small>${fmt(capCost())} 🪙</small>`;
+ const full=penCap()>=CAP_MAX;$('rCap').disabled=full||r.coins<capCost();$('rCap').innerHTML=full?(en?'Pasture at maximum (16)':'Pâturage au maximum (16)'):(en?'Enlarge the pasture':'Agrandir le pâturage')+`<small>+1 ${en?'slot':'place'} · ${fmt(capCost())} 🪙</small>`;
+ if(r.slimes.length>=penCap())$('rBuy').innerHTML=(en?'Pasture full':'Pâturage plein')+`<small>${r.slimes.length}/${penCap()}</small>`;
  $('rBest').textContent=(en?'Best slime: ':'Meilleur slime : ')+rName(r.best||1)}
 function fmt(n){n=Math.floor(n);return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'k':String(n)}
 function feed(f){const r=RS();if(r.coins<f.cost)return;r.coins-=f.cost;r.petXp+=f.xp;fxText(G.pet,'+'+f.xp+' xp','#ffd84a');G.pet.joy=1.1;fxAt(G.pet,'sparkle',1.2,'green');sfx('eat');
  while(r.petXp>=petNeed(r.petLvl)){r.petXp-=petNeed(r.petLvl);r.petLvl++;{const nc=PET_COLORS.find(C=>C.lvl===r.petLvl);announce(r.name+(L_()==='en'?' reached level ':' passe niveau ')+r.petLvl+(nc?(L_()==='en'?' · new color: ':' · nouvelle couleur : ')+(L_()==='en'?nc.en:nc.fr):''))}sfx('lvl');fxAt(G.pet,'ring',2,'purple')}save();ranchUI()}
-function ranchSell(){const r=RS();let tot=0;for(const k in r.stock){tot+=r.stock[k]*jellyPrice(+k);r.stock[k]=0}if(!tot)return;r.coins+=tot;toast('+'+fmt(tot)+' 🪙');sfx('lvl');save();ranchUI()}
+function ranchSell(){const r=RS();let tot=0;for(const k in r.stock){const [rk,q]=k.split(':').map(Number);tot+=r.stock[k]*jellyPrice(rk,q);r.stock[k]=0}if(!tot)return;r.coins+=tot;toast('+'+fmt(tot)+' 🪙');sfx('lvl');save();ranchUI()}
 function ranchBuy(){const r=RS();const c=slimeCost();if(r.coins<c||r.slimes.length>=penCap())return;r.coins-=c;r.bought++;const s=newSlime(1);const b=spawnBlob(s);fxAt(b,'puff',1.2,'green');sfx('card');save();ranchUI()}
-function ranchCapUp(){const r=RS();const c=capCost();if(r.coins<c)return;r.coins-=c;r.capUp++;sfx('lvl');save();ranchUI()}
+function ranchCapUp(){const r=RS();const c=capCost();if(r.coins<c||penCap()>=CAP_MAX)return;r.coins-=c;r.capUp++;sfx('lvl');
+ const ns=penSize();if(ns!==PEN){PEN=ns;G.pen=buildPen();G.cam={x:wsx(PEN/2,PEN/2),y:wsy(PEN/2,PEN/2)-10};for(const b of [...G.blobs,G.pet]){b.x=clamp(b.x,.6,PEN-.6);b.y=clamp(b.y,.6,PEN-.6);b.tx=b.x;b.ty=b.y}announce(L_()==='en'?'The pasture grows!':'Le pâturage s\'agrandit !')}
+ save();ranchUI()}
 function ranchQuit(){save();$('ranchUI').hidden=true;title()}
 /* ---- slime de compagnie original : goutte de gelée lavande avec une pousse qui grandit ---- */
 const PET_PAL={o:'#2e1a4a',d:'#6a3fb0',b:'#9a6ae8',l:'#c4a0ff',h:'#f4ecff',e:'#1a0f2a',c:'#ff8ac0',g:'#3a8a3a',G:'#6ad05a',f:'#ff6aa8',F:'#ffd0e4',y:'#ffd84a',Y:'#b8860b'};
@@ -1330,6 +1412,49 @@ function drawPet(c,b){const r=RS();const st=petStage(r.petLvl),T=G.time;const jo
  c.globalAlpha=.28;c.fillStyle='#000';c.beginPath();c.ellipse(sx,sy,13*s,4.5*s,0,0,TAU);c.fill();c.globalAlpha=1;
  c.save();c.translate(Math.round(sx),Math.round(sy-hop+2*s));if(b.face<0)c.scale(-1,1);c.drawImage(img,-Math.round(w/2),-h,w,h);c.restore();
  return sy-hop-h+(st>=3?8:st>=1?12:17)*h/40}
+
+/* ===== Compte Google et sauvegarde en ligne (projet Firebase everything-is-pokecrab) ===== */
+const FB_CONFIG={apiKey:'AIzaSyCqdq01rzE8x1fHPOSfXg8HLf8LJfBv0Bg',authDomain:'everything-is-pokecrab.firebaseapp.com',projectId:'everything-is-pokecrab',storageBucket:'everything-is-pokecrab.firebasestorage.app',messagingSenderId:'284026169221',appId:'1:284026169221:web:0628ba4c92c3586b7f06ec'};
+const FB_VER='10.12.2';
+const CLOUD={on:false,user:null,busy:false,err:'',timer:0,db:null,auth:null};
+const BACKUP_KEY='pokecrab-new-secours';
+/* la connexion Google ne marche que sur le site en ligne (https) */
+function cloudReady(){return /^https:$/.test(location.protocol)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}
+function loadJs(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function cloudInit(){if(!cloudReady()||CLOUD.auth)return;
+ try{const u='https://cdn.jsdelivr.net/npm/firebase@'+FB_VER+'/';await loadJs(u+'firebase-app-compat.js');await loadJs(u+'firebase-auth-compat.js');await loadJs(u+'firebase-firestore-compat.js');
+  firebase.initializeApp(FB_CONFIG);CLOUD.auth=firebase.auth();CLOUD.db=firebase.firestore();CLOUD.on=true;
+  CLOUD.auth.getRedirectResult().catch(()=>{});
+  CLOUD.auth.onAuthStateChanged(async u=>{CLOUD.user=u;if(u)await cloudPull();renderCloud()});
+ }catch(e){CLOUD.err=t('cloudErr');renderCloud()}}
+function saveJson(){return JSON.stringify(SAVE)}
+/* récupère la partie en ligne ; la sauvegarde gardée est celle du même compte la plus récente */
+async function cloudPull(){if(!CLOUD.user)return;CLOUD.busy=true;renderCloud();
+ try{const d=await CLOUD.db.collection('saves').doc(CLOUD.user.uid).get();const raw=d.exists&&d.data().pcnew;
+  if(raw){const rem=JSON.parse(raw);const linked=SAVE._uid===CLOUD.user.uid;
+   if(!linked||(rem._t||0)>(SAVE._t||0)){/* on prend la partie en ligne ; l'ancienne partie locale est gardée en secours */
+    if(!linked){try{localStorage.setItem(BACKUP_KEY,saveJson())}catch(e){}}
+    const lang=SAVE.lang;for(const k in SAVE)delete SAVE[k];Object.assign(SAVE,rem);if(!linked&&lang)SAVE.lang=lang;cloudApplied()}}
+  SAVE._uid=CLOUD.user.uid;saveLocal();await cloudPush(true);CLOUD.err=''}
+ catch(e){CLOUD.err=t('cloudErr')}CLOUD.busy=false;renderCloud()}
+function cloudApplied(){toast(t('cloudLoaded'));try{if(G&&G.mode==='ranch')ranchStart();else if(!G)title()}catch(e){}}
+async function cloudPush(now){if(!CLOUD.user||!CLOUD.db)return;clearTimeout(CLOUD.timer);
+ const go=async()=>{try{await CLOUD.db.collection('saves').doc(CLOUD.user.uid).set({pcnew:saveJson(),pcnewAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});CLOUD.err=''}catch(e){CLOUD.err=t('cloudErr')}renderCloud()};
+ if(now)return go();CLOUD.timer=setTimeout(go,5000)}
+/* chaque sauvegarde locale est datée puis envoyée en ligne (5 s plus tard) */
+const saveLocal=save;
+save=function(){SAVE._t=Date.now();saveLocal();if(CLOUD.user)cloudPush(false)};
+addEventListener('visibilitychange',()=>{if(document.hidden&&CLOUD.user)cloudPush(true)});
+async function cloudSignIn(){if(!cloudReady()){toast(t('cloudLocal'));return}if(!CLOUD.auth)await cloudInit();if(!CLOUD.auth)return;
+ const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+ try{await CLOUD.auth.signInWithPopup(p)}catch(e){if(e&&/popup|iframe|operation-not-supported/.test(e.code||''))CLOUD.auth.signInWithRedirect(p);else if(e&&e.code!=='auth/cancelled-popup-request'&&e.code!=='auth/popup-closed-by-user'){CLOUD.err=t('cloudErr');renderCloud()}}}
+async function cloudSignOut(){if(!CLOUD.auth)return;try{await cloudPush(true)}catch(e){}await CLOUD.auth.signOut();delete SAVE._uid;saveLocal();renderCloud()}
+function renderCloud(){const b=$('bCloud'),s=$('cloudState');if(!b)return;const u=CLOUD.user;
+ b.innerHTML=u?'<span class="gdot"></span>'+t('cloudOut'):'<span class="glogo">G</span>'+t('cloudIn');b.classList.toggle('on',!!u);
+ s.textContent=CLOUD.busy?t('cloudBusy'):CLOUD.err?CLOUD.err:u?t('cloudOk').replace('{n}',(u.displayName||u.email||'').split(' ')[0]):cloudReady()?t('cloudHint'):t('cloudLocal');
+ s.classList.toggle('err',!!CLOUD.err)}
+$('bCloud').onclick=()=>{ac();CLOUD.user?cloudSignOut():cloudSignIn()};
+renderCloud();cloudInit();
 
 </script>
 </body></html>
