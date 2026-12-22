@@ -1,4 +1,4 @@
-EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.06.00)
+EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.20.00)
 
 1. TESTER SUR TON ORDI
    Double-clique sur index.html, ou ouvre le dossier dans VS Code avec l'extension
@@ -7,6 +7,8 @@ EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.06.00)
 2. CONTENU DU DOSSIER
    index.html               le jeu complet (code et textes)
    assets/                  images : tuiles, décors, effets, monstres (m_*.png)
+   assets/ui/               interface Tiny Swords (bois, papier, rubans, boutons, curseurs)
+   assets/howto/            captures de l'écran « Comment jouer »
    icons/                   icônes de l'appli installable
    manifest.webmanifest     réglages de l'appli installable
    sw.js                    permet d'installer le jeu comme une appli
@@ -15,6 +17,47 @@ EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.06.00)
 3. MODES DE JEU
    Tutoriel (niveau 20), Partie rapide (niveau 30), Partie longue (niveau 50),
    Élevage de slimes, Nécromancie. Difficulté : facile, moyen, difficile.
+   Partie rapide : une seule île (niveau 30). Partie longue : île après île jusqu'à la mort ;
+   Néantis vaincu, l'épave de la plage est réparée ; chaque île monte le niveau max de 10 et
+   a son propre mélange de biomes, parfois des royaumes et des villages. « Sauvegarder et quitter »
+   dans la pause, « Continuer » sur l'écran titre (sauvegarde auto toutes les minutes).
+   Tous les modes sont ouverts dès le départ. Le bouton « Comment jouer » explique chaque mode
+   avec des captures. Le bouton « Réglages » : langue, son, volume, difficulté, zoom,
+   tremblement de l'écran, chiffres de dégâts, mini-carte, météo, plein écran, effacer la progression.
+   L'île fait 200 × 200 cases. Chaque grand biome a son royaume d'une couleur (château, bâtiments,
+   soldats). Des batailles éclatent entre deux royaumes, ou entre un royaume et des monstres.
+   Transformé en soldat d'une couleur, le royaume de cette couleur te laisse tranquille tant que
+   tu ne l'attaques pas. Les monstres de 5 niveaux de moins que toi s'enfuient.
+   Terrain selon le guide Tiny Swords : la mer est la couleur de fond, l'écume animée borde
+   les côtes et les blocs surélevés projettent une ombre.
+   Plateaux de 1 ou 2 étages (dessus en herbe du biome, falaises, liseré sombre, ombre),
+   reliés au sol par des escaliers ; rien d'autre que de l'herbe dessus, aucun arbre.
+   Deux rivières, des routes en chemin de terre entre le départ et les capitales, des ponts
+   en bois sur les rivières, et trois biomes de plus : la Cerisaie (cerisiers roses), le Désert
+   (cactus, dunes) et la Bambouseraie (bambous). Nénuphars sur les rivières et le marais.
+   Direction artistique Pixel Frog : toutes les images (sols, décors, monstres) sont ramenées aux
+   352 couleurs du pack Tiny Swords (pf_remap.py dans les sources), sauf le rose vif des cerisiers, contours bleu nuit #161C2E,
+   ombres #0F121A à 31 %. Effets d'attaque et de magie : pack Effect and Bullet 16x16.
+   Météo (comme Métamorph) : beau temps, pluie, orage, canicule, neige, tempête de sable,
+   brouillard, brume, vent fort, pluie de pétales, pluie de cendres, spores. Elle dépend du biome,
+   change toutes les 1 à 2 minutes et renforce ou affaiblit des éléments (pluie : Eau +30 %,
+   Feu −30 % ; canicule : Feu +30 %, Eau et Glace −30 %…). Les pétales soignent doucement.
+   Arbres en 3 tailles (petit, moyen, grand) ; sapins FreeEnvironment aussi en 3 tailles,
+   en version automne et claire. Le lagon du récif s'ouvre sur la mer par une passe,
+   avec des rochers au bout des deux pointes de plage.
+   Partie rapide = l'île de base, toujours la même (BASE_SEED). Partie longue : chaque biome a sa chance
+   d'apparition (BIOME_ODDS). Nouveau biome : le Cimetière (tombes, mausolées, lanternes la nuit).
+   Feux de camp dans les zones sauvages. Épave échouée près du départ : elle est réparée quand
+   Néantis est vaincu (partie longue) et sert à rejoindre l'île suivante.
+   Esquive : touche Maj (gâchette sur manette, bouton » sur mobile), recharge 1,5 s (DODGE).
+   Tous les décors : même contour bleu nuit, même palette, vus de face et un peu du dessus (comme les maisons Tiny Swords),
+   lumière unique en haut à gauche, ombres portées vers la droite.
+   Shaders (WebGL) : reflets et vagues, ombres des nuages, rayons de soleil, lumière du soir, halo des feux.
+   Réglages > Shaders : Automatique (s'allège si le jeu ralentit), Complets, Légers, Désactivés.
+   Le dossier assets doit garder images.js : il sert aux shaders quand on ouvre le jeu en double-cliquant.
+   Mécaniques : esquive élémentaire, esquive parfaite (temps ralenti, morsure suivante doublée),
+   combo à la 3e morsure, repos au feu de camp, alphas (étoile dorée), nuit des morts au cimetière.
+   Bouton « Crédits » sur l'écran titre.
 
 4. OÙ MODIFIER QUOI (dans index.html, Ctrl+F pour chercher)
    const VERSION=    numéro de version affiché
@@ -23,6 +66,9 @@ EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.06.00)
    const FOODS=      nourriture de l'Élevage
    const PET_COLORS= couleurs du slime compagnon
    const SEASONS=    décor du pâturage selon la saison
+   const KINGDOMS=   royaumes (biome, couleur, nom)
+   const HOWTO=      textes de « Comment jouer »
+   const N=          taille de l'île (en cases)
    FB_CONFIG         projet Firebase (connexion Google)
 
 5. METTRE EN LIGNE
@@ -31,3 +77,24 @@ EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.06.00)
    La sauvegarde est dans le navigateur. Sur le site en ligne, le bouton « Se connecter avec Google »
    de l'écran titre envoie aussi la partie en ligne (Firebase everything-is-pokecrab, document saves/<uid>,
    champ pcnew) pour la retrouver sur tous les appareils. Pas de multijoueur dans cette version.
+
+ANIMAUX ET RIVIÈRES (01.16.00)
+   Animaux originaux dessinés par le code (build_animals.py) : lapin et renard (prairie), cerf,
+   loup gris, ours brun et hibou (forêt), aigle, loup blanc, ours polaire, lièvre et renard
+   polaires (montagne), baleine (récif). Ils marchent ou volent, attaquent, et on peut se
+   transformer en eux. Les loups chassent en meute ; lapins et lièvres fuient et ne frappent
+   que si on les blesse de près.
+   Rivières : méandres, largeur variable, îlots, ruisseaux, bancs de sable, roseaux, courant animé.
+
+ÎLE RETRAVAILLÉE (01.20.00)
+   Forêts et bambouseraies denses avec des clairières, plage plus étroite avec des criques,
+   neige et désert jamais côte à côte, bandes de transition entre biomes froids et chauds.
+   Pierres au ton du biome : mousse, neige, sable, roche sombre.
+   Volcan : cône de 3 étages, cratère de lave animée (bulles, fumée, braises), coulées.
+   Montagne : jusqu'à 3 étages avec un sommet. On monte par les marches de pierre.
+   Mer et récif : eau claire au bord, foncée au large, bancs de poissons.
+   Ruines : temple, arène de marbre et colonnes autour de Néantis.
+   Désert : dunes, plateaux de grès, oasis, ossements. Marais : mares sombres, pontons, lucioles la nuit.
+   Cerisaie un peu plus grande, étang et tapis de pétales.
+   Chemins : terre battue, pavés de couleur dans les royaumes, pierres rondes dans les villages,
+   dalles de sable, neige tassée, basalte, vieilles dalles, pontons dans le marais.
