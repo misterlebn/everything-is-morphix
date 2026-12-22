@@ -1,4 +1,4 @@
-EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.20.00)
+EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.26.00)
 
 1. TESTER SUR TON ORDI
    Double-clique sur index.html, ou ouvre le dossier dans VS Code avec l'extension
@@ -17,8 +17,9 @@ EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.20.00)
 3. MODES DE JEU
    Tutoriel (niveau 20), Partie rapide (niveau 30), Partie longue (niveau 50),
    Élevage de slimes, Nécromancie. Difficulté : facile, moyen, difficile.
-   Partie rapide : une seule île (niveau 30). Partie longue : île après île jusqu'à la mort ;
-   Néantis vaincu, l'épave de la plage est réparée ; chaque île monte le niveau max de 10 et
+   Partie rapide : une seule île (niveau 30), gagnée en battant Néantis. Partie longue : première île
+   jusqu'au niveau 50, puis île après île jusqu'à la mort. Néantis vaincu, un portail s'ouvre au temple,
+   au centre de la carte, et téléporte sur l'île suivante ; chaque île monte le niveau max de 10 et
    a son propre mélange de biomes, parfois des royaumes et des villages. « Sauvegarder et quitter »
    dans la pause, « Continuer » sur l'écran titre (sauvegarde auto toutes les minutes).
    Tous les modes sont ouverts dès le départ. Le bouton « Comment jouer » explique chaque mode
@@ -47,8 +48,7 @@ EVERYTHING IS POKECRAB - GUIDE RAPIDE (NEW 01.20.00)
    avec des rochers au bout des deux pointes de plage.
    Partie rapide = l'île de base, toujours la même (BASE_SEED). Partie longue : chaque biome a sa chance
    d'apparition (BIOME_ODDS). Nouveau biome : le Cimetière (tombes, mausolées, lanternes la nuit).
-   Feux de camp dans les zones sauvages. Épave échouée près du départ : elle est réparée quand
-   Néantis est vaincu (partie longue) et sert à rejoindre l'île suivante.
+   Feux de camp dans les zones sauvages. Épave échouée près du départ (décor).
    Esquive : touche Maj (gâchette sur manette, bouton » sur mobile), recharge 1,5 s (DODGE).
    Tous les décors : même contour bleu nuit, même palette, vus de face et un peu du dessus (comme les maisons Tiny Swords),
    lumière unique en haut à gauche, ombres portées vers la droite.
@@ -86,7 +86,7 @@ ANIMAUX ET RIVIÈRES (01.16.00)
    que si on les blesse de près.
    Rivières : méandres, largeur variable, îlots, ruisseaux, bancs de sable, roseaux, courant animé.
 
-ÎLE RETRAVAILLÉE (01.20.00)
+ÎLE RETRAVAILLÉE (01.26.00)
    Forêts et bambouseraies denses avec des clairières, plage plus étroite avec des criques,
    neige et désert jamais côte à côte, bandes de transition entre biomes froids et chauds.
    Pierres au ton du biome : mousse, neige, sable, roche sombre.
@@ -98,3 +98,40 @@ ANIMAUX ET RIVIÈRES (01.16.00)
    Cerisaie un peu plus grande, étang et tapis de pétales.
    Chemins : terre battue, pavés de couleur dans les royaumes, pierres rondes dans les villages,
    dalles de sable, neige tassée, basalte, vieilles dalles, pontons dans le marais.
+
+FERME DES SLIMES ET NÉCROMANCIE (01.22.00)
+   Ferme : petite île avec clôture, étang (gelé l'hiver), maison, mangeoire, panneau,
+   ponton, lanternes, moutons. Quatre saisons. Jour et nuit selon l'heure réelle du joueur.
+   Nécromancie : lumière violette et brume, étendard au crâne, cercle de runes, âmes au-dessus
+   des corps à relever, colonnes d'âmes au moment du ARISE.
+
+ÉVOLUTIONS, MUSIQUES ET SONS (01.26.00)
+   30 évolutions de slimes, une par rang : gouttelette, eau, fleur, éclair, braise, givre, champignon, roc,
+   lapin, ombre, corail, miel, cristal, chevalier, lave, nuage, sorcier, galaxie, dragon, pirate, kraken,
+   samouraï, robot, abysses, phénix, monde, lune, soleil, dragon céleste, roi. Collection en bas du panneau.
+   La boutique vend un slime 4 rangs sous le meilleur ; les slimes plus faibles grandissent tout seuls
+   jusqu'à ce rang, donc aucun ne reste sans jumeau.
+   Le compagnon a 15 apparences (niveaux 1, 2, 4, 6, 8, 11, 14, 17, 21, 26, 30, 35, 40, 45, 50).
+   3 nourritures : pomme (10 % du niveau), gâteau (35 %), potion (100 %) ; le prix monte avec le niveau.
+   Rythme : environ 6 semaines pour tout débloquer avec 2 visites de 15 min par jour.
+   Un slime donne 12 morceaux de gelée au clic, puis se repose (1 clic de plus toutes les 10 s).
+   Les slimes pondent hors ligne jusqu'à 10 h.
+   13 musiques originales et plus de 70 sons fabriqués par le navigateur (aucun fichier) : combat, un son par
+   élément, pas selon le sol, ferme, boutons, vent, mer, pluie, feu, oiseaux, grillons, grenouilles.
+   Réglages : Effets, Musique, Ambiance.
+
+ENVIE DE REJOUER (01.26.00)
+   Éclats : gagnés à la fin de chaque partie, avec les défis et les trophées. La 1re aventure et la
+   1re nécromancie du jour rapportent 1,5 fois plus. Ils achètent 8 talents permanents.
+   Contrats : un petit objectif toujours en cours pendant la partie (soin, expérience et éclats).
+   Défis du jour : un par mode. Île du jour : la même île pour tous, avec une variante et un score à copier.
+   Variantes de la partie rapide : Frénésie, Tout ou rien, Géants, Nuit sans fin, Terre des alphas,
+   Mutations folles. 26 trophées. Bouton Relancer sur les cartes de mutation.
+   Liens entre modes : une partie de plus de 2 min offre une pomme au slime du pâturage (2 par jour) ;
+   chaque forme du compagnon donne +1 % de vie à Morphix.
+
+MENU ET VITESSE (01.26.00)
+   Écran titre : l'île du jeu vit derrière le menu (une dizaine de lieux, jour, soir et nuit), logo en pixels, cartes illustrées animées.
+   Chargement : images en WebP sans perte, sol dessiné par morceaux, île gardée en mémoire pour Rejouer.
+   Les anciens fichiers .png de assets/ (hors dossier ui) ne sont plus utilisés.
+   Si le jeu ralentit : shaders plus légers, puis sans shaders, puis moins de points calculés.
