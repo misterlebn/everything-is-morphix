@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;outline:none}
 .mode.ranch{background:linear-gradient(#3aa06a,#1a5a3a);box-shadow:0 5px 0 #0e3020}.mode.ranch:hover,.mode.ranch:focus{background:linear-gradient(#4ac07a,#22704a)}.mode.necro{background:linear-gradient(#6a2a8a,#2a1040);box-shadow:0 5px 0 #160828}.mode.necro:hover,.mode.necro:focus{background:linear-gradient(#8a3ab0,#3a1660)}.mode.locked{filter:grayscale(.8) brightness(.7)}.mode.locked b:after{content:' 🔒'}
 
 .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;justify-content:center}
-.btn{padding:10px 18px;border-radius:12px;background:#2a2050;box-shadow:0 4px 0 #160f30;font-weight:700}.btn:hover,.btn:focus,.chip:focus,.card:focus,
+.btn{padding:10px 18px;border-radius:12px;background:#2a2050;box-shadow:0 4px 0 #160f30;font-weight:700}
 .link{background:none;text-decoration:underline;opacity:.7;margin-top:8px}
 #ver{position:fixed;right:10px;bottom:8px;opacity:.6;font-size:12px}#herit{color:#9fe;min-height:1em;margin-top:4px}
 .credits{position:fixed;left:10px;bottom:8px;font-size:10px;opacity:.45;max-width:60vw}
@@ -165,6 +165,15 @@ button:disabled,.mode.locked,.rcol.lock{cursor:url(assets/ui/cursor3.png) 16 18,
 #ranchUI{scrollbar-width:none}#ranchUI::-webkit-scrollbar{display:none}
 /* réglages et « Comment jouer » */
 .optsheet{min-width:min(520px,94vw);max-height:96vh;overflow-y:auto}.ogrid{display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:center;margin:8px 0 6px;font-weight:800;color:#fff3dc;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.keysheet{width:min(720px,95vw);max-height:96vh;display:flex;flex-direction:column}#keyMsg{text-align:center;font-weight:800;color:#ffe9a8;text-shadow:0 2px 0 rgba(0,0,0,.5);min-height:22px}#keyBody{display:grid;grid-template-columns:1fr auto auto;gap:6px 10px;align-items:center;overflow-y:auto;font-weight:800;color:#fff3dc;text-shadow:0 2px 0 rgba(0,0,0,.5);padding:0 6px}#keyBody h3{grid-column:1/-1;margin:10px 0 2px;color:#ffd84a;font-size:17px}.kbtn{min-width:122px;font-size:14px;padding-left:4px;padding-right:4px}@media(max-width:560px){.kbtn{min-width:84px;font-size:12px}}
+button.bcard{color:inherit;font:inherit;font-size:12px}button.bcard:hover,button.bcard:focus-visible{filter:drop-shadow(0 6px 0 rgba(8,6,20,.45)) brightness(1.15);transform:translateY(-2px)}
+.tychip{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 5px;border-radius:9px;background:#161c2e;color:var(--ty);font-weight:800;font-size:12px;opacity:1!important;vertical-align:middle;text-shadow:none}.tychip canvas{width:14px!important;height:14px!important;image-rendering:pixelated;filter:none}
+#bestCard{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(8,10,24,.6);padding:12px}#bestCard .sheet{width:min(560px,96vw);max-height:94vh;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:left}
+.bdtop{display:flex;gap:18px;align-items:center;width:100%}.bdpic{max-width:170px;max-height:130px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}.bdtop h3{margin:0 0 6px;font-size:26px}.bdtop p{margin:8px 0 0;line-height:1.9}
+.bdst{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center;width:100%}.bdst i{height:12px;background:#161c2e;border-radius:6px;overflow:hidden}.bdst u{display:block;height:100%;border-radius:6px}.bdst span{font-weight:800;min-width:34px;text-align:right}
+#bestCard dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;width:100%}#bestCard dt{font-weight:800;opacity:.85}#bestCard dd{margin:0}
+.card .st{color:#b87800}.card .tychip,.card .tychip *{text-shadow:none}.card .ck{font-size:12px;font-weight:800;color:#2a5a8a}.card .cx{width:100%;margin-top:auto;padding-top:6px;border-top:2px dotted #c8a878;font-size:12.5px;color:#4a3018}.card .cx:empty{display:none}.card .cx div{display:flex;justify-content:space-between;gap:8px}.card .cx i{font-style:normal;color:#1f7a34}.card .cx .sy{display:block;color:#8a2a9a;font-weight:800;text-align:center}
+.tychart{width:300px;max-width:100%;height:auto;image-rendering:auto;align-self:center}
 .ogrid .btn{min-width:150px}.ovol{display:flex;align-items:center;gap:10px}.ovol input{width:120px;accent-color:#f2c84a}.ovol b{min-width:48px;text-align:right}
 .howsheet{width:min(940px,96vw);max-height:92vh}
 #howTabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0 8px}#howTabs .on{border-image-source:url(assets/ui/bigredbutton_regular.png)}
@@ -220,6 +229,8 @@ button:disabled,.mode.locked,.rcol.lock{cursor:url(assets/ui/cursor3.png) 16 18,
   <span data-t="volume"></span><span class="ovol"><input type="range" id="oVol" min="0" max="100" step="5"><b id="oVolV"></b></span>
   <span data-t="musicV"></span><span class="ovol"><input type="range" id="oMus" min="0" max="100" step="5"><b id="oMusV"></b></span>
   <span data-t="ambV"></span><span class="ovol"><input type="range" id="oAmb" min="0" max="100" step="5"><b id="oAmbV"></b></span>
+  <span data-t="optAuto"></span><button class="btn" id="oAuto"></button>
+  <span data-t="optKeys"></span><button class="btn" id="oKeys"></button>
   <span data-t="zoom"></span><button class="btn" id="oZoom"></button>
   <span data-t="optShake"></span><button class="btn" id="oShake"></button>
   <span data-t="optDmg"></span><button class="btn" id="oDmg"></button>
@@ -230,6 +241,7 @@ button:disabled,.mode.locked,.rcol.lock{cursor:url(assets/ui/cursor3.png) 16 18,
   <span data-t="optReset"></span><button class="btn back2" id="oReset"></button>
  </div>
  <div class="row"><button class="btn back" data-t="close"></button></div></div></div>
+<div id="keys" class="ov" hidden><div class="sheet keysheet"><h2 data-t="optKeys"></h2><div id="keyMsg"></div><div id="keyBody"></div><div class="row"><button class="btn" id="keyReset" data-t="keyDef"></button><button class="btn" id="keyBack" data-t="close"></button></div></div></div>
 <div id="credits" class="ov" hidden><div class="sheet credsheet"><h2 data-t="credits"></h2><div id="credBody"></div><div class="row"><button class="btn back" data-t="close"></button></div></div></div>
 <div id="contract" hidden></div>
 <div id="hub" class="ov" hidden><div class="sheet hubsheet"><h2 id="hubT"></h2><div id="hubEc"></div><div id="hubTabs"><button class="btn" data-k="day"></button><button class="btn" data-k="tal"></button><button class="btn" data-k="tro"></button></div><div id="hubBody"></div><div class="row"><button class="btn" id="hubX"></button></div></div></div>
@@ -248,7 +260,7 @@ const GUARD_DEF=[{"id":"g_prairie","base":"archer","biome":"prairie","fr":"Capit
 
 'use strict';
 /* ===== Outils ===== */
-const VERSION='V01.00.01';
+const VERSION='V01.03.00';
 const TAU=Math.PI*2;
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let RNG=mulberry(Date.now()&0xffffff);
@@ -269,6 +281,44 @@ function hexRGB(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt
 function mix(c,d,t){return[c[0]+(d[0]-c[0])*t|0,c[1]+(d[1]-c[1])*t|0,c[2]+(d[2]-c[2])*t|0]}
 function ramp(hex){const c=typeof hex==='string'?hexRGB(hex):hex;const k=[20,14,30];return[mix(c,k,.55),mix(c,k,.28),c,mix(c,[255,250,235],.35)]}
 function rgbStr(c,a=1){return a<1?`rgba(${c[0]},${c[1]},${c[2]},${a})`:`rgb(${c[0]},${c[1]},${c[2]})`}
+
+/* ===== Touches : chaque action a deux touches au choix (clavier ou souris), modifiables dans Réglages ===== */
+const KEYDEF=[
+ ['up','c',['KeyW','ArrowUp'],'Aller en haut','Move up'],['down','c',['KeyS','ArrowDown'],'Aller en bas','Move down'],['left','c',['KeyA','ArrowLeft'],'Aller à gauche','Move left'],['right','c',['KeyD','ArrowRight'],'Aller à droite','Move right'],
+ ['pause','c',['KeyP'],'Pause (Échap marche toujours)','Pause (Esc always works)'],['map','c',['Semicolon','KeyM'],'Grande carte','Big map'],
+ ['bite','a',['Space','Mouse0'],'Mordre','Bite'],['a0','a',['Digit1','Mouse2'],'Mutation 1','Mutation 1'],['a1','a',['Digit2','KeyL'],'Mutation 2','Mutation 2'],['a2','a',['Digit3','KeyI'],'Mutation 3','Mutation 3'],['form','a',['KeyR'],'Se transformer','Transform'],['dodge','a',['ShiftLeft','ShiftRight'],'Esquiver','Dodge'],['auto','a',['KeyT'],'Sorts automatiques oui / non','Automatic abilities on / off'],
+ ['order','n',['Mouse0'],'Envoyer l\'armée (2 fois : attaquer ou fuir)','Send the army (twice: attack or flee)'],['arise','n',['Mouse2','Space','KeyE'],'ARISE : relever les vaincus','ARISE: raise the defeated'],['rally','n',['KeyR','Mouse1'],'Ralliement à la souris','Rally to the mouse']];
+const KEYACT={};for(const d of KEYDEF)KEYACT[d[0]]=d;
+const MOVE=new Set(['up','down','left','right']);
+function keysOf(a){const k=(SAVE.keys||{})[a];return Array.isArray(k)?k:KEYACT[a][2]}
+/* action liée à une touche, selon le mode en cours */
+function keyAction(code,necro){for(const d of KEYDEF)if((d[1]==='c'||d[1]===(necro?'n':'a'))&&keysOf(d[0]).includes(code))return d[0];
+ const m=/^Numpad([1-3])$/.exec(code);return m&&!necro?'a'+(m[1]-1):null}
+/* nom affiché : la lettre écrite sur le clavier du joueur (AZERTY, QWERTY...) */
+const KLBL={};let KFR=true;
+if(navigator.keyboard&&navigator.keyboard.getLayoutMap)navigator.keyboard.getLayoutMap().then(m=>{for(const [c,k] of m)if(k.length===1&&/^Key|Semicolon|Comma|Quote|Bracket/.test(c))KLBL[c]=k.toUpperCase()}).catch(()=>{});
+const KFRMAP={KeyW:'Z',KeyA:'Q',KeyQ:'A',KeyZ:'W',KeyM:',',Semicolon:'M',Comma:';'};
+function learnKey(e){if(e.key&&e.key.length===1&&/^Key|Semicolon|Comma|Quote|Bracket|Slash|Period|Minus|Equal/.test(e.code)&&!e.altKey&&!e.ctrlKey)KLBL[e.code]=e.key.toUpperCase()}
+function keyName(c,short){const en=SAVE.lang==='en';if(!c)return '—';if(KLBL[c])return KLBL[c];if(!en&&KFRMAP[c])return KFRMAP[c];let m;if(m=/^Key(.)$/.exec(c))return m[1];if(m=/^Digit(.)$/.exec(c))return m[1];if(m=/^Numpad(.*)$/.exec(c))return (en?'Num ':'Pavé ')+m[1];
+ const T={Space:['Espace','Space','␣'],ShiftLeft:['Maj gauche','Left Shift','⇧'],ShiftRight:['Maj droite','Right Shift','⇧'],ControlLeft:['Ctrl gauche','Left Ctrl','^'],ControlRight:['Ctrl droite','Right Ctrl','^'],AltLeft:['Alt','Alt','⌥'],Tab:['Tab','Tab','⇥'],Enter:['Entrée','Enter','↵'],Backspace:['Retour','Backspace','⌫'],ArrowUp:['Flèche haut','Up arrow','↑'],ArrowDown:['Flèche bas','Down arrow','↓'],ArrowLeft:['Flèche gauche','Left arrow','←'],ArrowRight:['Flèche droite','Right arrow','→'],CapsLock:['Verr. maj','Caps Lock','⇪'],Mouse0:['Clic gauche','Left click','🖱'],Mouse1:['Clic molette','Middle click','🖱'],Mouse2:['Clic droit','Right click','🖱'],Mouse3:['Souris 4','Mouse 4','🖱'],Mouse4:['Souris 5','Mouse 5','🖱']}[c];
+ return T?(short?T[2]:T[en?1:0]):c.replace(/^(Bracket|Intl)/,'')}
+/* {bite} dans un texte devient « Espace ou Clic gauche » */
+function keyTxt(s){return String(s).replace(/\{(\w+)\}/g,(m,a)=>a==='move'?['up','left','down','right'].map(k=>keyName(keysOf(k)[0])).join(' '):KEYACT[a]?keysOf(a).slice(0,2).filter(Boolean).map(c=>keyName(c)).join(SAVE.lang==='en'?' or ':' ou '):m)}
+/* ---- écran des touches ---- */
+let KWAIT=null;
+function openKeys(){KWAIT=null;const en=SAVE.lang==='en',B=$('keyBody');B.innerHTML='';
+ for(const [g,fr,e2] of [['c','Partout','Everywhere'],['a','Aventure','Adventure'],['n','Nécromancie','Necromancy']]){const h=document.createElement('h3');h.textContent=en?e2:fr;B.appendChild(h);
+  for(const d of KEYDEF){if(d[1]!==g)continue;const s=document.createElement('span');s.textContent=en?d[4]:d[3];B.appendChild(s);for(let i=0;i<2;i++){const b=document.createElement('button');b.className='btn kbtn';b.dataset.a=d[0];b.dataset.i=i;b.textContent=keyName(keysOf(d[0])[i]);
+    b.onclick=()=>{if(KWAIT)openKeys();const q=B.querySelector(`[data-a=${d[0]}][data-i="${i}"]`);q.textContent=en?'Press a key…':'Appuyez…';q.classList.add('primary');$('keyMsg').textContent=en?'Press a key or a mouse button. Esc: cancel. Delete: clear.':'Appuyez sur une touche ou un bouton de souris. Échap : annuler. Suppr : vider.';setTimeout(()=>{KWAIT={a:d[0],i}},30)};B.appendChild(b)}}}
+ $('keyMsg').textContent=en?'Click a key to change it.':'Cliquez sur une touche pour la changer.';show('keys')}
+function keyAssign(code){const {a,i}=KWAIT;KWAIT=null;const y=B=>B.scrollTop,B=$('keyBody'),top=y(B);let msg='';
+ if(code!=='Escape'){const K=Object.assign({},SAVE.keys),L=keysOf(a).slice(0,2),old=L[i];
+  if(code==='Delete'){if(L.filter(Boolean).length>1)L[i]=null;else msg=L_()==='en'?'Keep at least one key.':'Gardez au moins une touche.'}
+  else{const j=L.indexOf(code);if(j>=0)L[j]=old;L[i]=code;/* déjà prise par une autre action du même mode : on échange */
+   const g=KEYACT[a][1];for(const d of KEYDEF){if(d[0]===a||g!=='c'&&d[1]!=='c'&&d[1]!==g)continue;const M=keysOf(d[0]).slice(0,2),q=M.indexOf(code);if(q>=0){M[q]=old&&!M.includes(old)?old:null;if(!M.filter(Boolean).length){M[0]=old||null}K[d[0]]=M;msg=(L_()==='en'?'Swapped with: ':'Échangée avec : ')+d[L_()==='en'?4:3]}}}
+  K[a]=L;SAVE.keys=K;save();sfx('card')}
+ openKeys();B.scrollTop=top;if(msg)$('keyMsg').textContent=msg}
+function keysReset(){delete SAVE.keys;save();openKeys();sfx('click')}
 
 /* ===== Sprites de monstres (planches recolorées par élément) ===== */
 const ELEM={fire:{fr:'Feu',en:'Fire',fx:'fire',col:'#ff6a3a'},water:{fr:'Eau',en:'Water',fx:'water',col:'#4a9aff'},plant:{fr:'Plante',en:'Plant',fx:'green',col:'#5ad04a'},ice:{fr:'Glace',en:'Ice',fx:'water',col:'#9fe8ff'},
@@ -315,7 +365,7 @@ const PARTS={
  piquants:{slot:'A',anchor:'back',el:'fire',col:'#8a6a4a',cd:5,fr:'Pluie de piquants',en:'Spike burst',dfr:'Tire des piquants dans toutes les directions.',den:'Fires quills in all directions.'},
  cristaux:{slot:'A',anchor:'back',el:'water',col:'#9fe6ff',cd:3.5,fr:'Éclats de glace',en:'Ice shards',dfr:'Trois éclats de glace qui ralentissent.',den:'Three ice shards that slow.'},
  trompe:{slot:'A',anchor:'front',el:'water',col:'#8a7a6a',cd:5,fr:'Onde de choc',en:'Shockwave',dfr:'Jet d\'eau qui repousse en ligne.',den:'Water jet that pushes back.'},
- poings_roche:{slot:'A',anchor:'front',el:'fire',col:'#4a4040',cd:6,fr:'Séisme',en:'Earthquake',dfr:'Frappe le sol : séisme autour de vous.',den:'Ground slam: quake around you.'},
+ poings_roche:{slot:'A',anchor:'front',el:'fire',col:'#4a4040',cd:6,fr:'Éruption',en:'Eruption',dfr:'Frappe le sol : éruption autour de vous.',den:'Ground slam: eruption around you.'},
  soie:{slot:'A',anchor:'tail',el:'purple',col:'#e8e0f0',cd:5,fr:'Filet',en:'Net',dfr:'Tire une toile qui immobilise.',den:'Shoots a web that immobilizes.'},
  champi:{slot:'A',anchor:'head',el:'green',col:'#c8423a',cd:7,fr:'Spores',en:'Spores',dfr:'Nuage de spores toxiques.',den:'Toxic spore cloud.'},
  queue_scorpion:{slot:'A',anchor:'tail',el:'purple',col:'#5a2a2a',cd:4,fr:'Coup venimeux',en:'Venom strike',dfr:'Fente avec un dard très venimeux.',den:'Lunge with a deadly stinger.'},
@@ -349,7 +399,7 @@ const PARTS={
 };
 const SYNERGIES=[
  {id:'crabe',parts:['pince','carapace','pattes_crabe'],fr:'Crabe parfait',en:'Perfect crab',dfr:'+40 % dégâts, -15 % dégâts reçus.',den:'+40% damage, -15% damage taken.'},
- {id:'dragon',parts:['flamme','ailes_dragon','crete_lave'],n:2,fr:'Dragon',en:'Dragon',dfr:'Le feu fait 50 % de dégâts en plus.',den:'Fire deals 50% more damage.'},
+ {id:'dragon',parts:['flamme','ailes_dragon','crete_lave'],n:2,fr:'Dragon',en:'Dragon',dfr:'Les coups Pyro font 50 % de dégâts en plus.',den:'Pyro hits deal 50% more damage.'},
  {id:'kraken',parts:['tentacules','encre','nageoires'],n:2,fr:'Kraken',en:'Kraken',dfr:'Tentacules plus longs, l\'encre blesse.',den:'Longer tentacles, ink hurts.'},
  {id:'tempete',parts:['antenne','queue_eclair'],fr:'Tempête',en:'Storm',dfr:'Éclairs : +2 rebonds, étourdissement plus long.',den:'Lightning: +2 chains, longer stun.'},
  {id:'predateur',parts:['dents','defenses','crane','venin'],n:2,fr:'Prédateur',en:'Predator',dfr:'Morsure +50 %.',den:'Bite +50%.'},
@@ -384,17 +434,17 @@ const BOSS={id:'neantis',fr:'Néantis',en:'Neantis',base:'demon',el:'shadow',par
 /* météo (comme dans Métamorph) : chaque biome a ses temps possibles ; certains changent la force des éléments */
 const WXDEF={
  clear:{fr:'Beau temps',en:'Clear',ic:'☀'},
- rain:{fr:'Pluie',en:'Rain',ic:'🌧',fx:{water:1.3,fire:.7}},
- storm:{fr:'Orage',en:'Thunderstorm',ic:'⛈',fx:{thunder:1.4,water:1.2,fire:.7}},
- heat:{fr:'Canicule',en:'Heatwave',ic:'🔥',fx:{fire:1.3,water:.7,ice:.7}},
- snow:{fr:'Neige',en:'Snow',ic:'❄',fx:{ice:1.3,fire:.8}},
- sand:{fr:'Tempête de sable',en:'Sandstorm',ic:'🌪',fx:{rock:1.3,plant:.8}},
- fog:{fr:'Brouillard',en:'Fog',ic:'🌫',fx:{shadow:1.3,psy:1.15}},
- mist:{fr:'Brume',en:'Mist',ic:'🌫',fx:{water:1.15}},
- wind:{fr:'Vent fort',en:'Strong wind',ic:'🍃',fx:{plant:1.2,thunder:1.1}},
- petals:{fr:'Pluie de pétales',en:'Petal shower',ic:'🌸',fx:{psy:1.2,plant:1.2},regen:true},
- ash:{fr:'Pluie de cendres',en:'Ash fall',ic:'🌋',fx:{fire:1.2,rock:1.2,plant:.8}},
- spores:{fr:'Spores',en:'Spores',ic:'🍄',fx:{poison:1.3,plant:1.1}}};
+ rain:{fr:'Pluie',en:'Rain',ic:'🌧',fx:{acqua:1.3,pyro:.7}},
+ storm:{fr:'Orage',en:'Thunderstorm',ic:'⛈',fx:{lumiere:1.3,acqua:1.15,pyro:.8}},
+ heat:{fr:'Canicule',en:'Heatwave',ic:'🔥',fx:{pyro:1.3,acqua:.7}},
+ snow:{fr:'Neige',en:'Snow',ic:'❄',fx:{acqua:1.2,pyro:.8}},
+ sand:{fr:'Tempête de sable',en:'Sandstorm',ic:'🌪',fx:{terra:1.3}},
+ fog:{fr:'Brouillard',en:'Fog',ic:'🌫',fx:{ombre:1.3,lumiere:.8}},
+ mist:{fr:'Brume',en:'Mist',ic:'🌫',fx:{acqua:1.15}},
+ wind:{fr:'Vent fort',en:'Strong wind',ic:'🍃',fx:{terra:1.2}},
+ petals:{fr:'Pluie de pétales',en:'Petal shower',ic:'🌸',fx:{lumiere:1.2,terra:1.1},regen:true},
+ ash:{fr:'Pluie de cendres',en:'Ash fall',ic:'🌋',fx:{pyro:1.2,terra:.8}},
+ spores:{fr:'Spores',en:'Spores',ic:'🍄',fx:{terra:1.3}}};
 const WXPOOL={beach:['clear','clear','wind','rain','heat'],reef:['clear','clear','rain','mist','wind'],prairie:['clear','clear','wind','rain','storm','heat'],sakura:['petals','petals','clear','wind','rain'],
  forest:['clear','rain','fog','wind'],bamboo:['clear','mist','rain','wind'],marsh:['rain','fog','spores','storm','mist'],desert:['heat','heat','sand','sand','clear'],snow:['snow','snow','fog','clear'],volcano:['ash','ash','heat','clear'],ruins:['clear','fog','storm'],cemetery:['fog','fog','mist','rain','clear']};
 /* chances d'apparition des biomes sur les îles de la partie longue (l'île de base les a tous) ; rar : 1 courant, 2 peu courant, 3 rare, 4 très rare */
@@ -403,7 +453,7 @@ const BIOME_RAR={prairie:1,forest:1,bamboo:2,desert:2,marsh:2,snow:2,sakura:3,vo
 const RAR_TXT={fr:['','','Biome peu courant','Biome rare','Biome très rare'],en:['','','Uncommon biome','Rare biome','Very rare biome']};
 /* textes */
 const TXT={
- fr:{optShd:'Shaders',shdAuto:'Automatique',shdHigh:'Complets',shdLow:'Légers',shdNo:'Indisponibles',alphaDown:'★ Alpha vaincu : expérience ×3 et soin !',alphaNear:'★ Un alpha rôde près d\'ici',combo:'Combo !',perfect:'Esquive parfaite !',fireRest:'Feu de camp : vous vous reposez',fireBuff:'Bien reposé : dégâts +10 % pendant 90 s',deadCome:'La nuit des morts commence… Tenez 3 vagues !',deadWave:'Vague {n} / 3',deadWin:'Les morts retournent sous terre : mutation gagnée !',deadEnd:'Les morts retournent sous terre.',wxNow:'Météo : {w}',optWx:'Météo',wxRegen:'Les pétales soignent doucement',portOpen:'Néantis est vaincu ! Un portail s\'ouvre au temple, au centre de l\'île.',island:'Île {n}',runSaved:'Partie sauvegardée',saveQuit:'Sauvegarder et quitter',continueRun:'Continuer',credits:'Crédits',disguiseOn:'Déguisé : les soldats du {k} vous prennent pour l\'un des leurs.',disguiseOff:'vous avez été démasqué !',howto:'Comment jouer',volume:'Effets',musicV:'Musique',ambV:'Ambiance',difficulty:'Difficulté',optShake:'Tremblement de l\'écran',optDmg:'Chiffres de dégâts',optMini:'Mini-carte',optFull:'Plein écran',optReset:'Progression',resetSave:'Effacer',resetSure:'Sûr ? Cliquez encore',resetDone:'Progression effacée',battle:'Bataille',battleWon:'remporte la bataille !',monsters:'Monstres',kingdomOf:'Royaume',tuto:'Tutoriel',cloudIn:'Se connecter avec Google',cloudOut:'Se déconnecter',cloudOk:'Connecté : {n} · partie sauvegardée en ligne',cloudBusy:'Synchronisation…',cloudErr:'Connexion impossible pour le moment',cloudHint:'Connectez-vous pour retrouver votre partie sur tous vos appareils',cloudLocal:'Connexion Google disponible sur le site en ligne',cloudLoaded:'Partie en ligne récupérée',ranch:'Élevage',ranchSub:'Nourrir et fusionner des slimes',ranchNameQ:'Comment s\'appelle votre slime ?',ranchFeed:'Nourrir',ranchColor:'Couleur',ranchStock:'Gelées',ranchShop:'Boutique',ranchTip:'Cliquez sur un slime : il pond plus vite et donne un morceau de gelée vendu aussitôt. Glissez-le sur un autre du même rang pour les fusionner. Cliquez sur les gelées pour les ramasser.',necro:'Nécromancie',necroSub:'Guidez une armée et relevez les vaincus',tutoSub:'Apprendre à jouer · niveau 20',quick:'Partie rapide',quickSub:'Une île · niveau 30',long:'Partie longue',longSub:'Niveau 50, puis île après île, jusqu\'à la mort',
+ fr:{optShd:'Shaders',shdAuto:'Automatique',shdHigh:'Complets',shdLow:'Légers',shdNo:'Indisponibles',alphaDown:'★ Alpha vaincu : expérience ×3 et soin !',alphaNear:'★ Un alpha rôde près d\'ici',combo:'Combo !',perfect:'Esquive parfaite !',fireRest:'Feu de camp : vous vous reposez',fireBuff:'Bien reposé : dégâts +10 % pendant 90 s',deadCome:'La nuit des morts commence… Tenez 3 vagues !',deadWave:'Vague {n} / 3',deadWin:'Les morts retournent sous terre : mutation gagnée !',deadEnd:'Les morts retournent sous terre.',wxNow:'Météo : {w}',optWx:'Météo',optAuto:'Sorts automatiques',wxRegen:'Les pétales soignent doucement',portOpen:'Néantis est vaincu ! Un portail s\'ouvre au temple, au centre de l\'île.',island:'Île {n}',runSaved:'Partie sauvegardée',saveQuit:'Sauvegarder et quitter',continueRun:'Continuer',credits:'Crédits',disguiseOn:'Déguisé : les soldats du {k} vous prennent pour l\'un des leurs.',disguiseOff:'vous avez été démasqué !',howto:'Comment jouer',volume:'Effets',musicV:'Musique',ambV:'Ambiance',difficulty:'Difficulté',optShake:'Tremblement de l\'écran',optDmg:'Chiffres de dégâts',optMini:'Mini-carte',optKeys:'Touches',keyDef:'Touches d\'origine',optFull:'Plein écran',optReset:'Progression',resetSave:'Effacer',resetSure:'Sûr ? Cliquez encore',resetDone:'Progression effacée',battle:'Bataille',battleWon:'remporte la bataille !',monsters:'Monstres',kingdomOf:'Royaume',tuto:'Tutoriel',cloudIn:'Se connecter avec Google',cloudOut:'Se déconnecter',cloudOk:'Connecté : {n} · partie sauvegardée en ligne',cloudBusy:'Synchronisation…',cloudErr:'Connexion impossible pour le moment',cloudHint:'Connectez-vous pour retrouver votre partie sur tous vos appareils',cloudLocal:'Connexion Google disponible sur le site en ligne',cloudLoaded:'Partie en ligne récupérée',ranch:'Élevage',ranchSub:'Nourrir et fusionner des slimes',ranchNameQ:'Comment s\'appelle votre slime ?',ranchFeed:'Nourrir',ranchColor:'Couleur',ranchStock:'Gelées',ranchShop:'Boutique',ranchTip:'Cliquez sur un slime : il pond plus vite et donne un morceau de gelée vendu aussitôt. Glissez-le sur un autre du même rang pour les fusionner. Cliquez sur les gelées pour les ramasser.',necro:'Nécromancie',necroSub:'Guidez une armée et relevez les vaincus',tutoSub:'Apprendre à jouer · niveau 20',quick:'Partie rapide',quickSub:'Une île · niveau 30',long:'Partie longue',longSub:'Niveau 50, puis île après île, jusqu\'à la mort',
   easy:'Facile',medium:'Moyen',hard:'Difficile',bestiary:'Bestiaire',options:'Réglages',play:'Jouer',lockTuto:'Terminez le tutoriel pour débloquer ce mode.',skipTuto:'Passer le tutoriel',
   lvl:'Niv.',levelUp:'Niveau supérieur !',chooseMut:'Choisissez une mutation',active:'Active',passive:'Passive',newPart:'Nouvelle',upgrade:'Amélioration',
   replace:'Remplacer quelle mutation ?',cancel:'Annuler',resume:'Reprendre',quitRun:'Abandonner la partie',pause:'Pause',
@@ -412,12 +462,12 @@ const TXT={
   stat_hp:'Vitalité',stat_hp_d:'+15 % de PV max et soin complet.',stat_atk:'Force',stat_atk_d:'+12 % de dégâts.',stat_spd:'Agilité',stat_spd_d:'+8 % de vitesse.',stat_cd:'Instinct',stat_cd_d:'Recharge des actives -8 %.',
   synergy:'Synergie',eaten:'mangé',unknown:'???',partOf:'Pièce',lang:'Langue',sound:'Son',on:'Activé',off:'Coupé',close:'Fermer',zoom:'Zoom',
   bite:'Mordre',night:'La nuit tombe…',day:'Le jour se lève.',enter:'Vous entrez :',heritStart:'Héritage :',credits:'Crédits',
-  t1:'Déplacez Morphix avec ZQSD, WASD ou les flèches.',t2:'Approchez une petite créature et mordez avec Espace ou clic.',t3:'Chaque créature mangée donne de l\'expérience et son ADN.',tForm:'Appuyez sur R pour vous transformer en la dernière créature mangée (R encore : retour à Morphix).',
+  t1:'Déplacez Morphix avec {move} ou les flèches.',t2:'Approchez une petite créature et mordez avec {bite}.',t3:'Chaque créature mangée donne de l\'expérience et son ADN.',tForm:'Appuyez sur {form} pour vous transformer en la dernière créature mangée ({form} encore : retour à Morphix).',
   t4:'Niveau supérieur ! Choisissez une mutation : elle vient des créatures mangées.',t5:'Utilisez vos mutations actives avec 1, 2 et 3.',t6:'Les passives agissent toutes seules. Vous avez 3 actives et 2 passives.',
   t7:'Un nom rouge veut dire danger. Grandissez avant d\'affronter les gros.',t8:'Les gardiens (couronne) donnent un gène rare.',t9:'Atteignez le niveau 20 pour réveiller Néantis au centre de l\'île.',tDone:'Tutoriel terminé !',
   synergyGot:'Synergie activée :',mutGot:'Mutation :',slotsFull:'Emplacements pleins',noDna:'Mangez des créatures pour obtenir leur ADN.',
  },
- en:{optShd:'Shaders',shdAuto:'Automatic',shdHigh:'Full',shdLow:'Light',shdNo:'Unavailable',alphaDown:'★ Alpha defeated: triple experience and healing!',alphaNear:'★ An alpha is prowling nearby',combo:'Combo!',perfect:'Perfect dodge!',fireRest:'Campfire: you are resting',fireBuff:'Well rested: +10% damage for 90 s',deadCome:'The night of the dead begins… Survive 3 waves!',deadWave:'Wave {n} / 3',deadWin:'The dead go back underground: mutation earned!',deadEnd:'The dead go back underground.',wxNow:'Weather: {w}',optWx:'Weather',wxRegen:'Petals heal slowly',portOpen:'Neantis is defeated! A portal opens at the temple, in the centre of the island.',island:'Island {n}',runSaved:'Game saved',saveQuit:'Save and quit',continueRun:'Continue',credits:'Credits',disguiseOn:'Disguised: soldiers of the {k} think you are one of them.',disguiseOff:'you have been unmasked!',howto:'How to play',volume:'Effects',musicV:'Music',ambV:'Ambience',difficulty:'Difficulty',optShake:'Screen shake',optDmg:'Damage numbers',optMini:'Minimap',optFull:'Full screen',optReset:'Progress',resetSave:'Erase',resetSure:'Sure? Click again',resetDone:'Progress erased',battle:'Battle',battleWon:'wins the battle!',monsters:'Monsters',kingdomOf:'Kingdom',tuto:'Tutorial',cloudIn:'Sign in with Google',cloudOut:'Sign out',cloudOk:'Signed in: {n} · game saved online',cloudBusy:'Syncing…',cloudErr:'Cannot connect right now',cloudHint:'Sign in to get your game on all your devices',cloudLocal:'Google sign-in is available on the online site',cloudLoaded:'Online game loaded',ranch:'Ranch',ranchSub:'Feed and merge slimes',ranchNameQ:'What is your slime called?',ranchFeed:'Feed',ranchColor:'Color',ranchStock:'Jellies',ranchShop:'Shop',ranchTip:'Click a slime: it lays faster and drops a bit of jelly sold at once. Drag it onto another of the same rank to merge them. Click jellies to collect them.',necro:'Necromancy',necroSub:'Lead an army and raise the fallen',tutoSub:'Learn to play · level 20',quick:'Quick game',quickSub:'One island · level 30',long:'Long game',longSub:'Level 50, then island after island, until death',
+ en:{optShd:'Shaders',shdAuto:'Automatic',shdHigh:'Full',shdLow:'Light',shdNo:'Unavailable',alphaDown:'★ Alpha defeated: triple experience and healing!',alphaNear:'★ An alpha is prowling nearby',combo:'Combo!',perfect:'Perfect dodge!',fireRest:'Campfire: you are resting',fireBuff:'Well rested: +10% damage for 90 s',deadCome:'The night of the dead begins… Survive 3 waves!',deadWave:'Wave {n} / 3',deadWin:'The dead go back underground: mutation earned!',deadEnd:'The dead go back underground.',wxNow:'Weather: {w}',optWx:'Weather',optAuto:'Automatic abilities',wxRegen:'Petals heal slowly',portOpen:'Neantis is defeated! A portal opens at the temple, in the centre of the island.',island:'Island {n}',runSaved:'Game saved',saveQuit:'Save and quit',continueRun:'Continue',credits:'Credits',disguiseOn:'Disguised: soldiers of the {k} think you are one of them.',disguiseOff:'you have been unmasked!',howto:'How to play',volume:'Effects',musicV:'Music',ambV:'Ambience',difficulty:'Difficulty',optShake:'Screen shake',optDmg:'Damage numbers',optMini:'Minimap',optKeys:'Controls',keyDef:'Default keys',optFull:'Full screen',optReset:'Progress',resetSave:'Erase',resetSure:'Sure? Click again',resetDone:'Progress erased',battle:'Battle',battleWon:'wins the battle!',monsters:'Monsters',kingdomOf:'Kingdom',tuto:'Tutorial',cloudIn:'Sign in with Google',cloudOut:'Sign out',cloudOk:'Signed in: {n} · game saved online',cloudBusy:'Syncing…',cloudErr:'Cannot connect right now',cloudHint:'Sign in to get your game on all your devices',cloudLocal:'Google sign-in is available on the online site',cloudLoaded:'Online game loaded',ranch:'Ranch',ranchSub:'Feed and merge slimes',ranchNameQ:'What is your slime called?',ranchFeed:'Feed',ranchColor:'Color',ranchStock:'Jellies',ranchShop:'Shop',ranchTip:'Click a slime: it lays faster and drops a bit of jelly sold at once. Drag it onto another of the same rank to merge them. Click jellies to collect them.',necro:'Necromancy',necroSub:'Lead an army and raise the fallen',tutoSub:'Learn to play · level 20',quick:'Quick game',quickSub:'One island · level 30',long:'Long game',longSub:'Level 50, then island after island, until death',
   easy:'Easy',medium:'Medium',hard:'Hard',bestiary:'Bestiary',options:'Settings',play:'Play',lockTuto:'Finish the tutorial to unlock this mode.',skipTuto:'Skip tutorial',
   lvl:'Lv.',levelUp:'Level up!',chooseMut:'Choose a mutation',active:'Active',passive:'Passive',newPart:'New',upgrade:'Upgrade',
   replace:'Replace which mutation?',cancel:'Cancel',resume:'Resume',quitRun:'Quit run',pause:'Pause',
@@ -426,7 +476,7 @@ const TXT={
   stat_hp:'Vitality',stat_hp_d:'+15% max HP and full heal.',stat_atk:'Strength',stat_atk_d:'+12% damage.',stat_spd:'Agility',stat_spd_d:'+8% speed.',stat_cd:'Instinct',stat_cd_d:'Active cooldowns -8%.',
   synergy:'Synergy',eaten:'eaten',unknown:'???',partOf:'Part',lang:'Language',sound:'Sound',on:'On',off:'Off',close:'Close',zoom:'Zoom',
   bite:'Bite',night:'Night falls…',day:'Day breaks.',enter:'Entering:',heritStart:'Heritage:',credits:'Credits',
-  t1:'Move Morphix with WASD, ZQSD or the arrows.',t2:'Get close to a small creature and bite with Space or click.',t3:'Each creature eaten gives experience and its DNA.',tForm:'Press R to turn into the last creature you ate (R again: back to Morphix).',
+  t1:'Move Morphix with {move} or the arrows.',t2:'Get close to a small creature and bite with {bite}.',t3:'Each creature eaten gives experience and its DNA.',tForm:'Press {form} to turn into the last creature you ate ({form} again: back to Morphix).',
   t4:'Level up! Choose a mutation: it comes from the creatures you ate.',t5:'Use your active mutations with 1, 2 and 3.',t6:'Passives work on their own. You have 3 actives and 2 passives.',
   t7:'A red name means danger. Grow before facing the big ones.',t8:'Guardians (crown) give a rare gene.',t9:'Reach level 20 to wake Neantis in the middle of the island.',tDone:'Tutorial complete!',
   synergyGot:'Synergy activated:',mutGot:'Mutation:',slotsFull:'Slots full',noDna:'Eat creatures to get their DNA.',
@@ -436,36 +486,38 @@ const HOWTO={
  fr:{
   adv:{tab:'Aventure',steps:[
    {img:'adv1',title:'Le but',lines:['Contrats, défis du jour et trophées donnent des éclats 💎 : ouvrez « Progression » sur l\'écran titre pour acheter des talents qui restent pour toujours.','Vous êtes Morphix, un slime qui mange des créatures pour grandir.','Tutoriel : jusqu\'au niveau 20. Partie rapide : l\'île de base, toujours la même, niveau 30 : battez Néantis pour gagner.','Partie longue : île après île jusqu\'à la mort. La première île va jusqu\'au niveau 50. Néantis vaincu, un portail s\'ouvre au temple, au centre de la carte, et vous téléporte sur l\'île suivante ; chaque nouvelle île monte le niveau maximum de 10. « Sauvegarder et quitter » dans la pause pour reprendre plus tard.','Le niveau maximum atteint, battez Néantis au centre de l\'île pour gagner.']},
-   {img:'adv2',title:'Manger et évoluer',lines:['Mordez avec Espace ou clic gauche. Chaque créature mangée donne de l\'expérience et son ADN.','À chaque niveau, choisissez une mutation parmi 3 cartes.','3 mutations actives (touches 1, 2, 3) et 2 passives. R : se transformer en la dernière créature mangée.']},
+   {img:'adv2',title:'Manger et évoluer',lines:['Mordez avec {bite}. Chaque créature mangée donne de l\'expérience et son ADN.','À chaque niveau, choisissez une mutation parmi 3 cartes.','3 mutations actives (touches {a0} · {a1} · {a2}) et 2 passives. {form} : se transformer en la dernière créature mangée.','Visée assistée : morsures et sorts partent vers l\'ennemi le plus proche de vous. Un anneau le montre : rouge plein, votre morsure le touche ; blanc en pointillés, il est trop loin pour mordre. Gardez {bite} appuyé pour mordre en continu.','Sorts automatiques ({auto}, ou Réglages) : vos sorts partent seuls contre ce qui vous attaque ou ce que vous avez mordu. Les sorts de fuite et de soin attendent que votre vie baisse.']},
+   {types:1,title:'Les types',lines:['Acqua bat Pyro, Pyro bat Terra, Terra bat Acqua. Lumière et Ombre sont fortes l\'une contre l\'autre. Neutre n\'a ni force ni faiblesse.','Type fort : dégâts +30 % (▲ vert). Type faible : dégâts −25 % (▼).','L\'icône à côté du niveau montre le type du monstre. Flèche verte : vous avez l\'avantage. Flèche rouge : il l\'a. Les deux : chacun frappe fort.','Votre morsure prend le type de votre forme, ou de votre première mutation. Une capacité du même type que vous fait 20 % de dégâts en plus.']},
    {img:'adv3',title:'Royaumes et batailles',lines:['Chaque grand biome a son royaume d\'une couleur : château, tours, maisons et soldats.','Parfois une bataille éclate entre deux royaumes, ou entre un royaume et des monstres (cercles de couleur sous les combattants).','Laissez-les s\'affaiblir, puis mangez les survivants. Si vous les attaquez, ils se retournent contre vous.','Transformé en soldat d\'une couleur, ce royaume vous prend pour l\'un des siens tant que vous ne l\'attaquez pas. Les monstres bien plus faibles que vous s\'enfuient.']},
-   {img:'adv4',title:'Gardiens et danger',lines:['Un nom rouge veut dire danger : grandissez avant d\'y aller.','Les gardiens (points jaunes sur la carte) protègent leur tanière et donnent un gène rare.','M : afficher la grande carte. Échap : pause.','Les plateaux se montent par leurs escaliers. Les routes relient les capitales et passent les rivières sur des ponts.','Des animaux vivent aussi sur l\'île : lapins, renards, cerfs, loups en meute, ours, hiboux la nuit, aigles, baleines au récif. On peut les manger et se transformer en eux.','Le relief monte jusqu\'à 3 étages : cherchez les marches de pierre pour grimper sur la montagne ou jusqu\'au cratère. Au centre, l\'arène du temple est celle de Néantis.','Feux de camp : restez à côté pour vous soigner ; les monstres sauvages vous laissent tranquille et vous repartez avec un bonus de dégâts. Alphas (étoile dorée) : plus gros et plus forts, expérience ×3. Au cimetière la nuit, tenez 3 vagues de morts pour gagner une mutation.','Météo : pluie, orage, canicule, neige, sable, brouillard… Elle change selon le biome et renforce ou affaiblit certains éléments (ex. pluie : Eau +30 %, Feu −30 %).']}]},
+   {img:'adv4',title:'Gardiens et danger',lines:['Un nom rouge veut dire danger : grandissez avant d\'y aller.','Les gardiens (points jaunes sur la carte) protègent leur tanière et donnent un gène rare.','{map} : afficher la grande carte. Échap : pause.','Les plateaux se montent par leurs escaliers. Les routes relient les capitales et passent les rivières sur des ponts.','Des animaux vivent aussi sur l\'île : lapins, renards, cerfs, loups en meute, ours, hiboux la nuit, aigles, baleines au récif. On peut les manger et se transformer en eux.','Le relief monte jusqu\'à 3 étages : cherchez les marches de pierre pour grimper sur la montagne ou jusqu\'au cratère. Au centre, l\'arène du temple est celle de Néantis.','Feux de camp : restez à côté pour vous soigner ; les monstres sauvages vous laissent tranquille et vous repartez avec un bonus de dégâts. Alphas (étoile dorée) : plus gros et plus forts, expérience ×3. Au cimetière la nuit, tenez 3 vagues de morts pour gagner une mutation.','Météo : pluie, orage, canicule, neige, sable, brouillard… Elle change selon le biome et renforce ou affaiblit certains types (ex. pluie : Acqua +30 %, Pyro −30 %).']}]},
   ranch:{tab:'Élevage',steps:[
    {img:'ranch1',title:'Votre slime',lines:['Donnez un nom à votre slime puis nourrissez-le : il gagne de l\'expérience et grossit.','Il évolue 14 fois et débloque des couleurs : choisissez celle que vous voulez à tout moment.']},
    {img:'ranch2',title:'La gelée',lines:['Les slimes pondent de la gelée toutes les 2 minutes, même hors ligne (10 h au maximum).','Cliquez sur un slime : il pond plus vite et donne un morceau de gelée vendu aussitôt. Après 12 clics il se repose un peu.','Gelées argent ×2, or ×5, arc-en-ciel ×15 : leur chance monte avec le niveau. Vendez tout avec « Tout vendre ».']},
    {img:'ranch3',title:'Agrandir l\'élevage',lines:['Achetez d\'autres slimes avec vos pièces.','Glissez un slime sur un autre du même rang pour les fusionner : il y a 30 évolutions à découvrir.','Agrandissez le pâturage pour garder plus de slimes (16 au maximum). Le pâturage suit les saisons.']}]},
   necro:{tab:'Nécromancie',steps:[
-   {img:'necro1',title:'Votre armée',lines:['Vous guidez toute une armée avec la souris (ou ZQSD). Tous avancent à la même vitesse.','La partie continue tant qu\'au moins un soldat est en vie. Vos soldats morts ne reviennent pas.']},
-   {img:'necro2',title:'ARISE',lines:['Battez un groupe ennemi en entier, puis clic droit, Espace ou E sur les corps : ils rejoignent votre armée.','Les groupes grossissent à chaque vague. Un Colosse très fort attend seul dans un coin de la carte (point rouge).']},
+   {img:'necro1',title:'Votre armée',lines:['Vous guidez toute une armée. Tous avancent à la même vitesse.','{order} : l\'armée va à cet endroit et combat en chemin. Gardez le bouton appuyé pour la guider en continu ({move} marchent aussi).','Double clic sur un groupe ennemi : l\'armée l\'attaque. Double clic ailleurs : elle y court sans se battre, pour fuir.','De loin, le niveau moyen et la taille de chaque groupe s\'affichent au-dessus de lui. De près, chaque ennemi montre son niveau.','Les types comptent aussi : une flèche verte à côté d\'un groupe veut dire que votre armée a l\'avantage, une rouge qu\'il est risqué.','La partie continue tant qu\'au moins un soldat est en vie. Vos soldats morts ne reviennent pas.','Ralliement : {rally} (bouton ⚑ sur téléphone, Y ou gâchettes hautes sur manette). Toute l\'armée se téléporte à l\'endroit de la souris.']},
+   {img:'necro2',title:'ARISE',lines:['Battez un groupe ennemi en entier, puis {arise} près des corps : ils rejoignent votre armée.','Les groupes grossissent à chaque vague. Un Colosse très fort attend seul dans un coin de la carte (point rouge).']},
    {img:'necro3',title:'Bonus d\'armée',lines:['L\'armée est limitée à 50 créatures.','Après un certain nombre d\'ennemis vaincus, choisissez un bonus : dégâts, bouclier, vie ou vitesse (touches 1, 2, 3).']}]},
   keys:{tab:'Commandes',steps:[
-   {img:'keys1',title:'Clavier et souris',lines:['Se déplacer : ZQSD, WASD ou flèches (ou suivre la souris).','Mordre : Espace ou clic gauche. Mutations : 1, 2, 3. Transformation : R.','Esquive : Maj (gâchette sur manette). Un bond rapide pendant lequel rien ne vous touche.','Le bond prend votre élément : Feu laisse des flammes, Glace gèle, Foudre assomme, Poison laisse un nuage, Ombre rend invisible, Psy va plus loin, Eau repousse, Roche percute, Plante soigne.','Esquive parfaite : bondir au moment où un coup arrive ralentit le temps et double la morsure suivante. Trois morsures qui touchent de suite : la 3e est un combo plus large et plus fort.','Carte : M. Pause : Échap. Nécromancie : clic droit, Espace ou E pour ARISE.']},
+   {img:'keys1',title:'Clavier et souris',lines:['Toutes les touches se changent dans Réglages, « Touches ».','Se déplacer : {move} ou les flèches.','Mordre : {bite}. Mutations : {a0} · {a1} · {a2}. Transformation : {form}.','Esquive : {dodge} (gâchette sur manette). Un bond rapide pendant lequel rien ne vous touche.','Le bond suit votre type : Pyro laisse des flammes, Acqua repousse et gèle, Terra soigne et laisse un nuage toxique, Lumière assomme, Ombre rend invisible et va plus loin, Neutre recharge plus vite.','Esquive parfaite : bondir au moment où un coup arrive ralentit le temps et double la morsure suivante. Trois morsures qui touchent de suite : la 3e est un combo plus large et plus fort.','Carte : {map}. Pause : Échap. Nécromancie : {order} pour envoyer l\'armée, {arise} pour ARISE, {rally} pour le ralliement.']},
    {img:'',title:'Sur mobile',lines:['Joystick à gauche pour bouger, boutons ronds à droite pour mordre et utiliser les mutations.','Dans Réglages : volume, zoom, tremblement de l\'écran, chiffres de dégâts, mini-carte, météo et plein écran.']}]}},
  en:{
   adv:{tab:'Adventure',steps:[
    {img:'adv1',title:'The goal',lines:['Contracts, daily challenges and trophies give shards 💎: open « Progress » on the title screen to buy talents you keep forever.','You are Morphix, a slime that eats creatures to grow.','Tutorial: up to level 20. Quick game: the home island, always the same, level 30: beat Neantis to win.','Long game: island after island until death. The first island goes up to level 50. Beat Neantis and a portal opens at the temple, in the centre of the map: it teleports you to the next island; each new island raises the level cap by 10. Use « Save and quit » in the pause menu to continue later.','At the level cap, defeat Neantis in the middle of the island to win.']},
-   {img:'adv2',title:'Eat and evolve',lines:['Bite with Space or left click. Each creature eaten gives experience and its DNA.','Each level, pick a mutation among 3 cards.','3 active mutations (keys 1, 2, 3) and 2 passives. R: turn into the last creature eaten.']},
+   {img:'adv2',title:'Eat and evolve',lines:['Bite with {bite}. Each creature eaten gives experience and its DNA.','Each level, pick a mutation among 3 cards.','3 active mutations (keys {a0} · {a1} · {a2}) and 2 passives. {form}: turn into the last creature eaten.','Assisted aim: bites and abilities go to the enemy closest to you. A ring shows it: solid red, your bite reaches it; dashed white, it is too far to bite. Hold {bite} to keep biting.','Automatic abilities ({auto}, or Settings): your abilities fire on their own at what attacks you or what you have bitten. Escape and healing ones wait until your health drops.']},
+   {types:1,title:'Types',lines:['Acqua beats Pyro, Pyro beats Terra, Terra beats Acqua. Light and Shadow are strong against each other. Neutral has no strength or weakness.','Strong type: +30% damage (green ▲). Weak type: −25% damage (▼).','The icon next to the level shows a monster\'s type. Green arrow: you have the edge. Red arrow: it does. Both: each of you hits hard.','Your bite takes the type of your form, or of your first mutation. An ability of your own type deals 20% more damage.']},
    {img:'adv3',title:'Kingdoms and battles',lines:['Each large biome has its own coloured kingdom: castle, towers, houses and soldiers.','Sometimes a battle breaks out between two kingdoms, or a kingdom and monsters (coloured rings under the fighters).','Let them weaken each other, then eat the survivors. Attack them and they turn on you.','Transformed into a soldier of a colour, that kingdom thinks you are one of them until you attack it. Much weaker monsters run away from you.']},
-   {img:'adv4',title:'Guardians and danger',lines:['A red name means danger: grow before going there.','Guardians (yellow dots on the map) protect their lair and give a rare gene.','M: show the big map. Esc: pause.','Climb plateaus by their stairs. Roads link the capitals and cross rivers on bridges.','Animals live on the island too: rabbits, foxes, stags, wolf packs, bears, owls at night, eagles, whales in the reef. You can eat them and turn into them.','The land rises up to 3 levels: look for stone steps to climb the mountain or reach the crater. In the centre, the temple arena belongs to Neantis.','Campfires: stay close to heal; wild monsters leave you alone and you leave with a damage bonus. Alphas (golden star): bigger and stronger, triple experience. In the graveyard at night, survive 3 waves of the dead to earn a mutation.','Weather: rain, storms, heatwaves, snow, sand, fog… It depends on the biome and boosts or weakens some elements (e.g. rain: Water +30%, Fire −30%).']}]},
+   {img:'adv4',title:'Guardians and danger',lines:['A red name means danger: grow before going there.','Guardians (yellow dots on the map) protect their lair and give a rare gene.','{map}: show the big map. Esc: pause.','Climb plateaus by their stairs. Roads link the capitals and cross rivers on bridges.','Animals live on the island too: rabbits, foxes, stags, wolf packs, bears, owls at night, eagles, whales in the reef. You can eat them and turn into them.','The land rises up to 3 levels: look for stone steps to climb the mountain or reach the crater. In the centre, the temple arena belongs to Neantis.','Campfires: stay close to heal; wild monsters leave you alone and you leave with a damage bonus. Alphas (golden star): bigger and stronger, triple experience. In the graveyard at night, survive 3 waves of the dead to earn a mutation.','Weather: rain, storms, heatwaves, snow, sand, fog… It depends on the biome and boosts or weakens some types (e.g. rain: Acqua +30%, Pyro −30%).']}]},
   ranch:{tab:'Ranch',steps:[
    {img:'ranch1',title:'Your slime',lines:['Name your slime and feed it: it gains experience and grows.','It evolves 14 times and unlocks colours: pick any of them at any time.']},
    {img:'ranch2',title:'Jelly',lines:['Slimes lay jelly every 2 minutes, even offline (up to 10 h).','Click a slime: it lays faster and drops a bit of jelly sold at once. After 12 clicks it rests a little.','Silver ×2, gold ×5, rainbow ×15 jellies: their chance grows with level. Sell everything with "Sell all".']},
    {img:'ranch3',title:'Grow the ranch',lines:['Buy more slimes with your coins.','Drag a slime onto another of the same rank to merge them: there are 30 evolutions to discover.','Expand the pasture to keep more slimes (16 max). The pasture follows the seasons.']}]},
   necro:{tab:'Necromancy',steps:[
-   {img:'necro1',title:'Your army',lines:['Lead a whole army with the mouse (or WASD). They all move at the same speed.','The run goes on while at least one soldier lives. Your dead soldiers do not come back.']},
-   {img:'necro2',title:'ARISE',lines:['Defeat a whole enemy group, then right click, Space or E on the bodies: they join your army.','Groups grow with each wave. A very strong Colossus waits alone in a corner of the map (red dot).']},
+   {img:'necro1',title:'Your army',lines:['Lead a whole army. They all move at the same speed.','{order}: the army goes there and fights on the way. Hold the button to guide it ({move} also work).','Double click an enemy group: the army attacks it. Double click elsewhere: it runs there without fighting, to flee.','From afar, the average level and size of each group is shown above it. Up close, each enemy shows its own level.','Types matter too: a green arrow next to a group means your army has the edge, a red one means danger.','The run goes on while at least one soldier lives. Your dead soldiers do not come back.','Rally: {rally} (⚑ button on a phone, Y or bumpers on a gamepad). The whole army teleports to the mouse.']},
+   {img:'necro2',title:'ARISE',lines:['Defeat a whole enemy group, then {arise} near the bodies: they join your army.','Groups grow with each wave. A very strong Colossus waits alone in a corner of the map (red dot).']},
    {img:'necro3',title:'Army bonuses',lines:['The army is capped at 50 creatures.','After a number of kills, pick a bonus: damage, shield, health or speed (keys 1, 2, 3).']}]},
   keys:{tab:'Controls',steps:[
-   {img:'keys1',title:'Keyboard and mouse',lines:['Move: WASD, ZQSD or arrows (or follow the mouse).','Bite: Space or left click. Mutations: 1, 2, 3. Transform: R.','Dodge: Shift (trigger on a gamepad). A quick leap during which nothing can hit you.','The leap takes your element: Fire leaves flames, Ice freezes, Thunder stuns, Poison leaves a cloud, Shadow turns you invisible, Psy goes further, Water pushes, Rock rams, Plant heals.','Perfect dodge: leaping as a hit lands slows time and doubles your next bite. Three bites in a row: the 3rd is a wider, stronger combo.','Map: M. Pause: Esc. Necromancy: right click, Space or E to ARISE.']},
+   {img:'keys1',title:'Keyboard and mouse',lines:['Every key can be changed in Settings, "Controls".','Move: {move} or the arrows.','Bite: {bite}. Mutations: {a0} · {a1} · {a2}. Transform: {form}.','Dodge: {dodge} (trigger on a gamepad). A quick leap during which nothing can hit you.','The leap follows your type: Pyro leaves flames, Acqua pushes and freezes, Terra heals and leaves a toxic cloud, Light stuns, Shadow turns you invisible and goes further, Neutral recharges faster.','Perfect dodge: leaping as a hit lands slows time and doubles your next bite. Three bites in a row: the 3rd is a wider, stronger combo.','Map: {map}. Pause: Esc. Necromancy: {order} to send the army, {arise} to ARISE, {rally} to rally.']},
    {img:'',title:'On mobile',lines:['Joystick on the left to move, round buttons on the right to bite and use mutations.','In Settings: volume, zoom, screen shake, damage numbers, minimap, weather and full screen.']}]}}};
 
 /* ===== Crédits (01.10.00) ===== */
@@ -481,6 +533,36 @@ const CREDITS=[
  ['Free Characters Animations Asset Pack','—','Slime et chevalier.','Slime and knight.'],
  ['Tiny RPG Character Asset Pack 01 et 02','—','Orc, soldat, Blood Monster, démon.','Orc, soldier, Blood Monster, demon.'],
  ['Everything is PokeCrab','Nolan Bayon','Idée, jeu et tests. Code, recolorations, slime compagnon, évolutions, musiques et sons, cerisiers et ponts : réalisés avec Claude.','Idea, game and testing. Code, recolours, companion slime, evolutions, music and sounds, cherry trees and bridges: made with Claude.']];
+
+/* ===== Types : Acqua bat Pyro, Pyro bat Terra, Terra bat Acqua ; Lumière et Ombre sont fortes l'une contre l'autre ; Neutre n'a ni force ni faiblesse =====
+   Les anciens éléments (ice, poison...) ne servent plus qu'aux couleurs des dessins : TYOF donne le type de chacun. */
+const TYPES={acqua:{fr:'Acqua',en:'Acqua',col:'#4a9aff'},pyro:{fr:'Pyro',en:'Pyro',col:'#ff6a3a'},terra:{fr:'Terra',en:'Terra',col:'#6ac04a'},lumiere:{fr:'Lumière',en:'Light',col:'#ffe04a'},ombre:{fr:'Ombre',en:'Shadow',col:'#a884e0'},neutre:{fr:'Neutre',en:'Neutral',col:'#cfc8b0'}};
+const TYOF={water:'acqua',ice:'acqua',fire:'pyro',plant:'terra',poison:'terra',rock:'terra',thunder:'lumiere',shadow:'ombre',psy:'ombre',natural:'neutre'};
+const TYBEAT={acqua:'pyro',pyro:'terra',terra:'acqua',lumiere:'ombre',ombre:'lumiere'},TYK={fort:1.3,faible:.75};
+for(const k in ELEM)Object.assign(ELEM[k],{fr:TYPES[TYOF[k]].fr,en:TYPES[TYOF[k]].en,col:TYPES[TYOF[k]].col});
+/* type de chaque capacité active, choisi selon son sens (avant : celui du dernier monstre qui la donnait) */
+Object.assign(PART_EL,{pince:'water',bulles:'water',gonfle:'water',trompe:'water',cristaux:'ice',souffle_glace:'ice',flamme:'fire',ailes_dragon:'fire',poings_roche:'fire',
+ griffes_pelle:'rock',piquants:'rock',gueule_fleur:'plant',dard:'plant',champi:'plant',lianes:'plant',ailes_papillon:'plant',queue_scorpion:'poison',
+ antenne:'thunder',queue_eclair:'thunder',bec:'thunder',lanterne:'thunder',ailes_chauve:'shadow',langue:'shadow',encre:'shadow',soie:'shadow',tentacules:'psy',oeil_psy:'psy',corne:'natural',lames_mante:'natural',pattes_saut:'natural'});
+const GTYPE={g_prairie:'lumiere',g_forest:'ombre',g_reef:'acqua',g_marsh:'terra',g_snow:'acqua',g_volcano:'pyro'};
+function typeOf(e){return e.ty||TYOF[e.spr&&e.spr.el]||'neutre'}
+function typeMul(a,b){return TYBEAT[a]===b?TYK.fort:TYBEAT[b]===a?TYK.faible:1}
+/* type d'un coup : celui de la capacité, sinon celui de l'attaquant ; brûlure et poison qui durent : aucun */
+function hitType(src,o){return !src?null:o.el&&src._ab?TYOF[src._ab]:typeOf(src)}
+/* petites icônes 7 × 7 */
+const TYICO={acqua:['...#...','...#...','..###..','.#####.','.##o##.','.#####.','..###..'],pyro:['...#...','..##...','..###..','.####..','.#o###.','.#oo##.','..###..'],terra:['.....##','..####.','.#####.','.##o##.','.#o##..','.o###..','o......'],lumiere:['...#...','.#...#.','..###..','#.#o#.#','..###..','.#...#.','...#...'],ombre:['..###..','.##....','##.....','##.....','##...#.','.####..','..##...'],neutre:['.......','..###..','.#...#.','.#...#.','.#...#.','..###..','.......']};
+function typeIcon(c,ty,x,y,s=1){const I=TYICO[ty],col=TYPES[ty].col;for(let j=0;j<7;j++)for(let i=0;i<7;i++){const k=I[j][i];if(k==='.')continue;c.fillStyle=k==='o'?'#fff8e0':col;c.fillRect(x+i*s,y+j*s,s,s)}}
+/* avantage : 1 = on est fort, -1 = on est faible, 2 = les deux (Lumière et Ombre), 0 = rien */
+function typeEdge(out,inn){return out>1.04&&inn>1.04?2:out-inn>.08?1:out-inn<-.08?-1:0}
+function edgeMark(c,k,x,y){if(!k)return;const up=(X,col)=>{c.fillStyle=col;c.fillRect(X+2,y,1,1);c.fillRect(X+1,y+1,3,1);c.fillRect(X,y+2,5,1);c.fillRect(X+1,y+3,3,2)},dn=(X,col)=>{c.fillStyle=col;c.fillRect(X+1,y,3,2);c.fillRect(X,y+2,5,1);c.fillRect(X+1,y+3,3,1);c.fillRect(X+2,y+4,1,1)};if(k===2){up(x,'#6af05a');dn(x+6,'#ff5a5a')}else if(k>0)up(x,'#6af05a');else dn(x,'#ff5a5a')}
+function edgeW(k){return k===2?12:k?6:0}
+/* part de chaque type dans une liste, puis multiplicateur moyen d'un camp sur l'autre */
+function typeMix(L){const m={};for(const e of L){const t=typeOf(e);m[t]=(m[t]||0)+1/L.length}return m}
+function mixMul(a,b){let s=0;for(const i in a)for(const j in b)s+=a[i]*b[j]*typeMul(i,j);return s||1}
+/* schéma pour « Comment jouer » */
+function typeChart(){const v=document.createElement('canvas');v.width=300;v.height=190;v.className='tychart';const c=v.getContext('2d');c.font='bold 13px "Trebuchet MS",sans-serif';c.textAlign='center';const P0={acqua:[95,38],pyro:[158,132],terra:[34,132],lumiere:[245,38],ombre:[245,108],neutre:[245,164]};
+ const ar=(a,b,two)=>{const [x0,y0]=P0[a],[x1,y1]=P0[b],d=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/d,uy=(y1-y0)/d,s=27,A=[x0+ux*s,y0+uy*s+4],B=[x1-ux*s,y1-uy*s+4];c.strokeStyle=c.fillStyle='#5a3a1e';c.lineWidth=3;c.beginPath();c.moveTo(...A);c.lineTo(...B);c.stroke();const h=(p,q)=>{c.beginPath();c.moveTo(p[0]+ux*7*q,p[1]+uy*7*q);c.lineTo(p[0]-uy*6-ux*3*q,p[1]+ux*6-uy*3*q);c.lineTo(p[0]+uy*6-ux*3*q,p[1]-ux*6-uy*3*q);c.fill()};h(B,1);if(two)h(A,-1)};
+ ar('acqua','pyro');ar('pyro','terra');ar('terra','acqua');ar('lumiere','ombre',true);for(const k in P0){const [x,y]=P0[k];c.fillStyle='#161c2e';c.beginPath();c.arc(x,y,17,0,7);c.fill();typeIcon(c,k,x-10.5,y-10.5,3);c.fillStyle='#3a2614';c.fillText(nm(TYPES[k]),x+(k==='neutre'?-46:0),k==='neutre'?y+5:y<60?y-22:y+32)}return v}
 
 /* ===== Île isométrique ===== */
 const N=200,TW=32,TH=16;const NK=N/120;/* île agrandie (01.08.00) : les distances fixes sont multipliées par NK */
@@ -932,7 +1014,7 @@ function spawnCreature(sp,x,y,lvl,opts={}){
  const e=newEnt({sp,x,y,lvl,R,r:R/22,team:1,beh:sp.beh,water:sp.water,fly:sp.fly,flying:sp.fly,still:sp.still,
   maxhp:sp.hp*(1+.14*(lvl-1))*d.ehp*(opts.hpM||1)*(gi?1.5:1),atk:sp.atk*.8*(1+.11*(lvl-1))*d.edmg*(opts.atkM||1),spd:sp.spd*(opts.spdM||1)*(G.v==='frenesie'?1.25:1),
   parts:(opts.parts||[sp.part]).map(id=>({id,lvl:opts.star||1})),col:opts.col||sp.col,acc:sp.acc,body:sp.body,name:opts.name||nm(sp),guardian:!!opts.guardian,boss:!!opts.boss,home:{x,y}});
- e.hp=e.maxhp;applyPassives(e);e.spr=spr;e.r=spr.m.R?.14+R*.018:.16+sc*.12;
+ e.hp=e.maxhp;applyPassives(e);e.spr=spr;if(GTYPE[sp.id])e.ty=GTYPE[sp.id];e.r=spr.m.R?.14+R*.018:.16+sc*.12;
  e.wander={x,y,t:0};G.ents.push(e);return e}
 function makePlayer(){
  P=newEnt({isP:true,team:0,lvl:1,xp:0,name:'Morphix',form:null,lastEaten:null,stats:{hp:0,atk:0,spd:0,cd:0},parts:[],used:{}});
@@ -959,16 +1041,16 @@ function recompute(full){
  const F=P.form&&SPECIES[P.form];const fb=F?F.base:'slime';const FB={slime:{spd:1.1},sheep:{spd:1.2,hp:.9},blood:{ls:.06},orc:{atk:1.15},knight:{armor:.12},soldier:{atk:1.05},demon:{atk:1.1,hp:1.1},cerf:{spd:1.15,atk:1.05},renard:{spd:1.18},loup:{ls:.05,spd:1.08},ours:{hp:1.15,atk:1.1},aigle:{spd:1.2},hibou:{spd:1.1,atk:1.05},baleine:{hp:1.25},lapin:{spd:1.25}}[fb]||{};
  P.maxhp=Math.round(P.maxhp*(FB.hp||1));P.atk*=FB.atk||1;P.ls+=FB.ls||0;P.armor=Math.min(.75,P.armor+(FB.armor||0));P.ranged=fb==='soldier';
  P.spd=3.3*Math.pow(1.08,P.stats.spd)*P.spdM*(G.v==='frenesie'?1.25:1)*(FB.spd||1);const sc=MONMETA[fb].R?Math.min(2,playerScale()):playerScale();P.hover=!!(F&&F.fly);
- const act=P.parts.find(p=>PARTS[p.id].slot==='A');const el=F?F.el:act?PART_EL[act.id]||'psy':'psy';P.el=el;P.spr=monSpr(fb,el,sc);P.R=P.spr.m.R?P.spr.m.R*sc:Math.max(4,P.spr.top*.5);P.r=.16+sc*.12;
+ const act=P.parts.find(p=>PARTS[p.id].slot==='A');const el=F?F.el:act?PART_EL[act.id]||'psy':'psy';P.el=el;P.ty=F||act?TYOF[el]:'neutre';P.spr=monSpr(fb,el,sc);P.R=P.spr.m.R?P.spr.m.R*sc:Math.max(4,P.spr.top*.5);P.r=.16+sc*.12;
  if(full)P.hp=P.maxhp;else P.hp=Math.min(P.maxhp,P.hp*P.maxhp/old);
 }
 /* ---- outils combat ---- */
-const foes=e=>G.ents.filter(o=>!o.dead&&o.team!==e.team&&!(o.team===0&&o.st.invis>0));
+const foes=e=>!G||!G.ents?[]:G.ents.filter(o=>!o.dead&&o.team!==e.team&&!(o.team===0&&o.st.invis>0));
 /* météo : change toutes les 1 à 2 minutes, et en entrant dans un biome où elle n'existe pas */
 function wxOn(){return SAVE.weather!==false&&G&&G.mode!=='ranch'}
 function wxMul(el){if(!el||!wxOn()||!G.wx)return 1;const f=WXDEF[G.wx.id]&&WXDEF[G.wx.id].fx;return f&&f[el]?1+(f[el]-1)*Math.min(1,G.wx.k):1}
 function wxDesc(id){const d=WXDEF[id];if(!d.fx)return nm(d);const ks=Object.keys(d.fx).sort((a,b)=>d.fx[b]-d.fx[a]);
- return d.ic+' '+nm(d)+' : '+ks.map(k=>nm(ELEM[k])+' '+(d.fx[k]>1?'+':'−')+Math.round(Math.abs(d.fx[k]-1)*100)+' %').join(', ')}
+ return d.ic+' '+nm(d)+' : '+ks.map(k=>nm(TYPES[k])+' '+(d.fx[k]>1?'+':'−')+Math.round(Math.abs(d.fx[k]-1)*100)+' %').join(', ')}
 function wxPick(b,avoid){const pool=WXPOOL[b]||['clear'];let id=pool[(RNG()*pool.length)|0];if(id===avoid&&pool.some(x=>x!==avoid))id=pool.find(x=>x!==avoid&&RNG()<.6)||pool.find(x=>x!==avoid);return id}
 function wxSet(id){if(G.wx&&G.wx.id===id)return;G.wx={id,t:60+RNG()*60,k:0};if(id!=='clear'&&!G.demo)toast(t('wxNow').replace('{w}',wxDesc(id)))}
 function wxUpdate(){if(!wxOn()){G.wx=null;return}const b=G.biome||'beach';if(!G.wx){G.wx={id:wxPick(b),t:50+RNG()*50,k:1}}
@@ -979,13 +1061,14 @@ function wxUpdate(){if(!wxOn()){G.wx=null;return}const b=G.biome||'beach';if(!G.
 function damage(src,tg,amt,o={}){
  if(!tg||tg.dead)return 0;if(tg.isP&&src&&!o.dot&&tg.dashT>0&&tg.dashO&&tg.dashO.dodge)perfectDodge(src);if(tg.st.invul>0||tg.st.burrow>0)return 0;if(src&&src.isP&&tg.sp)betray(tg);
  if(tg.dodge&&RNG()<tg.dodge&&!o.dot){fxText(tg,L_()==='en'?'Dodge':'Esquive','#bfe');return 0}
- let a=amt*(src&&src.dmgM||1);let crit=false;if(src&&!o.dot&&RNG()<(src.crit||0)){a*=1.6;crit=true}
+ const ty=hitType(src,o);let a=amt*(src&&src.dmgM||1);let crit=false;if(src&&!o.dot&&RNG()<(src.crit||0)){a*=1.6;crit=true}
  if(src&&src.isP&&!o.dot){if(P.restB>0)a*=1.1;if(P.riposte>0&&o.melee){a*=2;P.riposte=0;crit=true}}
- if(src&&src.syn){if(src.syn.includes('dragon')&&o.el==='fire')a*=1.5;if(src.syn.includes('abysse')&&inWater(src))a*=1.3}
- if(o.el==='fire'&&tg.fireImm)a*=.3;
- a*=wxMul(o.el);if(G.v==='verre'&&(tg.isP||src&&src.isP))a*=2;
+ if(src&&src.syn){if(src.syn.includes('dragon')&&ty==='pyro')a*=1.5;if(src.syn.includes('abysse')&&inWater(src))a*=1.3}
+ if(tg.fireImm&&(ty==='pyro'||!src&&o.el==='fire'))a*=.3;
+ const tm=ty?typeMul(ty,typeOf(tg)):1;a*=tm;
+ a*=wxMul(ty);if(G.v==='verre'&&(tg.isP||src&&src.isP))a*=2;
  a*=(1-(tg.armor||0))*(tg.st.puff>0?.3:1);a=o.dot?a:Math.max(1,a*(.9+RNG()*.2));
- tg.hp-=a;if(!o.dot)tg.hitT=.18;else{tg.dotAcc=(tg.dotAcc||0)+a;}if(o.dot&&tg.dotAcc>=Math.max(3,tg.maxhp*.04)){fxText(tg,Math.round(tg.dotAcc),o.el==='fire'?'#ffa04a':'#b07aff');tg.dotAcc=0}if(!o.dot)fxText(tg,Math.round(a)+(crit?'!':''),tg.isP?'#ff6a6a':crit?'#ffe14a':'#ffffff',crit);
+ tg.hp-=a;if(!o.dot)tg.hitT=.18;else{tg.dotAcc=(tg.dotAcc||0)+a;}if(o.dot&&tg.dotAcc>=Math.max(3,tg.maxhp*.04)){fxText(tg,Math.round(tg.dotAcc),o.el==='fire'?'#ffa04a':'#b07aff');tg.dotAcc=0}if(!o.dot)fxText(tg,Math.round(a)+(crit?'!':'')+(tm>1?' ▲':tm<1?' ▼':''),tg.isP?'#ff6a6a':crit?'#ffe14a':tm>1?'#8ff07a':tm<1?'#b8bcc8':'#ffffff',crit);
  if(src&&src.ls&&!o.dot){src.hp=Math.min(src.maxhp,src.hp+a*src.ls)}
  if(src&&o.melee&&tg.reflect&&!src.dead){src.hp-=a*tg.reflect;src.hitT=.12;if(src.hp<=0)kill(src,tg)}
  if(src&&o.melee&&tg.fireImm&&!src.fireImm)addSt(src,'burn',2,tg.atk*.15);
@@ -1037,7 +1120,7 @@ const ABIL={
  tentacules(e,m){const K=e.syn&&e.syn.includes('kraken')?1.5:1;let n=0;for(let i=0;i<3;i++)setTimeout(()=>{if(e.dead)return;fxAt(e,'whip',(e.r+1.6)*K,'purple',i*2.1);n+=areaHit(e,e.x,e.y,(e.r+1.6)*K,e.atk*.75*m,{melee:true,knock:.4,el:'purple'})},i*120);return 1},
  lames_mante(e,m){coneHit(e,e.r+1.2,1.05,e.atk*1.3*m,{melee:true,el:'green'});fxAt(fwd(e,e.r+.7),'slash',1.3,'green',aimAng(e));setTimeout(()=>{if(!e.dead){coneHit(e,e.r+1.2,1.05,e.atk*1.3*m,{melee:true,el:'green'});fxAt(fwd(e,e.r+.7),'slash',1.3,'green',aimAng(e)+3)}},140);return 1},
  dard(e,m){shoot(e,aimAng(e),{speed:10,dmg:e.atk*1.1*m,poison:4,fx:'dart',el:'green',life:.8});return 1},
- pattes_saut(e,m){const d=e.isP&&G.mouseAim?Math.min(5,Math.hypot(G.mw.x-e.x,G.mw.y-e.y)):4.5;dash(e,Math.max(1.5,d),.5,{jump:true,invul:true,land:()=>{fxAt(e,'quake',2.2,'green');areaHit(e,e.x,e.y,2.2,e.atk*2*m,{knock:1.5,stun:.3,el:'green'})}});return 1},
+ pattes_saut(e,m){const d=aimDist(e,5,4.5);dash(e,Math.max(1.5,d),.5,{jump:true,invul:true,land:()=>{fxAt(e,'quake',2.2,'green');areaHit(e,e.x,e.y,2.2,e.atk*2*m,{knock:1.5,stun:.3,el:'green'})}});return 1},
  langue(e,m){shoot(e,aimAng(e),{speed:14,dmg:e.atk*1.4*m,stun:.4,fx:'tongue',el:'purple',life:.38,pull:true,size:.35});return 1},
  encre(e,m){const K=e.syn&&e.syn.includes('kraken');e.st.invis=3;G.clouds.push({x:e.x,y:e.y,r:3,t:3,el:'purple',src:e,slow:true,dmg:K?e.atk*.35*m:0});fxAt(e,'cloud',3,'purple');for(const f of foes(e)){if(Math.hypot(f.x-e.x,f.y-e.y)<3.2){addSt(f,'slow',3,.5);f.aggroT=0}}return 1},
  piquants(e,m){for(let i=0;i<10;i++)shoot(e,i/10*TAU,{speed:9,dmg:e.atk*.8*m,fx:'quill',el:'fire',life:.55});return 1},
@@ -1058,7 +1141,7 @@ const ABIL={
  lianes(e,m){const tg=e.tgt&&!e.tgt.dead?e.tgt:fwd(e,3);fxAt(tg,'roots',2.5,'green');return areaHit(e,tg.x,tg.y,2.5,e.atk*.8*m,{root:2.5,el:'green'})},
  ailes_dragon(e,m){dash(e,6,.45,{fly:true,dmg:e.atk*1.0*m,el:'fire',trail:'fire'});return 1},
  souffle_glace(e,m){const gl=e.syn&&e.syn.includes('glacier');for(let i=1;i<=4;i++)setTimeout(()=>!e.dead&&fxAt(fwd(e,i*.7),'frost',1+i*.15,'water'),i*40);return coneHit(e,3+e.r,.6,e.atk*1.1*m,{slow:3,slowK:.4,freeze:gl?1.5:0,el:'water'})},
- oeil_psy(e,m){let tx=e.x+e.ax*5,ty=e.y+e.ay*5;if(e.isP&&G.mouseAim){const d=Math.min(5,Math.hypot(G.mw.x-e.x,G.mw.y-e.y));tx=e.x+e.ax*d;ty=e.y+e.ay*d}
+ oeil_psy(e,m){let tx=e.x+e.ax*5,ty=e.y+e.ay*5;if(e.isP){const d=aimDist(e,5,5);tx=e.x+e.ax*d;ty=e.y+e.ay*d}
   for(let k=0;k<10&&!walkable(tx,ty,e);k++){tx=lerp(e.x,tx,.8);ty=lerp(e.y,ty,.8)}fxAt(e,'warp',1.5,'purple');e.x=tx;e.y=ty;fxAt(e,'ring',2.5,'purple');return areaHit(e,e.x,e.y,2.5,e.atk*1.8*m,{knock:1,el:'purple'})},
 };
 const ABIL_RANGE={pince:1.6,flamme:3.3,ailes_chauve:5,antenne:2.7,corne:4.5,griffes_pelle:2,gueule_fleur:4.3,tentacules:1.9,lames_mante:1.6,dard:7,pattes_saut:4.5,langue:5,encre:2.5,piquants:4,cristaux:7,trompe:5,poings_roche:2.9,
@@ -1066,21 +1149,17 @@ const ABIL_RANGE={pince:1.6,flamme:3.3,ailes_chauve:5,antenne:2.7,corne:4.5,grif
 function useAbility(e,idx){
  const act=e.parts.filter(p=>PARTS[p.id].slot==='A');const p=act[idx];if(!p)return false;
  if((e.cd[p.id]||0)>0||e.st.stun>0||e.st.freeze>0||e.st.burrow>0)return false;
- if(e.isP)aimPlayer(e,ABIL_RANGE[p.id]||4);
- const r=ABIL[p.id](e,STAR_DMG[p.lvl]*(e.isP&&PART_EL[p.id]===e.el?1.2:1));e.cd[p.id]=PARTS[p.id].cd*STAR_CD[p.lvl]*e.cdM;e.atkA=.5;e.shootA=['dard','soie','cristaux','bulles','langue','trompe','piquants'].includes(p.id);e.cdMax=e.cdMax||{};e.cdMax[p.id]=e.cd[p.id];e.atkT=.25;
+ if(e.isP){aimPlayer(e);if(p.id==='ailes_chauve')aimMove(e)}
+ e._ab=PART_EL[p.id];const r=ABIL[p.id](e,STAR_DMG[p.lvl]*(e.isP&&TYOF[PART_EL[p.id]]===typeOf(e)?1.2:1));e.cd[p.id]=PARTS[p.id].cd*STAR_CD[p.lvl]*e.cdM;e.atkA=.5;e.shootA=['dard','soie','cristaux','bulles','langue','trompe','piquants'].includes(p.id);e.cdMax=e.cdMax||{};e.cdMax[p.id]=e.cd[p.id];e.atkT=.25;
  if(e.isP){sfx('el_'+(PARTS[p.id].el||'natural'));if(G.mode==='tuto')tutoEvent('ability')}return true}
 /* morsure */
 function bite(e){
  if(e.atkT>0||e.st.stun>0||e.st.freeze>0||e.st.burrow>0)return;
- if(e.isP)aimPlayer(e,e.r+1.2);
- e.atkT=e.isP?.42:1.35;e.lunge=.15;e.atkA=.45;if(e.isP&&e.ranged){shoot(e,aimAng(e),{speed:12,dmg:e.atk*(e.biteM||1)*.85,fx:'arrow',el:'fire',life:.55});e.shootA=true;sfx('arrow');return}e.shootA=false;let cb=0;if(e.isP){e.combo=e.comboT>0?(e.combo||0)%3+1:1;e.comboT=1.15;cb=e.combo===3}const range=e.r+.55+(cb?.45:0);
+ if(e.isP)aimPlayer(e);
+ e.atkT=e.isP?.42:1.35;e.lunge=.15;e.atkA=.45;if(e.isP&&e.ranged){e._ab=null;shoot(e,aimAng(e),{speed:12,dmg:e.atk*(e.biteM||1)*.85,fx:'arrow',el:'fire',life:.55});e.shootA=true;sfx('arrow');return}e.shootA=false;let cb=0;if(e.isP){e.combo=e.comboT>0?(e.combo||0)%3+1:1;e.comboT=1.15;cb=e.combo===3}const range=e.r+.55+(cb?.45:0);
  let hit=0;for(const f of foes(e)){const dx=f.x-e.x,dy=f.y-e.y,d=Math.hypot(dx,dy);if(d>range+f.r)continue;const a=Math.acos(clamp((dx*e.ax+dy*e.ay)/(d||1),-1,1));if(a<(cb?1.7:1.0)||d<e.r+f.r+.1){damage(e,f,e.atk*(e.biteM||1)*(cb?1.8:1),{melee:true,bite:true,knock:cb?1.6:e.parts.some(p=>p.id==='defenses')?1:.25,stun:cb&&!f.boss&&!f.guardian?.35:0});hit++}}
  if(e.isP&&!hit)e.combo=0;if(cb&&hit){fxText(e,t('combo'),'#ffd45a',true);G.shake=Math.max(G.shake,2.5);tsFx('dust2',fwd(e,e.r+.4).x,fwd(e,e.r+.4).y,.5,.5)}
  fxAt(fwd(e,e.r+.35),'bite',Math.max(1,e.R/7)*(cb?1.7:1),'fire',aimAng(e));if(e.isP)sfx(cb&&hit?(metaEv('combo'),'combo'):hit?'bite':'whiff');else sfxAt('foe',e.x,e.y)}
-function aimPlayer(e,range){
- if(G.mouseAim){const dx=G.mw.x-e.x,dy=G.mw.y-e.y,d=Math.hypot(dx,dy)||1;e.ax=dx/d;e.ay=dy/d;e.tgt=null;return}
- let best=null,bd=range+2.5;for(const f of foes(e)){const d=Math.hypot(f.x-e.x,f.y-e.y)-f.r;if(d<bd){bd=d;best=f}}
- if(best){const dx=best.x-e.x,dy=best.y-e.y,d=Math.hypot(dx,dy)||1;e.ax=dx/d;e.ay=dy/d;e.tgt=best}}
 /* ---- mise à jour ---- */
 function moveEnt(e,dx,dy,dt){
  const id=cellAt(e.x,e.y);const k=id>=0?W.kind[id]:K_DEEP;let sp=e.spd*(e.spdM||1);
@@ -1126,7 +1205,7 @@ function updatePlayer(dt){
  /* esquive : un bond rapide dans la direction du déplacement, sans dégâts pendant le bond */
  e.dodgeT=Math.max(0,(e.dodgeT||0)-dt);if(I.dodge){I.dodge=false;if(!(e.dodgeT>0)&&!(e.dashT>0)&&!(e.st.stun>0)&&!(e.st.freeze>0)&&!(e.st.root>0)){const ax=e.ax,ay=e.ay;if(d>.15){const q=Math.hypot(wx,wy);e.ax=wx/q;e.ay=wy/q}dodgeStart(e);if(G.mouseAim&&G.mouseIdle<2){e.ax=ax;e.ay=ay}e.ghost=[];tsFx('dust',e.x,e.y,.45,.45);sfx('dodge')}}
  if(e.ghost){if(e.dashT>0&&e.dashO.dodge)e.ghost.push({x:e.x,y:e.y,t:.22,fi:entFrame(e)});for(const g of e.ghost)g.t-=dt;e.ghost=e.ghost.filter(g=>g.t>0)}
- if(I.bite)bite(e);for(let i=0;i<3;i++)if(I['a'+i]){useAbility(e,i);I['a'+i]=false}
+ G.aimT=pickTarget(e);if(I.bite)bite(e);autoCast(e,dt);for(let i=0;i<3;i++)if(I['a'+i]){useAbility(e,i);I['a'+i]=false}
  if(I.biteOnce){bite(e);I.biteOnce=false}
  /* biome */
  const b=biomeAt(e.x,e.y);if(b!==G.biome){G.biome=b;toastBiome(b)}wxUpdate();
@@ -1149,7 +1228,7 @@ function updateCreature(e,dt){
  }
  if(visible&&disguised(e))mode='wander';
  else if(visible&&afraid(e)&&d<5.5)mode='flee';
- if(e.aggroT>0)e.aggroT-=dt;
+ e.hunt=(mode==='chase'||mode==='kite')&&visible&&!disguised(e);if(e.aggroT>0)e.aggroT-=dt;
  if(e.guardian&&Math.hypot(e.x-e.home.x,e.y-e.home.y)>7){mode='home'}
  if(e.boss&&d>18)mode='wander';
  let mx=0,my=0;const tx=(P.x-e.x)/(d||1),ty=(P.y-e.y)/(d||1);
@@ -1163,7 +1242,7 @@ function updateCreature(e,dt){
  if(e.still){mx=my=0}
  if(e.st.root>0)mx=my=0;
  if(mx||my){const before=[e.x,e.y];moveEnt(e,mx,my,dt);e.moving=Math.hypot(e.x-before[0],e.y-before[1])>.001;if(!e.moving&&mode==='wander')e.wander.t=0;if(mode==='wander'||mode==='flee'||mode==='home'){const s=mx+my;e.ax=mx;e.ay=my;const n=Math.hypot(mx,my)||1;e.ax/=n;e.ay/=n}}else e.moving=false;
- const sx=e.ax-e.ay;if(Math.abs(sx)>.1)e.face=sx>0?1:-1;e.anim+=dt*(e.moving?7:2);
+ const sx=e.moving&&!(e.atkA>0)&&Math.hypot(mx,my)>.05?(mx-my)/Math.hypot(mx,my):e.ax-e.ay;if(Math.abs(sx)>.1)e.face=sx>0?1:-1;e.anim+=dt*(e.moving?7:2);
  /* un lapin blessé et rattrapé donne un coup de pattes, puis s'enfuit */
  if(e.sp.base==='lapin'&&e.aggroT>0&&visible&&!(e.atkT>0)&&d<e.r+P.r+.6){e.ax=tx;e.ay=ty;const fx=tx-ty;if(Math.abs(fx)>.1)e.face=fx>0?1:-1;e.tgt=P;bite(e)}
  /* attaques */
@@ -1216,7 +1295,7 @@ function spawnBoss(){G.bossSpawned=true;const c=W.lairs.ruins;const sp={id:'nean
  announce(t('bossCome'));sfx('boss');if(G.mode==='tuto')tutoEvent('boss')}
 
 /* ---- transformation ---- */
-function transform(id){if(!G||P.dead)return;const to=id===undefined?(P.form?null:P.lastEaten):id;if(to===P.form)return;if(to&&!G.dna[to])return;
+function transform(id){if(!G||P.dead)return;if(G.mode==='necro'){INPUT.rally=true;return}const to=id===undefined?(P.form?null:P.lastEaten):id;if(to===P.form)return;if(to&&!G.dna[to])return;
  P.form=to;recompute(false);fxAt(P,'warp',1.5,'purple');burst(P.x,P.y,1.2,'purple');sfx('morph');if(to)metaEv('morph');
  toast(to?(L_()==='en'?'Transformed: ':'Transformation : ')+nm(SPECIES[to]):(L_()==='en'?'Back to Morphix':'Retour à Morphix'));{const f=pFac();const K=f&&(W.kingdoms||[]).find(k=>k.col===f);if(K)setTimeout(()=>toast(t('disguiseOn').replace('{k}',nm(K))),700)}if(G.mode==='tuto')tutoEvent('form')}
 
@@ -1304,6 +1383,49 @@ function nextIsland(){const idx=(G.island||1)+1;G.cap+=10;$('loading').hidden=fa
 function saveRun(){if(!G||G.mode!=='long'||P.dead)return;SAVE.run={seed:G.seed,island:G.island||1,cap:G.cap,diff:G.diff,time:G.time,kills:G.kills,dna:G.dna,boss:G.bossSpawned&&(!G.boss||G.boss.dead)?1:0,
  P:{lvl:P.lvl,xp:P.xp,parts:P.parts,stats:P.stats,form:P.form,lastEaten:P.lastEaten,hp:P.hp}};save()}
 
+/* ===== Visée assistée, cible visible, sorts automatiques, cartes chiffrées (V01.03.00) ===== */
+const AIM_MAX=8;
+const fdist=(e,f)=>Math.max(0,Math.hypot(f.x-e.x,f.y-e.y)-f.r-e.r);
+/* cible unique pour la morsure et les sorts : l'ennemi le plus proche de Morphix, où que soit la souris.
+   Un allié du déguisement n'est visé que s'il n'y a personne d'autre, et seulement au contact. */
+function pickTarget(e){let b=null,bd=AIM_MAX;const old=G.aimT;for(const f of foes(e)){if(f.st.burrow>0)continue;let d=fdist(e,f);if(d>=AIM_MAX)continue;if(disguised(f)){if(d>1)continue;d+=6}if(f===old)d-=.35;if(d<bd){bd=d;b=f}}return b}
+function aimPlayer(e){const f=G.aimT=pickTarget(e);if(f){const dx=f.x-e.x,dy=f.y-e.y,d=Math.hypot(dx,dy)||1;e.ax=dx/d;e.ay=dy/d;e.tgt=f;return}
+ e.tgt=null;if(G.mouseAim){const dx=G.mw.x-e.x,dy=G.mw.y-e.y,d=Math.hypot(dx,dy)||1;e.ax=dx/d;e.ay=dy/d}}
+/* le vol de fuite suit le déplacement, pas la cible */
+function aimMove(e){const I=INPUT;let mx=(I.right?1:0)-(I.left?1:0),my=(I.down?1:0)-(I.up?1:0);if(I.jx||I.jy){mx=I.jx;my=I.jy}const wx=mx+my,wy=-mx+my,d=Math.hypot(wx,wy);if(d>.15){e.ax=wx/d;e.ay=wy/d}else if(G.mouseAim){const dx=G.mw.x-e.x,dy=G.mw.y-e.y,q=Math.hypot(dx,dy)||1;e.ax=dx/q;e.ay=dy/q}}
+/* distance d'un saut ou d'une téléportation : jusqu'à la cible */
+function aimDist(e,mx,def){if(e.isP&&e.tgt&&!e.tgt.dead)return clamp(Math.hypot(e.tgt.x-e.x,e.tgt.y-e.y),1,mx);return e.isP&&G.mouseAim?Math.min(mx,Math.hypot(G.mw.x-e.x,G.mw.y-e.y)):def}
+/* anneau sous la cible : plein si la morsure la touche, en pointillés si elle est plus loin */
+function drawTarget(c,e){if(G.mode==='necro'||e!==G.aimT||e.dead||P.dead)return;const near=fdist(P,e)<(P.ranged?6:.55),sx=wsx(e.x,e.y),sy=wsy(e.x,e.y)-(e.elv||0)*16,r=e.R*.9+5+Math.sin(G.time*6)*.8;c.save();c.lineWidth=near?2.5:1.5;c.strokeStyle='#161c2e';c.globalAlpha=.55;c.beginPath();c.ellipse(sx,sy+1,r,r*.42,0,0,TAU);c.stroke();c.globalAlpha=1;c.strokeStyle=near?'#ff4a4a':'#ffffff';if(!near)c.setLineDash([4,3]);c.beginPath();c.ellipse(sx,sy,r,r*.42,0,0,TAU);c.stroke();c.restore()}
+/* sorts automatiques : contre ce qui vous attaque ou ce que vous avez déjà frappé, jamais contre un passant tranquille */
+const DASHES={corne:4.5,bec:3.2,ailes_dragon:6,queue_scorpion:2.4,pattes_saut:0,oeil_psy:0};
+function toggleAuto(){SAVE.autoCast=!SAVE.autoCast;save();sfx('click');toast((L_()==='en'?'Automatic abilities: ':'Sorts automatiques : ')+t(SAVE.autoCast?'on':'off'))}
+function autoCast(e,dt){if(!SAVE.autoCast||e.dead||e.dashT>0)return;e.autoT=(e.autoT||0)-dt;if(e.autoT>0)return;const f=G.aimT;if(!f||f.dead||!(f.hunt||f.aggroT>0||f.bat&&f.bat.hit))return;
+ const d=fdist(e,f),hp=e.hp/e.maxhp,act=e.parts.filter(p=>PARTS[p.id].slot==='A');
+ for(let i=0;i<act.length;i++){const id=act[i].id;if((e.cd[id]||0)>0)continue;if(id==='ailes_papillon'){if(hp>.7)continue}else if(id==='encre'||id==='ailes_chauve'){if(hp>.35)continue}else{if(d>(ABIL_RANGE[id]||3)-.4)continue;
+   if(id in DASHES){if(hp<.3)continue;const q=Math.hypot(f.x-e.x,f.y-e.y)||1,L=DASHES[id]||Math.min(5,q);let ok=true;for(let k=1;k<=3;k++){const c=cellAt(e.x+(f.x-e.x)/q*L*k/3,e.y+(f.y-e.y)/q*L*k/3);if(c<0||W.kind[c]===K_LAVA&&!e.fireImm)ok=false}if(!ok)continue}}
+  if(useAbility(e,i)){e.autoT=.45;return}}}
+/* --- cartes --- */
+const AIMK={cible:['🎯 Vise la cible','🎯 Aims at the target'],autour:['◎ Autour de vous','◎ Around you'],fuite:['💨 Vers où vous allez','💨 Where you are heading'],auto:['✔ Automatique','✔ Automatic']};
+const AROUND=new Set(['antenne','griffes_pelle','gueule_fleur','tentacules','encre','piquants','poings_roche','lanterne','ailes_papillon','gonfle']);
+function aimKind(id){return PARTS[id].slot==='P'?'auto':id==='ailes_chauve'?'fuite':AROUND.has(id)?'autour':'cible'}
+/* dégâts totaux sur une cible, en multiple de l'attaque (mêmes chiffres que l'Excel) */
+const AB_K={pince:2.2,flamme:1.66,ailes_chauve:.8,antenne:1.4,corne:2,griffes_pelle:1.8,gueule_fleur:1.2,tentacules:2.25,lames_mante:2.6,dard:1.9,pattes_saut:2,langue:1.4,piquants:.8,cristaux:3,trompe:1.2,poings_roche:2,soie:.6,champi:4.8,queue_scorpion:3.9,bec:1.6,bulles:.9,lanterne:.6,ailes_papillon:2.25,gonfle:6.4,queue_eclair:1.5,lianes:.8,ailes_dragon:1,souffle_glace:1.1,oeil_psy:1.8};
+const PAS_N={carapace:['Dégâts reçus','Damage taken',25,'−'],coquille:['Vie','Health',35,'+'],feuilles:['Soin par seconde','Healing per second',1.2,''],dents:['Vol de vie','Life steal',12,''],epines_roche:['Dégâts renvoyés','Damage reflected',35,''],fourrure:['Vie','Health',25,'+'],plumes:['Vitesse','Speed',20,'+'],queue_lezard:['Esquive','Dodge',15,''],crane:['Morsure','Bite',25,'+'],defenses:['Morsure','Bite',30,'+'],pattes_crabe:['Vitesse','Speed',15,'+'],yeux:['Coups critiques','Critical hits',20,'+'],luciole:['Expérience','Experience',15,'+']};
+/* ces passives n'ont pas d'effet chiffré : une étoile de plus ne servirait à rien, la carte n'est plus proposée */
+const NO_STAR=new Set(['nageoires','crete_lave','venin']);
+const n1=v=>{const s=v>=100?String(Math.round(v)):String(Math.round(v*10)/10);return L_()==='en'?s:s.replace('.',',')};
+function cardNums(o){const en=L_()==='en',T=(a,b)=>en?b:a,row=(l,a,b,u='',g='')=>`<div><span>${l}</span><b>${a===null?'':g+n1(a)+u+' → '}<i>${g}${n1(b)}${u}</i></b></div>`;
+ if(o.k==='stat'){if(o.id==='hp')return row(T('Vie','Health'),P.maxhp,P.maxhp*1.15);if(o.id==='atk')return row(T('Morsure','Bite'),P.atk*P.biteM,P.atk*P.biteM*1.12);if(o.id==='spd')return row(T('Vitesse','Speed'),P.spd,P.spd*1.08);
+  const p=P.parts.find(q=>PARTS[q.id].slot==='A');return p?row(T('Recharge, ','Cooldown, ')+nm(PARTS[p.id]),PARTS[p.id].cd*STAR_CD[p.lvl]*P.cdM,PARTS[p.id].cd*STAR_CD[p.lvl]*P.cdM*.92,' s'):`<div><span>${T('Aucun sort pour le moment','No ability yet')}</span></div>`}
+ const Q=PARTS[o.id],cur=has(P,o.id),a=cur?cur.lvl:0,b=Math.min(3,o.star||a+1);let h='';
+ if(Q.slot==='A'){const k=AB_K[o.id];if(k)h+=row(T('Dégâts','Damage'),a?P.atk*k*STAR_DMG[a]:null,P.atk*k*STAR_DMG[b]);if(o.id==='ailes_papillon')h+=`<div><span>${T('Soin','Healing')}</span><b><i>30 %</i></b></div>`;h+=row(T('Recharge','Cooldown'),a?Q.cd*STAR_CD[a]*P.cdM:null,Q.cd*STAR_CD[b]*P.cdM,' s')}
+ else{const q=PAS_N[o.id];if(q)h+=row(T(q[0],q[1]),a?q[2]*STAR_P[a]:null,q[2]*STAR_P[b],en?'%':'\u00a0%',q[3])}
+ /* synergie complétée par cette carte */
+ if(!cur){const S=SYNERGIES.filter(s=>s.parts.includes(o.id)&&!(P.syn||[]).includes(s.id)&&s.parts.filter(i=>has(P,i)).length+1>=(s.n||s.parts.length));for(const s of S)h+=`<div class="sy">✦ ${nm(s)} : ${T(s.dfr,s.den).replace(/ %/g,'\u00a0%')}</div>`}
+ return h}
+function cardExtra(o){return(o.k==='stat'?'':`<div class="ck">${AIMK[aimKind(o.id)][L_()==='en'?1:0]}</div>`)+`<div class="cx">${cardNums(o)}</div>`}
+
 const BAT_COL={Yellow:'#f2c84a',Purple:'#c07ae8',Black:'#1a1a24',Red:'#ff5040',Blue:'#5aa0ff',mon:'#8aff6a'};
 /* ===== Rendu ===== */
 const FXDEF={
@@ -1341,7 +1463,7 @@ function drawEnt(c,e){if(e.isP&&G.demo)return;if(e.isP&&G.mode==='necro'){drawBa
   if(!sub&&!(e.st.puff>0))monShade(c,spr,entFrame(e),Math.round(sx+lx+far*.5),Math.round(sy+ly),e.face<0,1,al,col,shk)}
  if(e.bat){const side=e.bat.sides[e.team===2?0:1];c.strokeStyle=BAT_COL[side]||'#ff5a5a';c.globalAlpha=.9;c.lineWidth=1.5;c.beginPath();c.ellipse(sx,sy,e.R*.8+3,e.R*.32+2,0,0,TAU);c.stroke();c.globalAlpha=1}
  if(e.minion){/* armée : lueur violette au sol */c.globalAlpha=.42+.10*Math.sin(G.time*3+e.id);c.fillStyle='#a860ff';c.beginPath();c.ellipse(sx,sy,e.R*.85+5,e.R*.36+3,0,0,TAU);c.fill();c.globalAlpha=1}
- if(e.isP){c.strokeStyle=(ELEM[e.el]||ELEM.natural).col;c.globalAlpha=.85;c.lineWidth=1;c.beginPath();c.ellipse(sx,sy,e.R*.9+5,e.R*.38+3,0,0,TAU);c.stroke();c.globalAlpha=1}
+ if(!e.isP&&e===G.aimT)drawTarget(c,e);if(e.isP){c.strokeStyle=TYPES[typeOf(e)].col;c.globalAlpha=.85;c.lineWidth=1;c.beginPath();c.ellipse(sx,sy,e.R*.9+5,e.R*.38+3,0,0,TAU);c.stroke();c.globalAlpha=1}
  if(e.alpha){const r=e.R*.9+6+Math.sin(G.time*3)*1.5;c.strokeStyle='#ffd45a';c.globalAlpha=.75;c.lineWidth=1.5;c.beginPath();c.ellipse(sx,sy,r,r*.42,0,0,TAU);c.stroke();c.fillStyle='#ffe48a';for(let q=0;q<5;q++){const t0=(G.time*.5+q*.2)%1,a=q*2.4+G.time*.6;c.globalAlpha=1-t0;c.fillRect(Math.round(sx+Math.cos(a)*r*.8),Math.round(sy-t0*spr.top*1.1),2,2)}c.globalAlpha=1}
  let al=1;if(e.team===0&&e.st.invis>0)al=.4;if(e.st.invul>0&&Math.floor(G.time*16)%2)al*=.5;
  const sc=e.st.puff>0?1.3:1;const W2=spr.w*sc,H2=spr.h*sc;const dx=Math.round(sx-spr.ax*sc+lx),dy=Math.round(sy-spr.ay*sc-z+ly);
@@ -1408,7 +1530,7 @@ function render(){
    for(let k=0;k<16;k++){const t=(G.time*(.22+k%4*.05)+k*.137)%1;c.globalAlpha=1-t;c.fillStyle=k%2?'#ffd45a':'#ff9a3c';c.fillRect(Math.round(vx+Math.sin(k*1.7)*34+Math.sin(G.time*2+k)*5),Math.round(vy+6-t*78),k%3?1:2,k%3?1:2)}c.globalAlpha=1}}
  /* Morphix visible derrière les décors */
  if(!G.demo&&G.mode!=='necro'&&!P.dead&&!(P.st.burrow>0)){const spr=P.spr,sx=wsx(P.x,P.y),sy=wsy(P.x,P.y);drawMon(c,spr,entFrame(P),Math.round(sx-spr.ax),Math.round(sy-spr.ay-P.z*16-(P.elv||0)*16),P.face<0,.42)}
- if(G.nfx&&G.mode==='necro')necroFx(c);
+ if(G.mode==='necro')necroFx(c);
  /* effets Tiny Swords (poussière, explosions, éclaboussures) */
  for(const f of G.tsfx||[]){const M=ATLAS.tsfx[f.k],im=IMG['ts_'+f.k];if(!M||!im)continue;const fi=Math.min(M.n-1,Math.floor(f.t/f.dur*M.n));const s=M.s*f.sc;c.drawImage(im,fi*M.s,0,M.s,M.s,Math.round(wsx(f.x,f.y)-s/2),Math.round(wsy(f.x,f.y)-s*.75),Math.round(s),Math.round(s))}
  /* nuages qui passent au-dessus de l'île */
@@ -1417,9 +1539,10 @@ function render(){
  for(const b of G.beams){c.strokeStyle='#fff6a0';c.lineWidth=2;c.beginPath();const ax=wsx(b.a.x,b.a.y),ay=wsy(b.a.x,b.a.y)-8,bx=wsx(b.b.x,b.b.y),by=wsy(b.b.x,b.b.y)-8;c.moveTo(ax,ay);for(let i=1;i<6;i++){c.lineTo(lerp(ax,bx,i/6)+rnd(-4,4),lerp(ay,by,i/6)+rnd(-4,4))}c.lineTo(bx,by);c.stroke();c.strokeStyle='#4ab8ff';c.lineWidth=1;c.stroke()}
  /* étiquettes */
  c.font='bold 6px sans-serif';c.textAlign='center';
- if(!G.demo)for(const e of G.ents){if(e.dead||e.isP||e.minion)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d>5.5&&!e.guardian&&!e.colossus&&!(e.hp<e.maxhp))continue;if(d>14)continue;const sx=wsx(e.x,e.y),sy=wsy(e.x,e.y)-e.spr.top-e.z*16-6-(e.elv||0)*16;
-  const lvD=e.lvl-P.lvl;const col=e.guardian||e.boss||e.alpha?'#ffd84a':lvD<=-5?'#9aa4b0':lvD<0?'#8fe08a':lvD<=2?'#fff38a':lvD<=6?'#ffaa5a':'#ff5a5a';
-  const label=(e.alpha?'★ ':e.guardian?'♛ ':e.colossus?'☠ ':'')+(e.guardian||e.boss||e.colossus||d<3?e.name+' ':'')+t('lvl')+' '+e.lvl;c.fillStyle='rgba(0,0,0,.55)';const w=c.measureText(label).width;c.fillRect(Math.round(sx-w/2-2),Math.round(sy-6),Math.round(w+4),8);c.fillStyle=col;c.fillText(label,Math.round(sx),Math.round(sy));
+ const NG=!G.demo&&G.mode==='necro'?groupLabels(c,x0,x1,y0,y1):null,mLv=NG?G.armyLvl||1:P.lvl;
+ if(!G.demo)for(const e of G.ents){if(e.dead||e.isP||e.minion)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(NG){if(e.group&&NG.has(e.group)&&!(e.hp<e.maxhp))continue}else if(d>5.5&&!e.guardian&&!e.colossus&&!(e.hp<e.maxhp))continue;if(d>14)continue;const sx=wsx(e.x,e.y),sy=wsy(e.x,e.y)-e.spr.top-e.z*16-6-(e.elv||0)*16;
+  const lvD=e.lvl-mLv;const col=e.guardian||e.boss||e.alpha?'#ffd84a':lvD<=-5?'#9aa4b0':lvD<0?'#8fe08a':lvD<=2?'#fff38a':lvD<=6?'#ffaa5a':'#ff5a5a';
+  const label=(e.alpha?'★ ':e.guardian?'♛ ':e.colossus?'☠ ':'')+(e.guardian||e.boss||e.colossus||d<3?e.name+' ':'')+t('lvl')+' '+e.lvl;const ty=typeOf(e),mx={[ty]:1},me=NG?G.armyMix:{[typeOf(P)]:1},ed=typeEdge(mixMul(me,mx),mixMul(mx,me)),iw=9+edgeW(ed);c.fillStyle='rgba(0,0,0,.55)';const w=c.measureText(label).width+iw,X0=Math.round(sx-w/2);c.fillRect(X0-2,Math.round(sy-7),Math.round(w+4),9);typeIcon(c,ty,X0-1,Math.round(sy-6));edgeMark(c,ed,X0+8,Math.round(sy-5));c.fillStyle=col;c.textAlign='left';c.fillText(label,X0+iw,Math.round(sy));c.textAlign='center';
   if(e.hp<e.maxhp){c.fillStyle='#200';c.fillRect(Math.round(sx-10),Math.round(sy+3),20,2);c.fillStyle=lvD>2?'#f55':'#6f6';c.fillRect(Math.round(sx-10),Math.round(sy+3),Math.round(20*Math.max(0,e.hp/e.maxhp)),2)}}
  for(const tx of G.texts){const a=1-tx.t/1;c.globalAlpha=clamp(a*1.5,0,1);c.font=(tx.big?'bold 9px':'bold 7px')+' sans-serif';c.fillStyle='#000';const sx=wsx(tx.x,tx.y),sy=wsy(tx.x,tx.y)-tx.z-tx.t*14;c.fillText(tx.txt,Math.round(sx)+1,Math.round(sy)+1);c.fillStyle=tx.col;c.fillText(tx.txt,Math.round(sx),Math.round(sy))}c.globalAlpha=1;
  c.setTransform(1,0,0,1,0,0);
@@ -1529,24 +1652,25 @@ function tone2(f,d,type,v,slide){const a=ac();if(!a||!SAVE.sfx)return;const o=a.
 function noise(d,v,f){const a=ac();if(!a||!SAVE.sfx)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),dd=b.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=(Math.random()*2-1)*(1-i/dd.length);
  const s=a.createBufferSource(),g=a.createGain(),fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=f||1200;s.buffer=b;g.gain.value=v;s.connect(fl);fl.connect(g);g.connect(mg());s.start()}
 /* ---- entrées ---- */
-const INPUT={};const KEYMAP={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
-addEventListener('keydown',e=>{ac();if(G&&G.mode==='ranch'||!$('ranchName').hidden){if(e.code==='Enter'&&!$('ranchName').hidden)$('rnOk').click();return}if(e.repeat&&!KEYMAP[e.code])return;
- if(G&&G.phase==='cards'&&['Digit1','Digit2','Digit3','Numpad1','Numpad2','Numpad3'].includes(e.code)){const b=document.querySelectorAll('#cards .card')[+e.code.slice(-1)-1];if(b)b.click();return}
- if(KEYMAP[e.code]){INPUT[KEYMAP[e.code]]=true;if(G&&G.phase==='play')e.preventDefault();return}
- if(G&&G.mode==='necro'&&G.phase==='boost'&&/^(Digit|Numpad)[1-3]$/.test(e.code)){const b=$('nbList').children[+e.code.slice(-1)-1];if(b)b.click();return}if(G&&G.mode==='necro'&&G.phase==='play'&&(e.code==='Space'||e.code==='KeyE'||e.code==='KeyJ')){INPUT.necro=true;e.preventDefault();return}
- if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&G&&G.phase==='play'){INPUT.dodge=true;return}
- if(e.code==='Space'||e.code==='KeyJ'){INPUT.bite=true;e.preventDefault()}
- if(G&&G.phase==='play'){const m={Digit1:0,Digit2:1,Digit3:2,KeyK:0,KeyL:1,KeyI:2,Numpad1:0,Numpad2:1,Numpad3:2}[e.code];if(m!==undefined)INPUT['a'+m]=true}
- if(e.code==='Escape'||e.code==='KeyP'){if(G&&G.phase==='play')pauseGame();else if(G&&G.phase==='pause')resume()}
- if(e.code==='KeyM'&&G)G.bigMap=!G.bigMap;if(e.code==='KeyR'&&G&&G.phase==='play')transform();
- if(['Enter','NumpadEnter'].includes(e.code)){const f=document.activeElement;if(f&&f.click&&f.tagName==='BUTTON'){f.click();e.preventDefault()}}
-});
-addEventListener('keyup',e=>{if(KEYMAP[e.code])INPUT[KEYMAP[e.code]]=false;if(e.code==='Space'||e.code==='KeyJ')INPUT.bite=false});
+const INPUT={};
+function keyDown(code,e){const necro=G&&G.mode==='necro',a=keyAction(code,necro);if(!a||!G)return;if(a==='map'){G.bigMap=!G.bigMap;return}if(a==='pause'){if(G.phase==='play')pauseGame();else if(G.phase==='pause')resume();return}
+ if(G.phase!=='play')return;if(e&&e.preventDefault)e.preventDefault();
+ if(a==='arise')INPUT.necro=true;else if(a==='rally')INPUT.rally=true;else if(a==='order')necroClick();else if(a==='form')transform();else if(a==='auto')toggleAuto();else INPUT[a]=true}
+function keyUp(code){for(const d of KEYDEF)if((MOVE.has(d[0])||d[0]==='bite')&&keysOf(d[0]).includes(code))INPUT[d[0]]=false;if(keysOf('order').includes(code))INPUT.mouseL=false}
+addEventListener('keydown',e=>{ac();learnKey(e);if(KWAIT){e.preventDefault();e.stopPropagation();keyAssign(e.code);return}if(G&&G.mode==='ranch'||!$('ranchName').hidden){if(e.code==='Enter'&&!$('ranchName').hidden)$('rnOk').click();return}if(e.code==='Space')e.preventDefault();/* Espace n'appuie jamais sur un bouton de menu : sinon marteler Espace à la victoire relance une partie */if(e.repeat)return;
+ const n=/^(?:Digit|Numpad)([1-3])$/.exec(e.code);
+ if(n&&G&&G.phase==='cards'){const b=document.querySelectorAll('#cards .card')[n[1]-1];if(b)b.click();return}
+ if(n&&G&&G.mode==='necro'&&G.phase==='boost'){const b=$('nbList').children[n[1]-1];if(b)b.click();return}
+ if(e.code==='Escape'){if(G&&G.phase==='play')pauseGame();else if(G&&G.phase==='pause')resume();return}
+ if(['Enter','NumpadEnter'].includes(e.code)&&!(G&&G.phase==='play')){const f=document.activeElement;if(f&&f.click&&f.tagName==='BUTTON'){f.click();e.preventDefault()}return}
+ keyDown(e.code,e)});
+addEventListener('keyup',e=>keyUp(e.code));
+addEventListener('mousedown',e=>{if(KWAIT){e.preventDefault();e.stopPropagation();const c='Mouse'+e.button;addEventListener('click',q=>{q.stopPropagation();q.preventDefault()},{capture:true,once:true});setTimeout(()=>{if(KWAIT)keyAssign(c)},0)}},true);
 addEventListener('blur',()=>{for(const k in INPUT)INPUT[k]=false});
 /* souris */
 function setupMouse(){CV.addEventListener('mousemove',e=>{if(!G)return;G.mouseAim=true;G.mouseIdle=0;G.mpx=e.clientX*DPR;G.mpy=e.clientY*DPR});
- CV.addEventListener('mousedown',e=>{ac();if(!G||G.phase!=='play')return;if(e.button===0){if(G.mode==='necro')INPUT.mouseL=true;else INPUT.bite=true}if(e.button===2){INPUT.a0=true}});
- addEventListener('mouseup',e=>{if(e.button===0){INPUT.bite=false;INPUT.mouseL=false}});CV.addEventListener('contextmenu',e=>e.preventDefault());}
+ CV.addEventListener('mousedown',e=>{ac();if(!G||G.phase!=='play'||KWAIT)return;G.mouseAim=true;G.mouseIdle=0;G.mpx=e.clientX*DPR;G.mpy=e.clientY*DPR;if(e.button===1)e.preventDefault();keyDown('Mouse'+e.button,e)});
+ addEventListener('mouseup',e=>keyUp('Mouse'+e.button));CV.addEventListener('contextmenu',e=>e.preventDefault());}
 /* tactile */
 function setupTouch(){const jz=$('joy'),kn=$('knob');let jid=null,jx0=0,jy0=0;
  const isT=()=>document.body.classList.add('touch');
@@ -1589,7 +1713,7 @@ function startGame(mode,run,opt){opt=opt||{};
   if(run){Object.assign(P,{lvl:run.P.lvl,xp:run.P.xp,parts:run.P.parts||[],stats:run.P.stats||P.stats,form:run.P.form,lastEaten:run.P.lastEaten});recompute(true);P.hp=Math.min(P.maxhp,run.P.hp||P.maxhp);if(run.boss)setTimeout(openPort,600)}if(mode==='necro'){P.parts=[];G.guards={};necroStart();P.spr=monSpr('slime','psy',2);P.el='psy';P.R=P.spr.top*.5}else spawnGuardians();
   if(mode==='tuto'){const near=[['moussin',2],['galet',3],['crabouille',3.5],['moutonnet',4],['gloubi',5]];near.forEach(([id,r],i)=>{const a=W.startAng+Math.PI+(i-2)*.5;let x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(!walkable(x,y,{}))return;spawnCreature(SPECIES[id],x,y,1)})}
   if(mode!=='necro'){populate(0,true);garrison(true)}metaStart(opt);G.cam=null;camTo();$('loading').hidden=true;$('hud').hidden=false;i18n();
-  $('tBite').textContent=mode==='necro'?'ARISE':t('bite');
+  $('tBite').textContent=mode==='necro'?'ARISE':t('bite');$('tForm').textContent=mode==='necro'?'⚑':'R';for(const q of ['tDash','tA0','tA1','tA2'])$(q).style.visibility=mode==='necro'?'hidden':'';
   $('contract').style.top=Math.round(clamp(Math.min(innerWidth/1280,innerHeight/720),.7,2.2)*(mode==='necro'?134:150))+'px';if(P.parts.length)toast(t('heritStart')+' '+nm(PARTS[P.parts[0].id]));
   if(mode==='tuto')hint(t('t1'));
   if(mode==='long')announce(t('island').replace('{n}',G.island));
@@ -1616,7 +1740,7 @@ function buildChoices(special){
  const opts=[];const owned=new Set(P.parts.map(p=>p.id));
  const dnaParts=new Map();for(const sid in G.dna){const sp=SPECIES[sid];if(sp&&!owned.has(sp.part))dnaParts.set(sp.part,(dnaParts.get(sp.part)||0)+G.dna[sid])}
  const C=[];for(const [id,n] of dnaParts)C.push([{k:'new',id},3+n*.4]);
- for(const p of P.parts)if(p.lvl<3)C.push([{k:'up',id:p.id},2.2]);
+ for(const p of P.parts)if(p.lvl<3&&!NO_STAR.has(p.id))C.push([{k:'up',id:p.id},2.2]);
  for(const s of['hp','atk','spd','cd'])C.push([{k:'stat',id:s},1]);
  if(G.mode==='tuto'&&G.tutoFirst!==true&&dnaParts.size){G.tutoFirst=true;const first=[...dnaParts.keys()].find(id=>PARTS[id].slot==='A')||[...dnaParts.keys()][0];opts.push({k:'new',id:first})}
  let guard=0;while(opts.length<(G.v==='chaos'?5:3)&&guard++<90){const o=weighted(C);if(!opts.some(x=>x.k===o.k&&x.id===o.id))opts.push(o)}
@@ -1629,10 +1753,9 @@ function openCards(special,titleTxt){G.phase='cards';const box=$('cardList');box
   else{const P0=PARTS[o.id];name=nm(P0);desc=L_()==='en'?P0.den:P0.dfr;const cur=has(P,o.id);const lv=o.star||(cur?cur.lvl+1:1);stars='★'.repeat(lv)+'☆'.repeat(3-lv);
    tag=(P0.slot==='A'?t('active'):t('passive'))+' · '+(o.k==='up'?t('upgrade'):t('newPart'));const prev=P.parts.filter(p=>p.id!==o.id).slice(0,4).concat([{id:o.id}]);
    const src0=partSource(o.id)||SPECIES.moussin;const spr=monSpr(src0.base,src0.el,src0.base==='slime'?3:2);const A=spr.m.anims.idle;drawMon(c,spr,A[0],Math.round((96-spr.w)/2),Math.round(82-spr.ay),false);
-   c.fillStyle=ELEM[PART_EL[o.id]]?ELEM[PART_EL[o.id]].col:'#fff';c.font='bold 11px sans-serif';c.textAlign='right';c.fillText(nm(ELEM[PART_EL[o.id]]||ELEM.natural),94,12);
    const src=partSource(o.id);if(src)desc+=(L_()==='en'?' (DNA: ':' (ADN : ')+nm(src)+')'}
   b.innerHTML=`<div class="key">${i+1}</div><div class="tag ${o.k==='stat'?'none':PARTS[o.id].slot==='A'?'act':'pas'}">${tag||'&nbsp;'}</div>`;b.appendChild(cv);
-  b.insertAdjacentHTML('beforeend',`<div class="cn">${name}</div><div class="st">${stars}</div><div class="cd">${desc}</div>`);
+  b.insertAdjacentHTML('beforeend',`<div class="cn">${name}</div><div class="st">${stars}</div><div class="cd">${desc}</div>${cardExtra(o)}`);if(o.k!=='stat'&&PARTS[o.id].slot==='A')b.insertBefore(typeChip(TYOF[PART_EL[o.id]]),b.querySelector('.cn'));
   b.onclick=()=>{sfx('card');pickCard(o)};box.appendChild(b)});
  show('cards');if(G.mode==='tuto'&&!G.tutoCardsShown){G.tutoCardsShown=true;hint(t('t4'))}}
 function pickCard(o){
@@ -1652,7 +1775,7 @@ function guardianReward(e){if(P.dead)return;const opts=e.gdef.parts.map(id=>({k:
 let toastT=null;function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;$('toasts').appendChild(d);setTimeout(()=>d.remove(),3200)}
 function announce(m){const a=$('announce');a.textContent=m;a.classList.remove('show');void a.offsetWidth;a.classList.add('show')}
 function toastBiome(b){const K=(W.kingdoms||[]).find(k=>k.biome===b);announce(t('enter')+' '+nm(BIOMES[b])+(K&&G.mode!=='necro'?' · '+nm(K):''));const r=G.mode==='long'?BIOME_RAR[b]:0;if(r>1)toast('★'.repeat(r-1)+' '+RAR_TXT[L_()==='en'?'en':'fr'][r])}
-function hint(m){const h=$('hint');h.textContent=m;h.hidden=!m}
+function hint(m){const h=$('hint');m=m?keyTxt(m):'';h.textContent=m;h.hidden=!m}
 function tutoEvent(ev){if(!G||G.mode!=='tuto')return;
  if(ev==='move'&&G.tuto===0){G.tutoMove=(G.tutoMove||0)+G.dt;if(G.tutoMove>1.2){G.tuto=1;hint(t('t2'))}}
  else if(ev==='eat'&&G.tuto<=1){G.tuto=2;hint(t('t3'));setTimeout(()=>{if(G&&!G.tutoForm)hint(t('tForm'))},2500);setTimeout(()=>{if(G&&G.tuto===2)hint(t('t7'))},4500)}
@@ -1683,8 +1806,8 @@ function fancyBar(c,x,y,w,h,f,c1,c2,u,segs){f=clamp(f,0,1);
 function pie(c,cx,cy,r,f){c.fillStyle='rgba(6,4,14,.68)';c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+TAU*f);c.closePath();c.fill()}
 function drawHUD(c){
  const Wd=CV.width,Hd=CV.height,touch=document.body.classList.contains('touch');const u=clamp(Math.min(Wd/1280,Hd/720),.7,2.2)*(touch?.9:1);c.imageSmoothingEnabled=false;
- const pad=14*u,ec=(ELEM[P.el]||ELEM.natural).col;
- if(G.mode==='necro'){drawNecroHUD(c,u,pad);if(!touch&&G.time>9.5&&G.time<40){c.globalAlpha=clamp((40-G.time)/5,0,1)*.85;txt(c,L_()==='en'?'Mouse or WASD: guide the army   ·   Right click / Space / E: ARISE (whole group defeated)':'Souris ou ZQSD : guidez l\'armée   ·   Clic droit / Espace / E : ARISE (groupe entier vaincu)',Wd/2,Hd-24*u,13*u,'#fff','center',true,u);c.globalAlpha=1}}
+ const pad=14*u,ec=TYPES[typeOf(P)].col;
+ if(G.mode==='necro'){drawNecroHUD(c,u,pad);if(!touch&&G.time>9.5&&G.time<40){c.globalAlpha=clamp((40-G.time)/5,0,1)*.85;txt(c,keyTxt(L_()==='en'?'{order}: go   ·   Double click: attack a group, or flee   ·   {arise}: ARISE   ·   {rally}: rally':'{order} : aller   ·   Double clic : attaquer un groupe, ou fuir   ·   {arise} : ARISE   ·   {rally} : ralliement'),Wd/2,Hd-24*u,13*u,'#fff','center',true,u);c.globalAlpha=1}}
  else{
  /* portrait */
  const PS=78*u;panel(c,pad,pad,PS,PS,14*u,u,ec);
@@ -1699,7 +1822,7 @@ function drawHUD(c){
  /* barres */
  const bx=pad+PS+12*u,bw=250*u;
  txt(c,P.form?nm(SPECIES[P.form]):'Morphix',bx,pad+16*u,16*u,HC.txt,'left',true,u);
- const elT=nm(ELEM[P.el]||ELEM.natural);c.font=`800 ${10*u}px sans-serif`;const ew=c.measureText(elT).width+14*u;const nw=c.measureText(P.form?nm(SPECIES[P.form]):'Morphix').width;
+ const elT=nm(TYPES[typeOf(P)]);c.font=`800 ${10*u}px sans-serif`;const ew=c.measureText(elT).width+14*u;const nw=c.measureText(P.form?nm(SPECIES[P.form]):'Morphix').width;
  c.font=`800 ${16*u}px 'Trebuchet MS',sans-serif`;const nx=bx+c.measureText(P.form?nm(SPECIES[P.form]):'Morphix').width+8*u;
  c.fillStyle=ec;rr(c,nx,pad+5*u,ew,14*u,7*u);c.fill();c.font=`800 ${10*u}px sans-serif`;c.textAlign='center';c.fillStyle='#120c20';c.fillText(elT,nx+ew/2,pad+15.5*u);
  txt(c,P.lvl>=G.cap?'MAX':`${t('lvl')} ${P.lvl} / ${G.cap}`,bx+bw,pad+16*u,12*u,HC.gold,'right',true,u);
@@ -1716,7 +1839,7 @@ function drawHUD(c){
  const act=P.parts.filter(p=>PARTS[p.id].slot==='A'),pas=P.parts.filter(p=>PARTS[p.id].slot==='P');
  const S=62*u,S2=46*u,gap=8*u,sep=16*u;const total=3*S+2*S2+3*gap+gap+sep*2+S2+gap+S2;const bh=S+20*u;let x=(Wd-total)/2;const y=Hd-S-pad-6*u;
  panel(c,x-12*u,y-12*u,total+24*u,bh+6*u,16*u,u);
- const keys=touch?['','','']:['1','2','3'];
+ const keys=touch?['','','']:['a0','a1','a2'].map(a=>keyName(keysOf(a)[0]||keysOf(a)[1],true));
  for(let i=0;i<3;i++){slotBox(c,x,y,S,act[i],keys[i],u,true);x+=S+gap}
  x+=sep-gap;c.fillStyle='rgba(255,255,255,.12)';c.fillRect(x-sep/2,y+6*u,2*u,S-12*u);
  for(let i=0;i<2;i++){slotBox(c,x,y+S-S2,S2,pas[i],'',u,false);x+=S2+gap}
@@ -1724,12 +1847,12 @@ function drawHUD(c){
  /* case transformation */
  const fy=y+S-S2;c.fillStyle='rgba(30,22,58,.95)';rr(c,x,fy,S2,S2,10*u);c.fill();c.lineWidth=2*u;c.strokeStyle=P.lastEaten?HC.gold:'rgba(255,255,255,.15)';c.stroke();
  if(P.lastEaten){const ic=formIcon(P.form?null:P.lastEaten);const s2=Math.max(1,Math.round(S2*.7/Math.max(ic.width,ic.height)));c.drawImage(ic,Math.round(x+(S2-ic.width*s2)/2),Math.round(fy+(S2-ic.height*s2)/2+2*u),ic.width*s2,ic.height*s2)}
- if(!touch)keyBadge(c,x+3*u,fy+3*u,'R',u);
- /* case esquive */{const X=x+S2+gap,k=clamp((P.dodgeT||0)/(P.dodgeCd||DODGE.cd),0,1);c.fillStyle='rgba(30,22,58,.95)';rr(c,X,fy,S2,S2,10*u);c.fill();c.lineWidth=2*u;c.strokeStyle=k?'rgba(255,255,255,.15)':'#7ae8ff';c.stroke();c.fillStyle=k?'#6a7590':'#7ae8ff';for(let q=0;q<2;q++){const a=X+S2*(.34+q*.22),m=fy+S2*.6;c.beginPath();c.moveTo(a,m-9*u);c.lineTo(a+9*u,m);c.lineTo(a,m+9*u);c.lineTo(a+4*u,m);c.closePath();c.fill()}if(k){c.save();rr(c,X,fy,S2,S2,10*u);c.clip();c.fillStyle='rgba(8,6,20,.6)';c.fillRect(X,fy,S2,S2*k);c.restore()}if(!touch)keyBadge(c,X+3*u,fy+3*u,'⇧',u);txt(c,L_()==='en'?'DODGE':'ESQUIVE',X+S2/2,fy-5*u,9*u,HC.dim,'center',true,u)}
+ if(!touch)keyBadge(c,x+3*u,fy+3*u,keyName(keysOf('form')[0]||keysOf('form')[1],true),u);
+ /* case esquive */{const X=x+S2+gap,k=clamp((P.dodgeT||0)/(P.dodgeCd||DODGE.cd),0,1);c.fillStyle='rgba(30,22,58,.95)';rr(c,X,fy,S2,S2,10*u);c.fill();c.lineWidth=2*u;c.strokeStyle=k?'rgba(255,255,255,.15)':'#7ae8ff';c.stroke();c.fillStyle=k?'#6a7590':'#7ae8ff';for(let q=0;q<2;q++){const a=X+S2*(.34+q*.22),m=fy+S2*.6;c.beginPath();c.moveTo(a,m-9*u);c.lineTo(a+9*u,m);c.lineTo(a,m+9*u);c.lineTo(a+4*u,m);c.closePath();c.fill()}if(k){c.save();rr(c,X,fy,S2,S2,10*u);c.clip();c.fillStyle='rgba(8,6,20,.6)';c.fillRect(X,fy,S2,S2*k);c.restore()}if(!touch)keyBadge(c,X+3*u,fy+3*u,keyName(keysOf('dodge')[0]||keysOf('dodge')[1],true),u);txt(c,L_()==='en'?'DODGE':'ESQUIVE',X+S2/2,fy-5*u,9*u,HC.dim,'center',true,u)}
  txt(c,L_()==='en'?'FORM':'FORME',x+S2/2,fy-5*u,9*u,HC.dim,'center',true,u);
  txt(c,L_()==='en'?'PASSIVES':'PASSIVES',(Wd-total)/2+3*(S+gap)+sep-gap+S2+gap/2,fy-5*u,9*u,HC.dim,'center',true,u);
  /* aide des commandes (début de partie) */
- if(!touch&&G.time<40){c.globalAlpha=clamp((40-G.time)/5,0,1)*.85;txt(c,L_()==='en'?'Space / click: bite   ·   Shift: dodge   ·   Esc: pause   ·   M: map':'Espace / clic : mordre   ·   Maj : esquive   ·   Échap : pause   ·   M : carte',Wd/2,y-20*u,12*u,'#fff','center',true,u);c.globalAlpha=1}
+ if(!touch&&G.time<40){c.globalAlpha=clamp((40-G.time)/5,0,1)*.85;txt(c,L_()==='en'?keyTxt('{bite}: bite   ·   {dodge}: dodge   ·   Esc: pause   ·   {map}: map'):keyTxt('{bite} : mordre   ·   {dodge} : esquive   ·   Échap : pause   ·   {map} : carte'),Wd/2,y-20*u,12*u,'#fff','center',true,u);c.globalAlpha=1}
  }
  /* mini-carte */
  const ms=(G.bigMap?260:118)*u;const mcx=Wd-pad-ms*.72-6*u,mcy=pad+ms*.36+8*u;if(SAVE.mini!==false||G.bigMap)drawMini(c,mcx,mcy,ms,u);
@@ -1753,7 +1876,8 @@ function slotBox(c,x,y,S,p,key,u,active){const ec=p?(ELEM[PART_EL[p.id]]||ELEM.n
   txt(c,'★'.repeat(p.lvl),x+S-5*u,y+S-5*u,S*.2,HC.gold,'right',true,u);
   if(active&&!(P.cd[p.id]>0)){c.globalAlpha=.35+.25*Math.sin(G.time*4);c.lineWidth=2*u;c.strokeStyle=ec;rr(c,x-2*u,y-2*u,S+4*u,S+4*u,13*u);c.stroke();c.globalAlpha=1}}
  c.lineWidth=2*u;c.strokeStyle=p?ec:'rgba(255,255,255,.12)';rr(c,x,y,S,S,12*u);c.stroke();
- if(key)keyBadge(c,x+4*u,y+4*u,key,u)}
+ if(key)keyBadge(c,x+4*u,y+4*u,key,u);
+ if(p&&active&&SAVE.autoCast){c.fillStyle='#2f8f4a';rr(c,x+S-31*u,y+4*u,27*u,12*u,4*u);c.fill();txt(c,'AUTO',x+S-17.5*u,y+13*u,8*u,'#fff','center',true,u)}}
 function drawMini(c,cx,cy,s,u){c.save();c.translate(cx,cy);
  c.fillStyle=HC.bg;c.strokeStyle=HC.bd;c.lineWidth=2.5*u;c.beginPath();c.moveTo(0,-s*.36-8*u);c.lineTo(s*.72+10*u,0);c.lineTo(0,s*.36+8*u);c.lineTo(-s*.72-10*u,0);c.closePath();c.fill();c.stroke();
  c.scale(1,.5);c.rotate(Math.PI/4);const k=s/N;c.imageSmoothingEnabled=false;c.drawImage(W.mini,-s/2,-s/2,s,s);
@@ -1787,14 +1911,14 @@ function loop(now){shaderWatch(now-last);let dt=Math.min(.05,(now-last)/1000);la
 let DPR=1,PERF=0;const PIX=[2.1e6,2.1e6,1.45e6,.95e6];
 function resize(){const mx=SAVE.hq?1e9:PIX[PERF];DPR=Math.min(window.devicePixelRatio||1,Math.sqrt(mx/(innerWidth*innerHeight)));const r=DPR;CV.width=Math.floor(innerWidth*r);CV.height=Math.floor(innerHeight*r);ZOOM=Math.max(1,Math.round(SAVE.zoom*r*Math.max(.75,Math.min(innerWidth/1280,innerHeight/720))));CX.imageSmoothingEnabled=false}
 /* bestiaire */
-function openBestiary(){const box=$('bestList');box.innerHTML='';for(const b of BIDS){const sp=Object.values(SPECIES).filter(s=>s.biome===b);if(!sp.length)continue;
+function openBestiary(){closeBest();const box=$('bestList');box.innerHTML='';for(const b of BIDS){const sp=Object.values(SPECIES).filter(s=>s.biome===b);if(!sp.length)continue;
   const h=document.createElement('h3');h.textContent=nm(BIOMES[b]);box.appendChild(h);const row=document.createElement('div');row.className='brow';
-  for(const s of sp){const n=SAVE.bestiary[s.id]||0;const d=document.createElement('div');d.className='bcard'+(n?'':' unk');const cv=monCanvas(s.base,s.el,3,'idle',0,true);
-   d.appendChild(cv);d.insertAdjacentHTML('beforeend',`<b>${n?nm(s):t('unknown')}</b><span>${n?nm(PARTS[s.part])+' · '+nm(ELEM[s.el])+' · '+n+' '+t('eaten'):''}</span>`);row.appendChild(d)}box.appendChild(row)}
+  for(const s of sp){const n=SAVE.bestiary[s.id]||0;const d=document.createElement(n?'button':'div');d.className='bcard'+(n?'':' unk');if(n)d.onclick=()=>openBest(s,d);const cv=monCanvas(s.base,s.el,3,'idle',0,true);
+   d.appendChild(cv);d.insertAdjacentHTML('beforeend',`<b>${n?nm(s):t('unknown')}</b><span>${n?nm(PARTS[s.part]):''}</span>`);if(n)d.insertBefore(typeChip(TYOF[s.el]),d.lastChild);row.appendChild(d)}box.appendChild(row)}
  show('bestiary')}
 function openOptions(){const on=v=>v!==false?t('on'):t('off');$('oLang').textContent=L_()==='en'?'English':'Français';$('oSfx').textContent=on(SAVE.sfx);$('oVol').value=SAVE.vol??80;$('oVolV').textContent=(SAVE.vol??80)+' %';$('oMus').value=SAVE.mus??60;$('oAmb').value=SAVE.amb??50;$('oAmbV').textContent=(SAVE.amb??50)+' %';$('oMusV').textContent=(SAVE.mus??60)+' %';
- $('oZoom').textContent='×'+SAVE.zoom;$('oShake').textContent=on(SAVE.shake);$('oDmg').textContent=on(SAVE.dmg);$('oMini').textContent=on(SAVE.mini);$('oWx').textContent=on(SAVE.weather);$('oShd').textContent=SHD.ok===false?t('shdNo'):t({off:'off',low:'shdLow',high:'shdHigh'}[SAVE.shader]||'shdAuto');
- $('oFull').textContent=document.fullscreenElement?t('on'):t('off');$('oReset').textContent=t('resetSave');$('oReset').classList.remove('primary');show('options')}
+ $('oZoom').textContent='×'+SAVE.zoom;$('oShake').textContent=on(SAVE.shake);$('oDmg').textContent=on(SAVE.dmg);$('oMini').textContent=on(SAVE.mini);$('oWx').textContent=on(SAVE.weather);$('oAuto').textContent=t(SAVE.autoCast?'on':'off');$('oShd').textContent=SHD.ok===false?t('shdNo'):t({off:'off',low:'shdLow',high:'shdHigh'}[SAVE.shader]||'shdAuto');
+ $('oKeys').textContent=L_()==='en'?'Change':'Modifier';$('oFull').textContent=document.fullscreenElement?t('on'):t('off');$('oReset').textContent=t('resetSave');$('oReset').classList.remove('primary');show('options')}
 function boot(){CV=$('game');CX=CV.getContext('2d');resize();addEventListener('resize',resize);setupMouse();setupTouch();
  $('bTuto').onclick=()=>startGame('tuto');for(const [id,m] of [['bQuick','quick'],['bLong','long'],['bNecro','necro']])$(id).onclick=()=>openDiff(m);$('bRanch').onclick=()=>{ac();ranchStart()};$('rnOk').onclick=()=>{const v=$('rnInput').value.trim();if(!v)return;ranchInit().name=v.slice(0,14);save();ranchStart()};$('rnBack').onclick=title;
  $('rSell').onclick=ranchSell;$('rBuy').onclick=ranchBuy;$('rCap').onclick=ranchCapUp;$('rQuit').onclick=ranchQuit;setupRanchInput();
@@ -1802,10 +1926,11 @@ function boot(){CV=$('game');CX=CV.getContext('2d');resize();addEventListener('r
  $('oLang').onclick=()=>{SAVE.lang=L_()==='en'?'fr':'en';save();i18n();openOptions()};$('oSfx').onclick=()=>{SAVE.sfx=!SAVE.sfx;save();openOptions()};
  $('oZoom').onclick=()=>{SAVE.zoom=SAVE.zoom>=3?1.5:SAVE.zoom+.5;save();resize();openOptions()};
  $('oVol').oninput=e=>{SAVE.vol=+e.target.value;$('oVolV').textContent=SAVE.vol+' %';if(MG)mg()};$('oAmb').oninput=e=>{SAVE.amb=+e.target.value;$('oAmbV').textContent=SAVE.amb+' %'};$('oAmb').onchange=()=>save();$('oMus').oninput=e=>{SAVE.mus=+e.target.value;$('oMusV').textContent=SAVE.mus+' %';muVol()};$('oMus').onchange=()=>save();$('oVol').onchange=()=>{save();sfx('click')};
- const tg=k=>()=>{SAVE[k]=SAVE[k]===false;save();openOptions();sfx('click')};$('oShake').onclick=tg('shake');$('oDmg').onclick=tg('dmg');$('oMini').onclick=tg('mini');$('oWx').onclick=tg('weather');$('oShd').onclick=()=>{const Q=[undefined,'high','low','off'];SAVE.shader=Q[(Q.indexOf(SAVE.shader)+1)%4];SHD.auto=undefined;SHD.avg=16;SHD.n=0;save();openOptions();sfx('click')};
+ const tg=k=>()=>{SAVE[k]=SAVE[k]===false;save();openOptions();sfx('click')};$('oShake').onclick=tg('shake');$('oDmg').onclick=tg('dmg');$('oMini').onclick=tg('mini');$('oWx').onclick=tg('weather');$('oAuto').onclick=()=>{SAVE.autoCast=!SAVE.autoCast;save();openOptions();sfx('click')};$('oShd').onclick=()=>{const Q=[undefined,'high','low','off'];SAVE.shader=Q[(Q.indexOf(SAVE.shader)+1)%4];SHD.auto=undefined;SHD.avg=16;SHD.n=0;save();openOptions();sfx('click')};
+ $('oKeys').onclick=openKeys;$('keyReset').onclick=keysReset;$('keyBack').onclick=()=>{KWAIT=null;openOptions()};
  $('oFull').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();Promise.resolve(p).catch(()=>{}).then(()=>setTimeout(openOptions,150))};
  $('oReset').onclick=()=>{const b=$('oReset');if(!b.classList.contains('primary')){b.classList.add('primary');b.textContent=t('resetSure');return}
-  const keep={lang:SAVE.lang,sfx:SAVE.sfx,vol:SAVE.vol,mus:SAVE.mus,amb:SAVE.amb,zoom:SAVE.zoom,shake:SAVE.shake,dmg:SAVE.dmg,mini:SAVE.mini,weather:SAVE.weather,shader:SAVE.shader};SAVE=Object.assign({lang:'fr',sfx:true,zoom:2,tuto:false,bestiary:{},best:{},heritage:null,diff:'medium'},keep);save();toast(t('resetDone'));openOptions()};
+  const keep={lang:SAVE.lang,sfx:SAVE.sfx,vol:SAVE.vol,mus:SAVE.mus,amb:SAVE.amb,zoom:SAVE.zoom,shake:SAVE.shake,dmg:SAVE.dmg,mini:SAVE.mini,weather:SAVE.weather,autoCast:SAVE.autoCast,shader:SAVE.shader,keys:SAVE.keys};SAVE=Object.assign({lang:'fr',sfx:true,zoom:2,tuto:false,bestiary:{},best:{},heritage:null,diff:'medium'},keep);save();toast(t('resetDone'));openOptions()};
  $('bHow').onclick=()=>openHowto('adv');$('bCred').onclick=openCredits;document.querySelectorAll('#howTabs button').forEach(b=>b.onclick=()=>{openHowto(b.dataset.h);sfx('click')});
  $('bResume').onclick=resume;$('bQuit').onclick=()=>{if(G&&G.mode==='long')SAVE.run=null;gameOver(false)};$('bSaveQuit').onclick=()=>{saveRun();toast(t('runSaved'));title()};$('bContinue').onclick=()=>{if(SAVE.run)startGame('long',SAVE.run)};$('bPOpt').onclick=openOptions;
  $('bAgain').onclick=()=>startGame(G.mode,null,{daily:G.daily,diff:G.diff});$('bMenu').onclick=()=>{$('hud').hidden=true;title()};
@@ -1820,11 +1945,33 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 /* ---- Comment jouer : un onglet par mode, avec des captures du jeu ---- */
 function openHowto(k){const H=HOWTO[L_()]||HOWTO.fr;document.querySelectorAll('#howTabs button').forEach(b=>{b.classList.toggle('on',b.dataset.h===k);b.textContent=H[b.dataset.h].tab});
  const box=$('howBody');box.innerHTML='';const S=H[k];
- for(const s of S.steps){const d=document.createElement('div');d.className='howstep';if(s.img){const im=document.createElement('img');im.src='assets/howto/'+s.img+'.jpg';im.alt=s.title;im.loading='lazy';d.appendChild(im)}
-  const tx=document.createElement('div');const h=document.createElement('b');h.textContent=s.title;tx.appendChild(h);const ul=document.createElement('ul');for(const l of s.lines){const li=document.createElement('li');li.textContent=l;ul.appendChild(li)}tx.appendChild(ul);d.appendChild(tx);box.appendChild(d)}
+ for(const s of S.steps){const d=document.createElement('div');d.className='howstep';if(s.img){const im=document.createElement('img');im.src='assets/howto/'+s.img+'.jpg';im.alt=s.title;im.loading='lazy';d.appendChild(im)}else if(s.types)d.appendChild(typeChart());
+  const tx=document.createElement('div');const h=document.createElement('b');h.textContent=s.title;tx.appendChild(h);const ul=document.createElement('ul');for(const l of s.lines){const li=document.createElement('li');li.textContent=keyTxt(l);ul.appendChild(li)}tx.appendChild(ul);d.appendChild(tx);box.appendChild(d)}
  box.scrollTop=0;show('howto')}
 
 function openCredits(){const box=$('credBody');box.innerHTML='';for(const [n,a,fr,en] of CREDITS){const d=document.createElement('div');d.className='credrow';const b=document.createElement('b');b.textContent=n+(a&&a!=='—'?' · '+a:'');const s=document.createElement('span');s.textContent=L_()==='en'?en:fr;d.appendChild(b);d.appendChild(s);box.appendChild(d)}show('credits')}
+
+/* ===== Fiche d'une créature du bestiaire (V01.02.00) : type, stats, biomes, capacité ===== */
+const BEH_T={prey:['Fuit, n\'attaque pas','Flees, never attacks'],neutral:['Attaque si on le frappe','Attacks when hit'],aggr:['Attaque à vue','Attacks on sight'],ranged:['Tire de loin','Shoots from afar']};
+const FORM_T={slime:['Vitesse +10 %','Speed +10%'],sheep:['Vitesse +20 %, vie −10 %','Speed +20%, health −10%'],blood:['Vol de vie 6 %','Life steal 6%'],orc:['Attaque +15 %','Attack +15%'],knight:['Dégâts reçus −12 %','Damage taken −12%'],soldier:['Tire à distance, attaque +5 %','Shoots, attack +5%'],demon:['Attaque +10 %, vie +10 %','Attack +10%, health +10%'],cerf:['Vitesse +15 %, attaque +5 %','Speed +15%, attack +5%'],renard:['Vitesse +18 %','Speed +18%'],loup:['Vol de vie 5 %, vitesse +8 %','Life steal 5%, speed +8%'],ours:['Vie +15 %, attaque +10 %','Health +15%, attack +10%'],aigle:['Vitesse +20 %','Speed +20%'],hibou:['Vitesse +10 %, attaque +5 %','Speed +10%, attack +5%'],baleine:['Vie +25 %','Health +25%'],lapin:['Vitesse +25 %','Speed +25%']};
+/* biomes où l'espèce apparaît, comme dans speciesFor */
+function spotsOf(s){const L=[s.biome],b=s.biome;if(!s.water){if(b==='prairie')L.push('sakura');if(b==='forest')L.push('sakura','bamboo');if(b==='volcano'||b==='beach')L.push('desert');if(b==='marsh'||CEM_SP.includes(s.id))L.push('cemetery')}return[...new Set(L)].filter(k=>BIOMES[k])}
+let BDT=0;
+function typeChip(k){const d=document.createElement('span');d.className='tychip';const c=document.createElement('canvas');c.width=c.height=7;typeIcon(c.getContext('2d'),k,0,0);d.appendChild(c);d.append(nm(TYPES[k]));d.style.setProperty('--ty',TYPES[k].col);return d}
+function closeBest(){clearInterval(BDT);const o=$('bestCard');if(o)o.remove()}
+function openBest(s,from){closeBest();const en=L_()==='en',T=(a,b)=>en?b:a,ty=TYOF[s.el],all=Object.values(SPECIES),mx=k=>Math.max(...all.map(q=>q[k]));
+ const o=document.createElement('div');o.id='bestCard';o.setAttribute('role','dialog');const w=document.createElement('div');w.className='sheet';o.appendChild(w);
+ const top=document.createElement('div');top.className='bdtop';const A=monSpr(s.base,s.el,5).m.anims.idle;
+ const crop=monCanvas(s.base,s.el,5,'idle',0,true);crop.className='bdpic';top.appendChild(crop);let fr=0;BDT=setInterval(()=>{if(!o.isConnected||$('bestiary').hidden)return closeBest();fr=(fr+1)%A.length;const n=monCanvas(s.base,s.el,5,'idle',fr,true);if(n.width===crop.width&&n.height===crop.height){const c=crop.getContext('2d');c.clearRect(0,0,crop.width,crop.height);c.drawImage(n,0,0)}},170);
+ const hd=document.createElement('div');const h=document.createElement('h3');h.textContent=nm(s);hd.appendChild(h);hd.appendChild(typeChip(ty));
+ const win=TYBEAT[ty],lose=ty==='ombre'||ty==='lumiere'?win:Object.keys(TYBEAT).find(k=>TYBEAT[k]===ty),m=document.createElement('p');
+ if(win){m.append(T('Fort contre ','Strong against '),typeChip(win),T(' Faible contre ',' Weak to '),typeChip(lose))}else m.textContent=T('Ni force ni faiblesse','No strength or weakness');hd.appendChild(m);top.appendChild(hd);w.appendChild(top);
+ const st=document.createElement('div');st.className='bdst';for(const [k,fr2,en2,col,v] of [['hp','Vie','Health','#5cc84a',s.hp],['atk','Attaque','Attack','#e8683a',s.atk],['spd','Vitesse','Speed','#4aa0f0',T(s.spd.toFixed(1).replace('.',','),s.spd.toFixed(1))]])st.insertAdjacentHTML('beforeend',`<b>${T(fr2,en2)}</b><i><u style="width:${Math.round(100*s[k]/mx(k))}%;background:${col}"></u></i><span>${v}</span>`);w.appendChild(st);
+ const rows=[[T('Où le trouver','Where to find it'),spotsOf(s).map(k=>nm(BIOMES[k])).join(', ')+(s.night?T(' (surtout la nuit)',' (mostly at night)'):'')+(s.water?T(' (dans l\'eau)',' (in water)'):'')],[T('Rareté','Rarity'),T(['','Commun','Peu commun','Rare','Très rare'],['','Common','Uncommon','Rare','Very rare'])[Math.min(4,s.tier)]],[T('Comportement','Behaviour'),T(...(BEH_T[s.beh]||BEH_T.neutral))],[T('Capacité donnée','Ability given'),nm(PARTS[s.part])+' : '+T(PARTS[s.part].dfr,PARTS[s.part].den)]];
+ if(s.sc)rows.push([T('Sous sa forme','In its form'),T('Déguisement : son royaume ne vous attaque pas','Disguise: its kingdom does not attack you')]);else if(FORM_T[s.base])rows.push([T('Sous sa forme','In its form'),T(...FORM_T[s.base])]);rows.push([T('Mangé','Eaten'),(SAVE.bestiary[s.id]||0)+' '+T('fois','times')]);
+ const dl=document.createElement('dl');for(const [a,b] of rows){const x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=b;dl.append(x,y)}w.appendChild(dl);
+ const bt=document.createElement('button');bt.className='btn';bt.textContent=t('close');const out=()=>{closeBest();if(from)from.focus()};bt.onclick=()=>{sfx('click');out()};w.appendChild(bt);o.onclick=e=>{if(e.target===o)out()};$('bestiary').appendChild(o);sfx('click');bt.focus()}
+addEventListener('keydown',e=>{if(e.code==='Escape'&&$('bestCard')){e.stopImmediatePropagation();e.preventDefault();$('bestCard').querySelector('.btn').click()}},true);
 
 /* ===== Mode Nécromancie (inspiré de Right Click to Necromance) =====
  On dirige toute une armée de soldats avec la souris. Un groupe ennemi vaincu en entier peut être relevé (ARISE) dans l'armée.
@@ -1857,7 +2004,7 @@ function necroStart(){
  for(let n=0;n<56;n++)spawnGroup(null);
  for(const k2 in W.lairs){if(k2==='ruins'||!W.lairs[k2])continue;spawnGuardArmy(k2)}
  spawnColossus();
- hint(L_()==='en'?'Move the mouse: your army follows · Right click, Space or E on a defeated group: ARISE':'Déplacez la souris : l\'armée suit · Clic droit, Espace ou E sur un groupe vaincu : ARISE');setTimeout(()=>{if(G&&G.mode==='necro')hint('')},9000)}
+ hint(L_()==='en'?'{order}: send your army · Double click a group: attack · {arise} near a defeated group: ARISE':'{order} : envoyer l\'armée · Double clic sur un groupe : attaquer · {arise} près d\'un groupe vaincu : ARISE');setTimeout(()=>{if(G&&G.mode==='necro')hint('')},9000)}
 function groupLevel(x,y){/* niveau selon la distance au point de départ et les vagues */const far=G.start?Math.hypot(x-G.start.x,y-G.start.y):30;return Math.max(1,Math.round(1+far/(7.5*NK)+G.wave*1.7))}
 function unitStats(e,lvl){e.maxhp=e.sp.hp*(1+.12*(lvl-1))*1.1;e.hp=e.maxhp;e.atk=e.sp.atk*.9*(1+.09*(lvl-1));e.lvl=lvl}
 function addMinion(sp,x,y,lvl,el){const e=spawnCreature(sp,x,y,lvl,{el:el||sp.el});e.team=0;e.minion=true;unitStats(e,lvl);e.ranged=sp.beh==='ranged';e.parts=[];e.armor=0;e.regen=0;e.spd=NECRO.spd;e.baseAtk=e.atk;e.baseHp=e.maxhp;boostApply(e);e.hp=e.maxhp;return e}
@@ -1884,6 +2031,65 @@ function spawnColossus(){let best=null,bd=-1;for(let j=3;j<N-3;j+=2)for(let i=3;
  const e=spawnCreature(sp,best.x,best.y,lvl,{sc:2.5,name:L_()==='en'?'Colossus':'Colosse'});foeStats(e,lvl);e.maxhp*=14;e.hp=e.maxhp;e.atk*=2.6;e.r=.7;e.group=g;e.parts=[];e.home={x:best.x,y:best.y};e.spd=NECRO.spd;e.colossus=true;
  g.units.push(e);g.all=[e];G.groups.push(g);G.colossus=e}
 function addColossusMinion(o){const e=spawnCreature(o.sp,o.x,o.y,o.lvl,{sc:2.5,name:L_()==='en'?'Colossus':'Colosse'});e.team=0;e.minion=true;unitStats(e,o.lvl);e.maxhp*=8;e.hp=e.maxhp;e.atk*=2;e.r=.7;e.parts=[];e.armor=0;e.regen=0;e.spd=NECRO.spd;e.colossus=true;e.baseAtk=e.atk;e.baseHp=e.maxhp;boostApply(e);e.hp=e.maxhp;return e}
+/* ---- ordres : clic gauche = aller, double clic sur un groupe = attaquer, double clic ailleurs = fuir ---- */
+function necroPick(){/* groupe ennemi sous la souris : étiquette, ou monstre dessiné à cet endroit */const X=G.mpx,Y=G.mpy;for(const l of G.glab||[])if(l.g.units.some(u=>!u.dead)&&X>=l.x0&&X<=l.x1&&Y>=l.y0&&Y<=l.y1)return l.g;
+ const Z=ZOOM,mx=(X-CV.width/2)/Z+G.cam.x,my=(Y-CV.height/2)/Z+G.cam.y;let b=null,bd=26;for(const e of G.ents){if(e.dead||e.isP||e.minion||!e.group)continue;const sx=wsx(e.x,e.y),sy=wsy(e.x,e.y)-(e.elv||0)*16-e.spr.top*.45,d=Math.hypot(sx-mx,(sy-my)*1.2)-e.spr.top*.35;if(d<bd){bd=d;b=e.group}}return b}
+function necroOrder(type,x,y,g){G.ord={type,x,y,g,t:0,nav:necroField(x,y),navT:1};(G.nfx=G.nfx||[]).push({x,y,t:0,dur:.55,ring:type==='go'?22:46,col:type==='atk'?'#ff5a5a':type==='flee'?'#5ad0ff':undefined})}
+/* centre du groupe : l'ennemi vivant le plus proche du milieu, pour viser une case où l'on peut marcher */
+function groupSpot(g){const L=g.units.filter(u=>!u.dead);if(!L.length)return null;let x=0,y=0;for(const u of L){x+=u.x;y+=u.y}x/=L.length;y/=L.length;L.sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y));return L[0]}
+function necroClick(){INPUT.mouseL=true;G.holdT=0;const now=performance.now(),dbl=G.ck&&now-G.ck.t<360&&Math.hypot(G.mpx-G.ck.x,G.mpy-G.ck.y)<22*DPR;G.ck=dbl?null:{t:now,x:G.mpx,y:G.mpy};G.mw=screenToWorld(G.mpx,G.mpy);
+ if(dbl){const g=necroPick();if(g){const u=groupSpot(g);if(u){necroOrder('atk',u.x,u.y,g);INPUT.mouseL=false;sfx('horn');announce(L_()==='en'?'Attack!':'À l\'attaque !');return}}
+  const m=necroMouse();necroOrder('flee',m.x,m.y);INPUT.mouseL=false;sfx('dodge');announce(L_()==='en'?'Retreat!':'Repli !');return}
+ const m=necroMouse();necroOrder('go',m.x,m.y);sfx('click')}
+/* chemin en ligne droite libre entre deux points ? */
+function lineFree(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d/.4);let l=lvAt(x0,y0);for(let i=1;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n,q=lvAt(x,y);if(!walkable(x,y,{})||Math.abs(q-l)>.55)return false;l=q}return true}
+/* direction à suivre pour l'étendard selon l'ordre en cours, ou null */
+function orderDir(dt){const I=INPUT,o=G.ord;if(I.mouseL){G.holdT=(G.holdT||0)+dt;if(G.holdT>.22){const m=necroMouse();if(!o||o.type!=='go'||Math.hypot(o.x-m.x,o.y-m.y)>.4){const n=o&&o.nav&&fieldAt(o.nav,P.x,P.y)>=0&&G.holdT%.3>dt?o.nav:necroField(m.x,m.y);G.ord={type:'go',x:m.x,y:m.y,t:0,nav:n,navT:1}}}}
+ const q=G.ord;if(!q)return null;q.t+=dt;q.navT-=dt;
+ if(q.type==='atk'){const u=groupSpot(q.g);if(!u){G.ord=null;return null}q.x=u.x;q.y=u.y;if(q.navT<=0){q.nav=necroField(q.x,q.y);q.navT=.6}}
+ const dx=q.x-P.x,dy=q.y-P.y,d=Math.hypot(dx,dy);const C=G.armyC||P;
+ if(q.type==='atk'){if(d<1.6)return null}else if(d<.5){if(q.type==='go'||Math.hypot(C.x-P.x,C.y-P.y)<2+Math.sqrt(G.army||1)*.4)G.ord=null;return null}
+ if(!lineFree(P.x,P.y,q.x,q.y)&&q.nav){const D=fieldDir(q.nav,P);if(D)return D}return[dx/d,dy/d]}
+/* étiquettes des groupes : niveau moyen et taille de loin, chaque niveau de près */
+function groupLabels(c,x0,x1,y0,y1){const far=new Set(),Z=ZOOM,en=L_()==='en';G.glab=[];const A=G.ents.filter(e=>e.minion&&!e.dead);G.armyLvl=A.length?A.reduce((a,e)=>a+e.lvl,0)/A.length:1;G.armyMix=typeMix(A);const C=G.armyC||P;c.font='bold 7px sans-serif';
+ for(const g of G.groups){const L=g.units.filter(u=>!u.dead);if(!L.length)continue;let d=1e9,sx=0,top=1e9,lv=0;for(const u of L){d=Math.min(d,Math.hypot(u.x-P.x,u.y-P.y),Math.hypot(u.x-C.x,u.y-C.y));sx+=wsx(u.x,u.y);top=Math.min(top,wsy(u.x,u.y)-u.spr.top-(u.elv||lvAt(u.x,u.y)||0)*16);lv+=u.lvl}
+  if(d<7)continue;far.add(g);sx/=L.length;lv=Math.round(lv/L.length);if(sx<x0-40||sx>x1+40||top<y0-10||top>y1+60)continue;const sy=Math.max(top-9,y0+34);
+  const D=lv-G.armyLvl,n=L.length,col=g.colossus?'#ff5a5a':D<=-3?'#9aa4b0':D<.5?'#8fe08a':D<=3?'#fff38a':D<=7?'#ffaa5a':'#ff5a5a';const s=(g.colossus?'☠ ':g.guard?'♛ ':'')+(n>1?(en?'Avg. lvl ':'Niv. moyen '):(en?'Lvl ':'Niv. '))+lv+(n>1?'  ×'+n:'');
+  /* icônes des types du groupe (les 3 plus présents), puis avantage de l'armée */const mx=typeMix(L),T=Object.keys(mx).sort((a,b)=>mx[b]-mx[a]).slice(0,3),ed=typeEdge(mixMul(G.armyMix,mx),mixMul(mx,G.armyMix)),iw=T.length*8+edgeW(ed)+2;
+  const w=c.measureText(s).width+iw,X=Math.round(sx-w/2-4),Y=Math.round(sy-8);c.fillStyle='rgba(22,28,46,.82)';c.fillRect(X,Y,Math.round(w+8),11);c.fillStyle=col;c.fillRect(X,Y+10,Math.round(w+8),1);T.forEach((k,i)=>typeIcon(c,k,X+3+i*8,Y+1));edgeMark(c,ed,X+3+T.length*8,Y+2);c.fillStyle=col;c.textAlign='left';c.fillText(s,X+4+iw,Math.round(sy));c.textAlign='center';
+  const px=(X-G.cam.x)*Z+CV.width/2,py=(Y-G.cam.y)*Z+CV.height/2;G.glab.push({g,x0:px-4,y0:py-4,x1:px+(w+8)*Z+4,y1:py+11*Z+4})}
+ c.font='bold 6px sans-serif';return far}
+/* marque de l'ordre au sol */
+function drawOrder(c){const o=G.ord;if(!o||o.type==='go'&&INPUT.mouseL&&G.holdT>.22)return;const x=Math.round(wsx(o.x,o.y)),y=Math.round(wsy(o.x,o.y)-lvAt(o.x,o.y)*16),col=o.type==='atk'?'#ff5a5a':o.type==='flee'?'#5ad0ff':'#c79aff',k=Math.round(Math.sin(G.time*7)*1.5);c.globalAlpha=.9;c.strokeStyle=col;c.lineWidth=1;c.beginPath();c.ellipse(x,y,10+k,5+k*.5,0,0,TAU);c.stroke();c.fillStyle=col;for(const s of [-1,1]){c.fillRect(x+s*(13+k)-1,y-1,3,2);c.fillRect(x-1,y+s*Math.round(7+k*.5)-1,2,2)}if(o.type==='atk'){for(let i=-3;i<=3;i++){c.fillRect(x+i,y-24+i+k,2,2);c.fillRect(x+i,y-24-i+k,2,2)}}else for(let i=0;i<4;i++)c.fillRect(x-3+i,y-14+i+k,8-i*2,1);c.globalAlpha=1}
+/* ---- ralliement et chemins ----
+ necroField : distance en cases jusqu'à un point, en ne passant que là où un soldat peut marcher (escaliers compris).
+ Sert à guider l'armée autour des falaises, à repérer les soldats coincés et à choisir où les téléporter. */
+const RALLY={cd:6,lost:3.5},NFR=26;
+function necroField(x,y,max){const ci=Math.floor(x),cj=Math.floor(y),S=NFR*2+1,F={i0:ci-NFR,j0:cj-NFR,S,d:new Int16Array(S*S).fill(-1),L:[]};
+ const ok=(i,j)=>walkable(i+.5,j+.5,{});if(!ok(ci,cj))return F;F.d[NFR*S+NFR]=0;F.L.push([ci,cj]);
+ for(let q=0;q<F.L.length&&F.L.length<(max||1e9);q++){const [i,j]=F.L[q],d0=F.d[(j-F.j0)*S+i-F.i0],l0=W.lv[j*N+i];
+  for(let k=0;k<8;k++){const di=[1,-1,0,0,1,1,-1,-1][k],dj=[0,0,1,-1,1,-1,1,-1][k],a=i+di,b=j+dj,u=a-F.i0,v=b-F.j0;if(u<0||v<0||u>=S||v>=S||F.d[v*S+u]>=0||!ok(a,b)||Math.abs(W.lv[b*N+a]-l0)>.55)continue;
+   if(k>3&&(!ok(a,j)||!ok(i,b)||Math.abs(W.lv[j*N+a]-l0)>.55||Math.abs(W.lv[b*N+i]-l0)>.55))continue;F.d[v*S+u]=d0+1;F.L.push([a,b])}}
+ return F}
+function fieldAt(F,x,y){const u=Math.floor(x)-F.i0,v=Math.floor(y)-F.j0;return u<0||v<0||u>=F.S||v>=F.S?-1:F.d[v*F.S+u]}
+/* direction de la case voisine la plus proche du but */
+function fieldDir(F,e){const i=Math.floor(e.x),j=Math.floor(e.y);let bd=fieldAt(F,e.x,e.y),b=null;if(bd<=0)return null;const l0=W.lv[j*N+i];
+ for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){if(!a&&!c)continue;const d=fieldAt(F,i+a+.5,j+c+.5);if(d<0||Math.abs(W.lv[(j+c)*N+i+a]-l0)>.55)continue;if(a&&c&&(fieldAt(F,i+a+.5,j+.5)<0||fieldAt(F,i+.5,j+c+.5)<0))continue;const s=d+(a&&c?.4:0);if(s<bd){bd=s;b=[i+a+.5-e.x,j+c+.5-e.y]}}
+ if(!b)return null;const d=Math.hypot(b[0],b[1])||1;return[b[0]/d,b[1]/d]}
+/* case visée par la souris, en tenant compte de la hauteur des plateaux */
+function necroMouse(){const m=G.mw;for(const L of [3,2.5,2,1.5,1,.5]){const x=m.x+L,y=m.y+L;if(Math.abs(lvAt(x,y)-L)<.3)return{x,y}}return m}
+/* place une liste de soldats autour d'un point, sur des cases reliées entre elles */
+function rallyPlace(L,x,y,F){F=F||necroField(x,y,60);if(!F.L.length)return 0;const per=L.length>F.L.length*2?4:2;let n=0;
+ L.forEach((e,k)=>{const [i,j]=F.L[Math.floor(k/per)%F.L.length],a=(k%per)/per*TAU+.6;(G.nfx=G.nfx||[]).push({x:e.x,y:e.y,t:0,dur:.5});
+  e.x=i+.5+Math.cos(a)*.2;e.y=j+.5+Math.sin(a)*.2;e.kx=e.ky=0;e.dashT=0;e.lostT=e.stuckT=e.sideT=0;e.navT=0;e.noT=0;G.nfx.push({x:e.x,y:e.y,t:0,dur:.75});n++});return n}
+function rally(){if(G.rallyT>0){sfx('no');return}const L=G.ents.filter(e=>e.minion&&!e.dead);if(!L.length)return;
+ const useM=G.mouseAim&&!INPUT.pad&&!document.body.classList.contains('touch');const m=useM?necroMouse():P;
+ /* la case valable la plus proche de la souris, avec assez de place autour (pas un rocher, pas l'eau profonde, pas un coin fermé) */
+ let F=null,at=null;const ci=Math.floor(m.x),cj=Math.floor(m.y),C=[];for(let j=-12;j<=12;j++)for(let i=-12;i<=12;i++)C.push([Math.hypot(ci+i+.5-m.x,cj+j+.5-m.y),ci+i,cj+j]);C.sort((a,b)=>a[0]-b[0]);
+ for(const [,i,j] of C){if(!walkable(i+.5,j+.5,{}))continue;const f=necroField(i+.5,j+.5,60);if(f.L.length>=Math.min(40,8+L.length)){F=f;at={x:i+.5,y:j+.5};break}}
+ if(!F){sfx('no');hint(L_()==='en'?'No room there':'Pas de place à cet endroit');setTimeout(()=>{if(G&&G.mode==='necro')hint('')},1800);return}
+ L.sort((a,b)=>(b.colossus?1:0)-(a.colossus?1:0));rallyPlace(L,at.x,at.y,F);P.x=at.x;P.y=at.y;P.stuckT=P.sideT=0;G.armyC={x:at.x,y:at.y};G.rallyT=RALLY.cd;G.navT=0;G.ord=null;
+ G.nfx.push({x:at.x,y:at.y,t:0,dur:.8,ring:110});G.shake=.2;sfx('rally');announce(L_()==='en'?'Rally!':'Ralliement !')}
 /* grille spatiale pour trouver vite l'ennemi le plus proche */
 let GRID=new Map();
 function buildGrid(){GRID=new Map();for(const e of G.ents){if(e.dead)continue;const k=((e.x/3)|0)*1000+((e.y/3)|0);let L=GRID.get(k);if(!L)GRID.set(k,L=[]);L.push(e)}}
@@ -1891,12 +2097,16 @@ function nearestFoe(e,range){let best=null,bd=range;const cx=(e.x/3)|0,cy=(e.y/3
  for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){const L=GRID.get((cx+i)*1000+cy+j);if(!L)continue;for(const f of L){if(f.dead||f.team===e.team||f.isP)continue;const d=Math.hypot(f.x-e.x,f.y-e.y)-f.r;if(d<bd){bd=d;best=f}}}return best}
 function necroUnit(e,dt,army){
  updateEnt(e,dt);if(!e.dead&&e.sp&&e.sp.base==='monk'){e.healT=(e.healT||rnd(1,3))-dt;if(e.healT<=0){e.healT=3.5;let n=0;const cx=(e.x/3)|0,cy=(e.y/3)|0;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=GRID.get((cx+i)*1000+cy+j);if(!L)continue;for(const o of L){if(o.dead||o.team!==e.team||o.isP||o.hp>=o.maxhp)continue;if(Math.hypot(o.x-e.x,o.y-e.y)<3.2){o.hp=Math.min(o.maxhp,o.hp+o.maxhp*.12);n++}}}if(n){fxAt(e,'sparkle',1.4,'green');e.atkA=.6}}}e.spd=e.minion?armySpd():NECRO.spd;e.spdM=1;if(e.dead)return;if(e.st.stun>0||e.st.freeze>0||e.dashT>0){e.moving=false;return}
- let tgt=null,mx=0,my=0;
+ let tgt=null,mx=0,my=0;const X0=e.x,Y0=e.y;
  if(e.minion){
-  tgt=nearestFoe(e,e.ranged?6:4.2);const dP=Math.hypot(P.x-e.x,P.y-e.y);
-  if(tgt&&dP>11+Math.sqrt(army)*.6)tgt=null;
+  const od=G.ord,dP=Math.hypot(P.x-e.x,P.y-e.y);
+  if(od&&od.type==='flee')tgt=null;/* repli : personne ne se bat */else if(od&&od.type==='atk'){let bd=e.ranged?8:7;for(const u of od.g.units){if(u.dead)continue;const q=Math.hypot(u.x-e.x,u.y-e.y)-u.r;if(q<bd){bd=q;tgt=u}}if(!tgt)tgt=nearestFoe(e,e.ranged?4:1.4)}/* en route, on ne répond qu'aux ennemis au contact */else tgt=nearestFoe(e,e.ranged?6:4.2);
+  if(tgt&&dP>11+Math.sqrt(army)*.6)tgt=null;if(e.noT>0){e.noT-=dt;if(!e.ranged)tgt=null}
+  /* pas de chemin jusqu'à l'étendard : le soldat est coincé, il est rappelé tout seul */
+  const fd=G.nav?fieldAt(G.nav,e.x,e.y):0;if(fd<0&&!tgt)e.lostT=(e.lostT||0)+dt;else if(fd>=0)e.lostT=0;
+  /* un chemin existe mais il n'avance plus depuis 3 s : rappelé aussi */if(!tgt&&dP>Math.sqrt(army)*.42+3.5){e.anT=(e.anT||0)+dt;if(e.anT===dt)e.an=[e.x,e.y];else if(e.anT>3){if(Math.hypot(e.x-e.an[0],e.y-e.an[1])<1.2)e.lostT=99;e.anT=0}}else e.anT=0;
   if(!tgt){const k=e.slot;const rad=Math.sqrt(army)*.42+.9;const a=k*2.399;const fx=P.x+Math.cos(a)*rad*Math.sqrt((k%army+1)/army),fy=P.y+Math.sin(a)*rad*Math.sqrt((k%army+1)/army);
-   const dx=fx-e.x,dy=fy-e.y,d=Math.hypot(dx,dy);if(d>.4){const sp=d>1.2?1:d/1.2+.2;mx=dx/d*sp;my=dy/d*sp}}
+   const dx=fx-e.x,dy=fy-e.y,d=Math.hypot(dx,dy);if(e.sideT>0||fd>1&&Math.abs(lvAt(e.x,e.y)-lvAt(P.x,P.y))>.3)e.navT=1.6;let nv=null;if(e.navT>0){e.navT-=dt;if(fd>1)nv=fieldDir(G.nav,e)}if(nv){mx=nv[0];my=nv[1];e.sideT=0}else if(d>.4){const sp=d>1.2?1:d/1.2+.2;mx=dx/d*sp;my=dy/d*sp}}
  }else{
   const g=e.group;const gd=g&&g.guard;/* les armées de gardiens restent dans leur tanière tant qu'on ne vient pas les chercher */tgt=g&&g.alert>0?nearestFoe(e,gd?6:9):nearestFoe(e,gd?3:4.5);
   if(tgt&&g)g.alert=6;
@@ -1904,25 +2114,28 @@ function necroUnit(e,dt,army){
    else{e.wander.t-=dt;if(e.wander.t<=0){e.wander.t=rnd(2,5);const a=rnd(TAU);e.wander.x=e.home.x+Math.cos(a)*2;e.wander.y=e.home.y+Math.sin(a)*2}
     const wx=e.wander.x-e.x,wy=e.wander.y-e.y,wd=Math.hypot(wx,wy);if(wd>.3){mx=wx/wd*.4;my=wy/wd*.4}}}}
  if(tgt){const dx=tgt.x-e.x,dy=tgt.y-e.y,d=Math.hypot(dx,dy)||1;e.ax=dx/d;e.ay=dy/d;const reach=e.r+tgt.r+.35;
-  if(e.ranged){if(d>5)mx=dx/d,my=dy/d;else if(d<2.5){mx=-dx/d*.6;my=-dy/d*.6}if(d<6.5&&!(e.atkT>0)){e.atkT=1.4;e.atkA=.5;e.shootA=true;shoot(e,Math.atan2(dy,dx),{speed:10,dmg:e.atk*.9,fx:'arrow',el:'fire',life:.7})}}
+  if(e.ranged){if(d>5)mx=dx/d,my=dy/d;else if(d<2.5){mx=-dx/d*.6;my=-dy/d*.6}if(d<6.5&&!(e.atkT>0)){e.atkT=1.4;e.atkA=.5;e.shootA=true;e._ab=null;shoot(e,Math.atan2(dy,dx),{speed:10,dmg:e.atk*.9,fx:'arrow',el:'fire',life:.7})}}
   else{if(d>reach){mx=dx/d;my=dy/d}else if(!(e.atkT>0)){e.atkT=e.minion?1.05:1.2;e.atkA=.45;e.shootA=false;e.lunge=.15;damage(e,tgt,e.atk,{melee:true,knock:.15})}}}
  /* séparation douce */
  const cx=(e.x/3)|0,cy=(e.y/3)|0,L=GRID.get(cx*1000+cy);if(L){let sx=0,sy=0;for(const o of L){if(o===e||o.dead)continue;const dx=e.x-o.x,dy=e.y-o.y,d=Math.hypot(dx,dy),m=e.r+o.r;if(d<m&&d>.001){sx+=dx/d*(m-d);sy+=dy/d*(m-d)}}if(sx||sy)tryMove(e,e.x+sx*.5,e.y+sy*.5)}
  /* contournement : bloqué contre un rocher ou un arbre, on glisse sur le côté un moment */
  if(e.sideT>0){e.sideT-=dt;const k=e.side*1.2,c0=Math.cos(k),s0=Math.sin(k);const nx=mx*c0-my*s0,ny=mx*s0+my*c0;mx=nx;my=ny}
  if(mx||my){const b=[e.x,e.y];moveEnt(e,mx,my,dt);const mv=Math.hypot(e.x-b[0],e.y-b[1]);e.moving=mv>.001;
-  const want=e.spd*Math.hypot(mx,my)*dt;if(want>0&&mv<want*.25){e.stuckT=(e.stuckT||0)+dt;if(e.stuckT>.5&&!(e.sideT>0)){e.sideT=rnd(.7,1.3);e.side=Math.random()<.5?-1:1;e.stuckT=0}}else e.stuckT=0}else e.moving=false;
- const s=e.ax-e.ay;if(Math.abs(s)>.1)e.face=s>0?1:-1;e.anim+=dt*(e.moving?7:2)}
+  const want=e.spd*Math.hypot(mx,my)*dt;if(want>0&&mv<want*.25){e.stuckT=(e.stuckT||0)+dt;if(e.stuckT>.5&&!(e.sideT>0)){if(e.minion&&tgt)e.noT=2;e.sideT=rnd(.7,1.3);e.side=Math.random()<.5?-1:1;e.stuckT=0}}else e.stuckT=0}else e.moving=false;
+ /* on regarde vers là où l'on marche ; vers la cible seulement pendant le coup */const vx=e.x-X0,vy=e.y-Y0,vd=Math.hypot(vx,vy);if(e.moving&&vd>1e-4&&!(e.atkA>0)){const k=Math.min(1,dt*9);e.fx=lerp(e.fx||0,(vx-vy)/vd,k);if(Math.abs(e.fx)>.2)e.face=e.fx>0?1:-1;if(!tgt){e.ax=vx/vd;e.ay=vy/vd}}else{const s=e.ax-e.ay;if(tgt&&Math.abs(s)>.1){e.face=s>0?1:-1;e.fx=e.face}}e.anim+=dt*(e.moving?7:2)}
 function necroUpdate(dt){if(G.nfx){for(const f of G.nfx)f.t+=dt;G.nfx=G.nfx.filter(f=>f.t<f.dur)}if((G.nday=(G.nday||0)+dt)>=0)G.day=.30;
  buildGrid();
  /* point de ralliement : suit la souris (ou ZQSD, joystick) à la vitesse de l'armée */
  updateEnt(P,dt);P.st.invul=1e9;P.hp=P.maxhp;P.spd=armySpd();let mx=0,my=0;const I=INPUT;if(I.up)my-=1;if(I.down)my+=1;if(I.left)mx-=1;if(I.right)mx+=1;if(I.jx||I.jy){mx=I.jx;my=I.jy}
  let wx=mx+my,wy=-mx+my;const kb=Math.hypot(wx,wy)>.15;
- if(!kb&&G.mouseAim&&G.mw&&(G.mouseIdle||0)<1e9){const dx=G.mw.x-P.x,dy=G.mw.y-P.y,d=Math.hypot(dx,dy);if(d>.6){wx=dx/d*Math.SQRT2;wy=dy/d*Math.SQRT2}}
- const d=Math.hypot(wx,wy);if(d>.15){wx/=Math.max(1,d/Math.SQRT2);wy/=Math.max(1,d/Math.SQRT2);let ux=wx/Math.SQRT2,uy=wy/Math.SQRT2;if(P.sideT>0){P.sideT-=dt;const k=P.side*1.1;[ux,uy]=[ux*Math.cos(k)-uy*Math.sin(k),ux*Math.sin(k)+uy*Math.cos(k)]}
-  const b0=[P.x,P.y];moveEnt(P,ux,uy,dt);const mv=Math.hypot(P.x-b0[0],P.y-b0[1]);if(mv<P.spd*dt*.25){P.stuckT=(P.stuckT||0)+dt;if(P.stuckT>.4&&!(P.sideT>0)){P.sideT=.9;P.side=Math.random()<.5?-1:1;P.stuckT=0}}else P.stuckT=0;P.moving=true}else P.moving=false;
+ if(kb)G.ord=null;else{const D=orderDir(dt);if(D){wx=D[0]*Math.SQRT2;wy=D[1]*Math.SQRT2}}
+ const b0=[P.x,P.y];const d=Math.hypot(wx,wy);if(d>.15){wx/=Math.max(1,d/Math.SQRT2);wy/=Math.max(1,d/Math.SQRT2);let ux=wx/Math.SQRT2,uy=wy/Math.SQRT2;if(P.sideT>0){P.sideT-=dt;const k=P.side*1.1;[ux,uy]=[ux*Math.cos(k)-uy*Math.sin(k),ux*Math.sin(k)+uy*Math.cos(k)]}
+  moveEnt(P,ux,uy,dt);const mv=Math.hypot(P.x-b0[0],P.y-b0[1]);if(mv<P.spd*dt*.25){P.stuckT=(P.stuckT||0)+dt;if(P.stuckT>.4&&!(P.sideT>0)){P.sideT=.9;P.side=Math.random()<.5?-1:1;P.stuckT=0}}else P.stuckT=0;P.moving=true}else P.moving=false;
  /* le point ne s'éloigne pas trop de l'armée */
- const live=G.ents.filter(e=>e.minion&&!e.dead);if(live.length){let cx=0,cy=0;for(const e of live){cx+=e.x;cy+=e.y}cx/=live.length;cy/=live.length;G.armyC={x:cx,y:cy};const dd=Math.hypot(P.x-cx,P.y-cy),lim=2.5+Math.sqrt(live.length)*.5;if(dd>lim){P.x=cx+(P.x-cx)/dd*lim;P.y=cy+(P.y-cy)/dd*lim}}
+ const live=G.ents.filter(e=>e.minion&&!e.dead);if(live.length){/* seul le tiers le plus proche compte : quelques soldats coincés ne retiennent plus l'armée */for(const e of live)e._d=Math.hypot(e.x-P.x,e.y-P.y);live.sort((a,b)=>a._d-b._d);const near=live.slice(0,Math.ceil(live.length/3));let cx=0,cy=0;for(const e of near){cx+=e.x;cy+=e.y}cx/=near.length;cy/=near.length;G.armyC={x:cx,y:cy};const dd=Math.hypot(P.x-cx,P.y-cy),lim=2.5+Math.sqrt(live.length)*.5;if(dd>lim&&dd>Math.hypot(b0[0]-cx,b0[1]-cy)){const qx=cx+(P.x-cx)/dd*lim,qy=cy+(P.y-cy)/dd*lim;if(walkable(qx,qy,{})&&Math.abs(lvAt(qx,qy)-lvAt(b0[0],b0[1]))<=.55){P.x=qx;P.y=qy}else{P.x=b0[0];P.y=b0[1]}}}
+ G.navT=(G.navT||0)-dt;if(G.navT<=0){G.navT=.35;const f=necroField(P.x,P.y);if(f.L.length)G.nav=f}
+ if(G.rallyT>0)G.rallyT-=dt;if(I.a1){I.a1=false;I.rally=true}if(I.rally){I.rally=false;rally()}
+ const lost=live.filter(e=>e.lostT>RALLY.lost&&!(e.riseT>0));if(lost.length&&G.nav)rallyPlace(lost,P.x,P.y,necroField(P.x,P.y,60));
  if(I.a0||I.necro){I.a0=false;I.necro=false;necromance()}
  const b=biomeAt(P.x,P.y);if(b!==G.biome){G.biome=b;toastBiome(b)}wxUpdate();
  boostCheck();
@@ -1966,7 +2179,7 @@ function drawBanner(c){const sx=Math.round(wsx(P.x,P.y)),sy=Math.round(wsy(P.x,P
 /* cercle de runes au sol, en perspective */
 function runeRing(c,sx,sy,r,a,al){c.save();c.globalAlpha=al*.55;c.strokeStyle='#b06aff';c.lineWidth=1;for(const q of [1,.78]){c.beginPath();c.ellipse(sx,sy,r*q,r*q*.5,0,0,TAU);c.stroke()}c.fillStyle='#e8c8ff';c.globalAlpha=al;const n=Math.max(6,Math.round(r*.45));for(let k=0;k<n;k++){const b=a+k/n*TAU,X=Math.round(sx+Math.cos(b)*r*.89),Y=Math.round(sy+Math.sin(b)*r*.445);c.fillRect(X,Y-1,1,2);if(k%2)c.fillRect(X-1,Y,3,1)}c.restore()}
 /* ARISE : des colonnes d'âmes montent de chaque corps relevé, le cercle s'élargit autour de l'armée */
-function necroFx(c){for(const f of G.nfx||[]){const k=f.t/f.dur;if(f.ring){runeRing(c,wsx(f.x,f.y),wsy(f.x,f.y),f.ring*(.25+.75*(1-(1-k)**3)),f.t*2,(1-k)*.95);continue}const X=Math.round(wsx(f.x,f.y)),Y=Math.round(wsy(f.x,f.y)),h=Math.round(46*Math.min(1,k*3)),w2=Math.max(1,Math.round(7*(1-k)));c.globalCompositeOperation='lighter';c.globalAlpha=(1-k)*.55;c.fillStyle='#7a3ad8';c.fillRect(X-w2-2,Y-h,w2*2+4,h);c.fillStyle='#c79aff';c.fillRect(X-w2+1,Y-h,w2*2-2,h);c.globalCompositeOperation='source-over';for(let q=0;q<7;q++){const u=(k*1.3+q/7)%1;c.globalAlpha=(1-u)*(1-k*.5);c.fillStyle=q%2?'#e8c8ff':'#b06aff';c.fillRect(Math.round(X+Math.sin(q*2.3+f.t*6)*6),Math.round(Y-u*44),2,2)}}c.globalAlpha=1}
+function necroFx(c){drawOrder(c);for(const f of G.nfx||[]){const k=f.t/f.dur;if(f.ring){runeRing(c,wsx(f.x,f.y),wsy(f.x,f.y),f.ring*(.25+.75*(1-(1-k)**3)),f.t*2,(1-k)*.95);continue}const X=Math.round(wsx(f.x,f.y)),Y=Math.round(wsy(f.x,f.y)),h=Math.round(46*Math.min(1,k*3)),w2=Math.max(1,Math.round(7*(1-k)));c.globalCompositeOperation='lighter';c.globalAlpha=(1-k)*.55;c.fillStyle='#7a3ad8';c.fillRect(X-w2-2,Y-h,w2*2+4,h);c.fillStyle='#c79aff';c.fillRect(X-w2+1,Y-h,w2*2-2,h);c.globalCompositeOperation='source-over';for(let q=0;q<7;q++){const u=(k*1.3+q/7)%1;c.globalAlpha=(1-u)*(1-k*.5);c.fillStyle=q%2?'#e8c8ff':'#b06aff';c.fillRect(Math.round(X+Math.sin(q*2.3+f.t*6)*6),Math.round(Y-u*44),2,2)}}c.globalAlpha=1}
 function drawNecroHUD(c,u,pad){const x=pad,y=pad,en=L_()==='en',C=G.armyC||P;panel(c,x,y,318*u,104*u,14*u,u,'#a04ae0');
  /* médaillon au crâne */const mx=x+34*u,my=y+38*u;c.fillStyle='#161c2e';c.beginPath();c.arc(mx,my,25*u,0,TAU);c.fill();c.fillStyle='#3a1f5c';c.beginPath();c.arc(mx,my,22*u,0,TAU);c.fill();c.lineWidth=2.5*u;c.strokeStyle='#c9a24a';c.beginPath();c.arc(mx,my,22*u,0,TAU);c.stroke();const s=4*u;for(let j=0;j<5;j++)for(let i=0;i<7;i++){const k=NSK[j][i];if(k==='.')continue;c.fillStyle=k==='w'||k==='e'&&i===3?'#f2ebc8':k==='e'?'#a870ff':'#161c2e';c.fillRect(mx+(i-3.5)*s,my+(j-2.5)*s,s+.5,s+.5)}
  txt(c,(en?'Army ':'Armée ')+G.army,x+68*u,y+30*u,24*u,'#e0b0ff','left',true,u);txt(c,(en?'wave ':'vague ')+G.wave+' · record '+G.armyMax,x+304*u,y+29*u,12*u,HC.dim,'right',true,u);
@@ -1974,7 +2187,9 @@ function drawNecroHUD(c,u,pad){const x=pad,y=pad,en=L_()==='en',C=G.armyC||P;pan
  const nb=G.bodies.filter(o=>bodyReady(o)&&Math.hypot(o.x-C.x,o.y-C.y)<NECRO.raiseR).length;
  if(nb){const t0=.5+.5*Math.sin(G.time*6);c.globalAlpha=.55+.45*t0;txt(c,'☠ ARISE ! '+nb+(en?' ready':' prêt'+(nb>1?'s':'')),x+186*u,y+73*u,15*u,'#e8c8ff','center',true,u);c.globalAlpha=1}else txt(c,en?'Defeat a whole group to raise it':'Battez un groupe entier pour le relever',x+68*u,y+72*u,12*u,HC.dim,'left',true,u);
  const B=G.nboost||{};let X=x+16*u;const Y=y+84*u;for(const [k,col,ic] of [['dmg','#ff7a5a','⚔'],['shield','#5ad0ff','🛡'],['hp','#5cf07a','❤'],['spd','#ffd84a','💨']]){c.fillStyle='rgba(22,28,46,.75)';rr(c,X,Y,42*u,17*u,8*u);c.fill();c.lineWidth=1.2*u;c.strokeStyle=B[k]?col:'rgba(255,255,255,.15)';c.stroke();txt(c,ic+' '+(B[k]||0),X+21*u,Y+12.5*u,10*u,B[k]?col:HC.dim,'center',true,u);X+=46*u}
- const p0=G.boostPrev||0,f=clamp((G.kills-p0)/Math.max(1,G.nextBoost-p0),0,1);fancyBar(c,X+6*u,Y+7*u,96*u,7*u,f,'#ffd84a','#b07820',u);txt(c,(en?'bonus ':'bonus ')+G.kills+'/'+G.nextBoost,X+54*u,Y+2*u,9*u,HC.dim,'center',true,u)}
+ const p0=G.boostPrev||0,f=clamp((G.kills-p0)/Math.max(1,G.nextBoost-p0),0,1);fancyBar(c,X+6*u,Y+7*u,96*u,7*u,f,'#ffd84a','#b07820',u);txt(c,(en?'bonus ':'bonus ')+G.kills+'/'+G.nextBoost,X+54*u,Y+2*u,9*u,HC.dim,'center',true,u)
+ /* ralliement : touche et recharge */const Wd=CV.width,Hd=CV.height;if(!document.body.classList.contains('touch')){const w2=196*u,k=clamp(1-(G.rallyT||0)/RALLY.cd,0,1),X0=Wd/2-w2/2,Y0=Hd-78*u;panel(c,X0,Y0,w2,36*u,10*u,u,'#a04ae0');c.fillStyle='#161c2e';rr(c,X0+8*u,Y0+7*u,24*u,22*u,5*u);c.fill();c.lineWidth=1.5*u;c.strokeStyle=k<1?'#6a5a80':'#c79aff';c.stroke();txt(c,keyName(keysOf('rally')[0]||keysOf('rally')[1],true),X0+20*u,Y0+23*u,14*u,k<1?HC.dim:'#fff','center',true,u);
+  if(k<1){fancyBar(c,X0+42*u,Y0+14*u,142*u,9*u,k,'#c07aff','#6a2aa0',u)}else txt(c,(en?'Rally to mouse':'Ralliement'),X0+114*u,Y0+23.5*u,14*u,'#e8c8ff','center',true,u)}}
 
 /* ===== Évolutions des slimes de la ferme : 30 rangs dessinés par le code, une silhouette différente à chaque rang ===== */
 const SLO='#161c2e',SLW=72,SLH=72,SLX=36,SLB=66;
@@ -2453,16 +2668,12 @@ function shaderWatch(ms){if(!G||G.phase!=='play'||G.demo||document.hidden||SAVE.
  if(SHD.ok&&!SAVE.shader&&shaderLevel()>0){SHD.auto=shaderLevel()-1;return}if(PERF<3){PERF=PERF<2?2:3;resize()}}
 
 /* ===== Mécaniques (01.20.00) : esquive élémentaire, esquive parfaite, repos au feu, alphas, nuit des morts ===== */
-function dodgeStart(e){const el=e.el||'natural',o={invul:true,dodge:true};let dist=DODGE.dist,cd=DODGE.cd;const a=e.atk;
- if(el==='fire')o.trail='fire';
- else if(el==='ice'){fxAt(e,'quake',1.8,'water');areaHit(e,e.x,e.y,1.9,a*.5,{freeze:.9,el:'ice'})}
- else if(el==='thunder'){o.dmg=a*.8;o.el='thunder';o.stun=.5;o.knock=.3}
- else if(el==='rock'){o.dmg=a*1.3;o.el='rock';o.knock=2}
- else if(el==='poison')G.clouds.push({x:e.x,y:e.y,r:1.3,t:3.5,el:'green',src:e,dmg:a*.12,poison:true});
- else if(el==='water')o.land=()=>{fxAt(e,'quake',1.8,'water');areaHit(e,e.x,e.y,1.9,a*.5,{knock:1.8,el:'water'})};
- else if(el==='plant')e.hp=Math.min(e.maxhp,e.hp+e.maxhp*.04);
- else if(el==='shadow')e.st.invis=Math.max(e.st.invis||0,1.3);
- else if(el==='psy'){dist=4.4;fxAt(e,'warp',1.2,'purple')}
+function dodgeStart(e){const el=e.el||'natural',ty=typeOf(e),o={invul:true,dodge:true};let dist=DODGE.dist,cd=DODGE.cd;const a=e.atk;e._ab=Object.keys(TYOF).find(k=>TYOF[k]===ty);
+ if(ty==='pyro')o.trail='fire';
+ else if(ty==='acqua')o.land=()=>{fxAt(e,'quake',1.8,'water');areaHit(e,e.x,e.y,1.9,a*.5,{knock:1.2,freeze:.6,el:'water'})};
+ else if(ty==='lumiere'){o.dmg=a*.8;o.el='water';o.stun=.5;o.knock=.3}
+ else if(ty==='terra'){e.hp=Math.min(e.maxhp,e.hp+e.maxhp*.04);G.clouds.push({x:e.x,y:e.y,r:1.3,t:3,el:'green',src:e,dmg:a*.08,poison:true})}
+ else if(ty==='ombre'){dist=3.8;e.st.invis=Math.max(e.st.invis||0,1.3);fxAt(e,'warp',1.2,'purple')}
  else cd=1.2;
  dash(e,dist,DODGE.dur,o);e.dodgeT=cd;e.dodgeCd=cd;e.dodgeP=false;burst(e.x,e.y,.8,(ELEM[el]||ELEM.natural).fx)}
 function perfectDodge(src){if(P.dodgeP)return;P.dodgeP=true;metaEv('perfect');G.slowT=.55;P.dodgeT=0;P.riposte=3;fxText(P,t('perfect'),'#7ae8ff',true);sfx('perfect')}
@@ -2599,6 +2810,7 @@ const SFX={
  morph(){sT(0,200,900,.28,'triangle',.09,{vib:18,dep:.10});sT(.18,900,380,.3,'sine',.07);sN(0,.35,.07,'bandpass',500,3500,1.5,.12)},
  portalOpen(){sT(0,55,110,1.6,'sawtooth',.09,{lp:600,vib:6,dep:.03,a:.35});sArp([62,69,74,78,81,86],.13,1.0,'sine',.06,{a:.03});sN(0,1.5,.07,'bandpass',300,2600,1.6,.5)},
  portal(){sT(0,180,1500,.75,'sine',.10,{vib:12,dep:.08,a:.05});sN(0,.8,.13,'bandpass',300,4500,1.2,.3);sT(.62,1500,260,.4,'triangle',.07)},
+ rally(){sT(0,180,720,.28,'triangle',.10,{a:.02});sT(.10,360,1080,.30,'sine',.07,{a:.02});sN(0,.38,.07,'bandpass',500,2600,1.4,.05);sT(.26,NT(60),NT(60),.5,'triangle',.05,{a:.02});sT(.26,NT(67),NT(67),.5,'triangle',.04,{a:.02})},
  arise(){sT(0,48,96,1.2,'sawtooth',.13,{lp:520,vib:5,dep:.03,a:.12});for(const n of [48,51,55,60])sT(.12,NT(n),NT(n),1.25,'triangle',.05,{a:.16,vib:5,dep:.008});sN(0,1.0,.10,'bandpass',260,2100,1.6,.35);sT(0,90,32,.4,'sine',.20)},
  no(){sT(0,196,196,.09,'square',.04,{lp:1100});sT(.11,147,147,.14,'square',.04,{lp:1000})},rest(){sArp([55,62,67],.13,.7,'triangle',.06,{a:.02});for(let k=0;k<4;k++)sN(.05+k*.11,.025,.08,'highpass',2500,2500)},
  thunder(){sN(0,.12,.20,'highpass',1200,400);sN(.05,1.9,.26,'lowpass',420,70,.7,.05);sT(.05,58,30,1.3,'sine',.16)},
@@ -2781,7 +2993,7 @@ let lastTS=0,lastCard=0;
 let MQ=0,mAvg=33,mN=0;
 function menuFrame(now){if(!W.ground||!$('loading').hidden||document.hidden)return;if(now-lastTS>(MQ>1?100:30)){const gap=now-lastTS;if(gap<500){mAvg=mAvg*.94+gap*.06;if(++mN>40&&mAvg>55&&MQ<2){MQ++;mN=0;mAvg=33}}titleScene(Math.min(.06,(now-lastTS)/1000));lastTS=now}if(!$('title').hidden&&now-lastCard>80){lastCard=now;try{drawCards()}catch(e){if(!menuFrame.e){menuFrame.e=1;console.error('menu',e)}}}}
 /* ---- écran de chargement ---- */
-const TIPS=[['Trois morsures de suite font un combo bien plus fort.','Three bites in a row make a much stronger combo.'],['Une esquive au dernier moment ralentit le temps.','Dodging at the last moment slows time.'],['Transformé en soldat bleu, le royaume bleu vous laisse tranquille.','Turned into a blue soldier, the blue kingdom leaves you alone.'],['Un feu de camp soigne et donne un bonus de dégâts.','A campfire heals you and boosts your damage.'],['En nécromancie, battez tout le groupe avant le ARISE.','In necromancy, defeat the whole group before ARISE.'],['Vos slimes pondent même quand le jeu est fermé.','Your slimes lay jelly even when the game is closed.'],['Les alphas dorés donnent trois fois plus d\'expérience.','Golden alphas give three times more experience.'],['L\'île du jour est la même pour tous vos amis.','The daily island is the same for all your friends.']];
+const TIPS=[['Acqua bat Pyro, Pyro bat Terra, Terra bat Acqua.','Acqua beats Pyro, Pyro beats Terra, Terra beats Acqua.'],['Lumière et Ombre sont fortes l\'une contre l\'autre.','Light and Shadow are strong against each other.'],['Trois morsures de suite font un combo bien plus fort.','Three bites in a row make a much stronger combo.'],['Une esquive au dernier moment ralentit le temps.','Dodging at the last moment slows time.'],['Transformé en soldat bleu, le royaume bleu vous laisse tranquille.','Turned into a blue soldier, the blue kingdom leaves you alone.'],['Un feu de camp soigne et donne un bonus de dégâts.','A campfire heals you and boosts your damage.'],['En nécromancie, battez tout le groupe avant le ARISE.','In necromancy, defeat the whole group before ARISE.'],['Vos slimes pondent même quand le jeu est fermé.','Your slimes lay jelly even when the game is closed.'],['Les alphas dorés donnent trois fois plus d\'expérience.','Golden alphas give three times more experience.'],['L\'île du jour est la même pour tous vos amis.','The daily island is the same for all your friends.']];
 function loadTip(){const q=TIPS[Math.random()*TIPS.length|0];$('ldTip').textContent='💡 '+MT(q[0],q[1])}
 function loadBar(k){$('ldBar').style.width=Math.round(k*100)+'%'}
 

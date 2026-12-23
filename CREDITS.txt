@@ -1,4 +1,4 @@
-Everything is Morphix · V01.00.01
+Everything is Morphix · V01.01.00
 Vue isométrique, transformation en créatures mangées, couleurs par élément.
 
 Ressources graphiques :

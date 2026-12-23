@@ -1,4 +1,4 @@
-EVERYTHING IS MORPHIX - GUIDE RAPIDE (V01.00.01)
+EVERYTHING IS MORPHIX - GUIDE RAPIDE (V01.03.00)
 
 1. TESTER SUR TON ORDI
    Double-clique sur index.html, ou ouvre le dossier dans VS Code avec l'extension
@@ -41,8 +41,8 @@ EVERYTHING IS MORPHIX - GUIDE RAPIDE (V01.00.01)
    ombres #0F121A à 31 %. Effets d'attaque et de magie : pack Effect and Bullet 16x16.
    Météo (comme Métamorph) : beau temps, pluie, orage, canicule, neige, tempête de sable,
    brouillard, brume, vent fort, pluie de pétales, pluie de cendres, spores. Elle dépend du biome,
-   change toutes les 1 à 2 minutes et renforce ou affaiblit des éléments (pluie : Eau +30 %,
-   Feu −30 % ; canicule : Feu +30 %, Eau et Glace −30 %…). Les pétales soignent doucement.
+   change toutes les 1 à 2 minutes et renforce ou affaiblit des types (pluie : Acqua +30 %,
+   Pyro −30 % ; canicule : Pyro +30 %, Acqua −30 %…). Les pétales soignent doucement.
    Arbres en 3 tailles (petit, moyen, grand) ; sapins FreeEnvironment aussi en 3 tailles,
    en version automne et claire. Le lagon du récif s'ouvre sur la mer par une passe,
    avec des rochers au bout des deux pointes de plage.
@@ -149,3 +149,35 @@ NOM ET VERSION (V01.00.00, 22/12/2026)
    Nouvelle adresse (V01.00.01) : https://misterlebn.github.io/everything-is-morphix/
    L'ancienne adresse redirige vers la nouvelle. La connexion Google et les sauvegardes ne changent pas.
    Logo du jeu fourni par Nolan : assets/logo.webp.
+
+RALLIEMENT EN NÉCROMANCIE (V01.01.00)
+   R ou clic molette : toute l'armée se téléporte à l'endroit de la souris. Recharge : 6 secondes.
+   Téléphone : bouton ⚑ (l'armée rejoint l'étendard). Manette : Y ou gâchettes hautes.
+   Les soldats prennent les escaliers pour vous rejoindre. Un soldat coincé est rappelé tout seul après quelques secondes.
+   Les soldats coincés ne vous empêchent plus d'avancer.
+
+ORDRES EN NÉCROMANCIE (V01.01.00)
+   Clic gauche : l'armée va à cet endroit et combat en chemin. Garder le bouton appuyé : elle suit la souris.
+   Double clic sur un groupe ennemi (ou sur son étiquette) : l'armée attaque ce groupe.
+   Double clic ailleurs : repli, elle y court sans se battre.
+   De loin : niveau moyen et taille du groupe au-dessus de lui. De près : le niveau de chaque ennemi.
+
+TOUCHES (V01.01.00)
+   Réglages, « Touches » : deux touches par action, clavier ou souris. Une touche déjà prise est échangée.
+
+TYPES (V01.02.00)
+   6 types : Acqua bat Pyro, Pyro bat Terra, Terra bat Acqua.
+   Lumière et Ombre sont fortes l'une contre l'autre. Neutre : ni force ni faiblesse.
+   Type fort : dégâts +30 %. Type faible : dégâts -25 %. Aventure et nécromancie, pas l'élevage.
+   L'icône à côté du niveau montre le type. Flèche verte : avantage pour vous. Rouge : pour lui.
+   Réglages dans le code : src/02c_types.js (TYBEAT, TYK, TYOF).
+
+BESTIAIRE (V01.02.00)
+   Cliquez sur une créature débloquée : type, stats, biomes, comportement et capacité.
+
+VISEE ET SORTS (V01.03.00)
+   Visée assistée : morsures et sorts vont vers l'ennemi le plus proche de Morphix.
+   Anneau rouge : la morsure touche. Anneau blanc en pointillés : cible trop loin pour mordre.
+   Sorts automatiques : touche T, ou Réglages. Désactivés au départ.
+   Les cartes de niveau montrent comment le sort se vise et les chiffres avant et après.
+   Dans le code : src/05b_aim.js.
